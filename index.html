@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Indução Eletromagnética — Leis de Faraday e de Lenz</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' rx='4' fill='%232563EB'/%3E%3Crect x='16' width='16' height='32' rx='4' fill='%23C83E37'/%3E%3C/svg%3E">
   <style>
@@ -51,6 +51,13 @@
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .only-mobile {
+      display: none;
     }
 
     .app-shell {
@@ -668,6 +675,395 @@
     @media (max-width: 1280px) {
       .brand-sub { display: none; }
     }
+
+    /* ==================== MOBILE RETRATO (< 960px) ==================== */
+    @media (max-width: 959px) {
+      .only-desktop,
+      .kb-hint {
+        display: none;
+      }
+
+      .only-mobile {
+        display: inline;
+      }
+
+      html, body {
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .app-shell {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+      }
+
+      /* 1) Cabeçalho compacto com título curto + Resetar + grade 3 colunas */
+      .topbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "brand actions"
+          "eq eq";
+        gap: 6px 8px;
+        padding: 7px 10px;
+      }
+
+      .brand {
+        grid-area: brand;
+      }
+
+      .brand h1 {
+        font-size: 14.5px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .topbar-actions {
+        grid-area: actions;
+      }
+
+      #btnFullscreen {
+        display: none;
+      }
+
+      #btnReset {
+        padding: 5px 10px;
+        font-size: 12px;
+        min-height: 30px;
+      }
+
+      .equations-bar {
+        grid-area: eq;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        width: 100%;
+      }
+
+      .eq-pill {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        padding: 4px 3px;
+        border-radius: 6px;
+        min-width: 0;
+      }
+
+      .eq-sep {
+        display: none;
+      }
+
+      .eq-formula {
+        font-size: 9.5px;
+        line-height: 1.1;
+      }
+
+      .eq-value-wrap {
+        gap: 4px;
+      }
+
+      .polarity-dot {
+        width: 6.5px;
+        height: 6.5px;
+      }
+
+      .eq-value {
+        font-size: clamp(11px, 3vw, 13.5px);
+        min-width: 0 !important;
+        text-align: center;
+      }
+
+      /* 2) Palco e 3) Osciloscópio empilhados para caberem juntos na tela */
+      .workspace {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+        overflow: visible;
+        flex: 0 0 auto;
+      }
+
+      .stage-card {
+        width: 100%;
+        height: clamp(260px, 42dvh, 355px);
+        flex: 0 0 auto;
+      }
+
+      .stage-hint {
+        top: 6px;
+        left: 8px;
+        font-size: 10.5px;
+        padding: 3px 7px;
+      }
+
+      .lenz-badge {
+        top: 6px;
+        padding: 4px 8px;
+        font-size: 11px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.22;
+        max-width: calc(100% - 14px);
+      }
+
+      .lenz-tag {
+        display: none;
+      }
+
+      .scope-card {
+        width: 100%;
+        height: 228px;
+        flex: 0 0 auto;
+      }
+
+      .scope-header {
+        padding: 5px 9px;
+      }
+
+      .scope-title {
+        font-size: 12.5px;
+      }
+
+      .scope-status {
+        font-size: 10px;
+        padding: 1px 6px;
+      }
+
+      .btn-scope {
+        padding: 4px 8px;
+        font-size: 11.5px;
+        min-height: 28px;
+      }
+
+      /* 4) Controles confortáveis para dedo abaixo do osciloscópio */
+      .bottom-dock {
+        padding: 8px 8px 14px;
+        gap: 8px;
+      }
+
+      .controls-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: stretch;
+        gap: 7px;
+      }
+
+      .ctrl-group {
+        flex: 1 1 auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 8px;
+      }
+
+      .ctrl-label,
+      .ctrl-value-badge {
+        font-size: 12px;
+      }
+
+      .btn-ctrl,
+      .btn-action,
+      .btn-toggle {
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 12.5px;
+      }
+
+      input[type="range"].turns-slider {
+        flex: 1 1 88px;
+        min-width: 72px;
+        height: 30px;
+      }
+
+      /* 5) Ocultar legenda de atalhos abaixo de 960px */
+      .shortcuts-footer {
+        display: none;
+      }
+    }
+
+    /* ==================== CELULAR NA HORIZONTAL (PAISAGEM) ==================== */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .only-desktop,
+      .kb-hint,
+      .brand-sub,
+      #btnFullscreen,
+      .shortcuts-footer {
+        display: none;
+      }
+
+      .only-mobile {
+        display: inline;
+      }
+
+      html, body {
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .app-shell {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 5px 10px;
+      }
+
+      .brand {
+        flex: 0 1 auto;
+      }
+
+      .brand h1 {
+        font-size: 13px;
+      }
+
+      .equations-bar {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        width: auto;
+      }
+
+      .eq-pill {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+
+      .eq-sep {
+        display: none;
+      }
+
+      .eq-formula {
+        font-size: 9px;
+        line-height: 1.1;
+      }
+
+      .eq-value {
+        font-size: 11px;
+        min-width: 0 !important;
+        text-align: center;
+      }
+
+      .polarity-dot {
+        width: 6px;
+        height: 6px;
+      }
+
+      #btnReset {
+        padding: 4px 9px;
+        font-size: 11.5px;
+        min-height: 28px;
+      }
+
+      /* Palco e osciloscópio lado a lado (2 colunas) sem esmagar os gráficos */
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+        gap: 8px;
+        padding: 6px 8px;
+        overflow: visible;
+        flex: 0 0 auto;
+      }
+
+      .stage-card,
+      .scope-card {
+        width: 100%;
+        height: clamp(245px, 75dvh, 340px);
+        min-height: 245px;
+      }
+
+      .stage-hint {
+        top: 6px;
+        left: 8px;
+        font-size: 10px;
+        padding: 3px 7px;
+      }
+
+      .lenz-badge {
+        top: 6px;
+        padding: 4px 8px;
+        font-size: 10.5px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.2;
+        max-width: calc(100% - 14px);
+      }
+
+      .lenz-tag {
+        display: none;
+      }
+
+      .scope-header {
+        padding: 4px 8px;
+      }
+
+      .scope-title {
+        font-size: 12px;
+      }
+
+      .scope-status {
+        display: none;
+      }
+
+      .btn-scope {
+        padding: 3px 7px;
+        font-size: 11px;
+        min-height: 26px;
+      }
+
+      .bottom-dock {
+        padding: 7px 8px 14px;
+        gap: 7px;
+      }
+
+      .controls-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .ctrl-group {
+        flex: 0 1 auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        padding: 5px 7px;
+      }
+
+      .btn-ctrl,
+      .btn-action,
+      .btn-toggle {
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -675,19 +1071,19 @@
     <!-- ==================== BARRA SUPERIOR ==================== -->
     <header class="topbar">
       <div class="brand">
-        <h1>Indução Eletromagnética — Leis de Faraday e de Lenz</h1>
+        <h1><span class="only-desktop">Indução Eletromagnética — Leis de Faraday e de Lenz</span><span class="only-mobile">Indução — Faraday e Lenz</span></h1>
         <span class="brand-sub">Simulador Didático · 3º ano EM · UNESP/FCT – Presidente Prudente</span>
       </div>
 
       <div class="equations-bar" aria-label="Leitura algébrica em tempo real">
         <div class="eq-pill">
-          <span class="eq-formula">&Phi;<sub>B</sub> = B &middot; A &middot; cos(&phi;)</span>
+          <span class="eq-formula"><span class="only-desktop">&Phi;<sub>B</sub> = B &middot; A &middot; cos(&phi;)</span><span class="only-mobile">&Phi;<sub>B</sub> = B&middot;A&middot;cos&phi;</span></span>
           <span class="eq-sep"></span>
           <span class="eq-value" id="valPhi">+0,00 mWb</span>
         </div>
 
         <div class="eq-pill eq-emf">
-          <span class="eq-formula">&epsilon; = &minus;N &middot; (&Delta;&Phi;<sub>B</sub> / &Delta;t)</span>
+          <span class="eq-formula"><span class="only-desktop">&epsilon; = &minus;N &middot; (&Delta;&Phi;<sub>B</sub> / &Delta;t)</span><span class="only-mobile">&epsilon; = &minus;N&middot;&Delta;&Phi;<sub>B</sub>/&Delta;t</span></span>
           <span class="eq-sep"></span>
           <span class="eq-value" id="valEmf">+0,0 mV</span>
         </div>
@@ -733,13 +1129,11 @@
       <section class="card scope-card" id="scopeCard" aria-label="Osciloscópio sincronizado">
         <div class="scope-header">
           <div class="scope-title-group">
-            <span class="scope-title">Osciloscópio Sincronizado</span>
+            <span class="scope-title"><span class="only-desktop">Osciloscópio Sincronizado</span><span class="only-mobile">Osciloscópio</span></span>
             <span class="scope-status" id="scopeStatus">Ao vivo</span>
           </div>
           <div class="scope-actions">
-            <button type="button" class="btn-scope" id="btnPause" title="Pausar ou congelar gráficos (Espaço)">
-              Pausar (Espaço)
-            </button>
+            <button type="button" class="btn-scope" id="btnPause" title="Pausar ou congelar gráficos (Espaço)">Pausar<span class="kb-hint"> (Espaço)</span></button>
             <button type="button" class="btn-scope" id="btnClearScope" title="Limpar histórico dos gráficos">
               Limpar
             </button>
@@ -806,7 +1200,7 @@
             <span class="chk-dot"></span>Corrente (I)
           </button>
           <button type="button" class="btn-toggle lenz-toggle" id="togLenz" aria-pressed="false" title="Ativar camada pedagógica da Lei de Lenz (L)">
-            <span class="chk-dot"></span>Lei de Lenz (L)
+            <span class="chk-dot"></span>Lei de Lenz<span class="kb-hint"> (L)</span>
           </button>
           <button type="button" class="btn-toggle active" id="togLockAxis" aria-pressed="true">
             <span class="chk-dot"></span>Travar Eixo
@@ -1108,24 +1502,27 @@
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
 
         const sRect = el.stageCard.getBoundingClientRect();
-        layout.stageW = Math.max(320, sRect.width);
-        layout.stageH = Math.max(240, sRect.height);
+        layout.stageW = Math.max(260, sRect.width);
+        layout.stageH = Math.max(200, sRect.height);
         el.stageCanvas.width = Math.round(layout.stageW * dpr);
         el.stageCanvas.height = Math.round(layout.stageH * dpr);
         stageCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         // Escala geométrica responsiva para acomodar bobina, ímã e circuito inferior sem sobreposição
         const worldSpanX = PHYS.worldXMax - PHYS.worldXMin;
-        const scaleByWidth = (layout.stageW * 0.92) / worldSpanX;
-        const scaleByHeight = (layout.stageH * 0.36) / 6.2;
+        const isCompactStage = layout.stageW < 540 || layout.stageH < 380;
+        const scaleByWidth = (layout.stageW * (isCompactStage ? 0.94 : 0.92)) / worldSpanX;
+        const scaleByHeight = isCompactStage
+          ? (layout.stageH * 0.34) / 5.4
+          : (layout.stageH * 0.36) / 6.2;
         layout.pxPerCm = Math.min(scaleByWidth, scaleByHeight);
-        // Centro da bobina fica no centro-direita (~54,4% da largura) e a 36% da altura
+        // Centro da bobina fica no centro-direita (~54,4% da largura)
         layout.originX = layout.stageW * 0.544;
-        layout.axisY = layout.stageH * 0.365;
+        layout.axisY = layout.stageH * (isCompactStage ? 0.375 : 0.365);
 
         const gRect = el.scopeWrap.getBoundingClientRect();
-        layout.scopeW = Math.max(240, gRect.width);
-        layout.scopeH = Math.max(220, gRect.height);
+        layout.scopeW = Math.max(200, gRect.width);
+        layout.scopeH = Math.max(150, gRect.height);
         el.scopeCanvas.width = Math.round(layout.scopeW * dpr);
         el.scopeCanvas.height = Math.round(layout.scopeH * dpr);
         scopeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1336,7 +1733,7 @@
       function setPaused(paused) {
         state.paused = paused;
         el.btnPause.classList.toggle('active', paused);
-        el.btnPause.textContent = paused ? 'Retomar (Espaço)' : 'Pausar (Espaço)';
+        el.btnPause.innerHTML = (paused ? 'Retomar' : 'Pausar') + '<span class="kb-hint"> (Espaço)</span>';
         el.scopeStatus.textContent = paused ? 'Congelado' : 'Ao vivo';
         el.scopeStatus.classList.toggle('paused', paused);
       }
@@ -1583,7 +1980,9 @@
           turnXs,
           leftFaceX: turnXs[0] - rx * 0.85,
           rightFaceX: turnXs[N - 1] + rx * 0.85,
-          wireRadius: Math.max(3.4, Math.min(6.2, px * 0.175))
+          wireRadius: px < 15
+            ? Math.max(2.2, Math.min(6.2, px * 0.22))
+            : Math.max(3.4, Math.min(6.2, px * 0.175))
         };
       }
 
@@ -1912,7 +2311,9 @@
         ctx.stroke();
 
         // Letras N e S sempre em pé (desfazendo a rotação theta localmente)
-        const fontSize = Math.max(15, Math.round(h * 0.54));
+        const fontSize = h >= 28
+          ? Math.max(15, Math.round(h * 0.54))
+          : Math.max(10.5, Math.round(h * 0.56));
         ctx.font = `800 ${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -1934,26 +2335,67 @@
       }
 
       function getCircuitGeometry(W, H, coil, cy) {
-        const topBusY = Math.min(cy + coil.ry + Math.max(16, H * 0.045), H * 0.62);
-        const bottomBusY = Math.min(H - Math.max(48, H * 0.115), topBusY + Math.max(66, H * 0.21));
-        const leftX = Math.max(54, Math.min(W * 0.14, coil.turnXs[0] - 85));
-        const rightX = Math.min(W - 54, Math.max(W * 0.86, coil.turnXs[coil.turnXs.length - 1] + 85));
+        const compact = W < 540 || H < 380;
+        if (!compact) {
+          const topBusY = Math.min(cy + coil.ry + Math.max(16, H * 0.045), H * 0.62);
+          const bottomBusY = Math.min(H - Math.max(48, H * 0.115), topBusY + Math.max(66, H * 0.21));
+          const leftX = Math.max(54, Math.min(W * 0.14, coil.turnXs[0] - 85));
+          const rightX = Math.min(W - 54, Math.max(W * 0.86, coil.turnXs[coil.turnXs.length - 1] + 85));
+          const span = rightX - leftX;
+
+          const galvX = leftX + span * 0.24;
+          const galvY = bottomBusY;
+          const galvR = Math.max(28, Math.min(44, H * 0.095));
+
+          const resX = leftX + span * 0.52;
+          const resY = bottomBusY;
+          const resHalfW = Math.max(26, Math.min(42, span * 0.065));
+
+          const ledCenterX = leftX + span * 0.78;
+          const ledY = bottomBusY;
+          const ledBranchH = Math.max(18, Math.min(26, H * 0.052));
+          const ledHalfSpan = Math.max(44, Math.min(68, span * 0.11));
+
+          return {
+            compact: false,
+            topBusY,
+            bottomBusY,
+            leftX,
+            rightX,
+            galvX,
+            galvY,
+            galvR,
+            resX,
+            resY,
+            resHalfW,
+            ledCenterX,
+            ledY,
+            ledBranchH,
+            ledHalfSpan
+          };
+        }
+
+        const leftX = Math.max(14, W * 0.042);
+        const rightX = W - leftX;
         const span = rightX - leftX;
+        const topBusY = Math.min(cy + coil.ry + Math.max(9, H * 0.032), H * 0.55);
+        const ledBranchH = Math.max(13, Math.min(19, H * 0.056));
+        const bottomBusY = Math.min(H - Math.max(36, ledBranchH + 26), topBusY + Math.max(50, H * 0.24));
 
-        const galvX = leftX + span * 0.24;
+        const galvX = leftX + span * 0.20;
         const galvY = bottomBusY;
-        const galvR = Math.max(28, Math.min(44, H * 0.095));
+        const galvR = Math.max(19, Math.min(28, Math.min(H * 0.095, span * 0.086)));
 
-        const resX = leftX + span * 0.52;
+        const resX = leftX + span * 0.49;
         const resY = bottomBusY;
-        const resHalfW = Math.max(26, Math.min(42, span * 0.065));
+        const resHalfW = Math.max(15, Math.min(26, span * 0.066));
 
-        const ledCenterX = leftX + span * 0.78;
+        const ledCenterX = leftX + span * 0.79;
         const ledY = bottomBusY;
-        const ledBranchH = Math.max(18, Math.min(26, H * 0.052));
-        const ledHalfSpan = Math.max(44, Math.min(68, span * 0.11));
+        const ledHalfSpan = Math.max(25, Math.min(42, span * 0.115));
 
         return {
+          compact: true,
           topBusY,
           bottomBusY,
           leftX,
@@ -1977,7 +2419,7 @@
         // 1) Fios estruturais limpos do circuito externo (sem cruzamentos)
         ctx.save();
         ctx.strokeStyle = wireCol;
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = c.compact ? 2.1 : 2.6;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
 
@@ -2029,7 +2471,7 @@
         for (const nx of [nodeL, nodeR]) {
           ctx.fillStyle = wireCol;
           ctx.beginPath();
-          ctx.arc(nx, c.ledY, 3.8, 0, Math.PI * 2);
+          ctx.arc(nx, c.ledY, c.compact ? 3.0 : 3.8, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
@@ -2046,6 +2488,8 @@
             : `rgba(37, 99, 235, ${alpha})`;
           const dirRight = state.current > 0;
           const phase = (((state.currentPhase * 0.9) % 1) + 1) % 1;
+          const arrowBgSize = c.compact ? 5.0 : 6.0;
+          const arrowFgSize = c.compact ? 4.0 : 4.9;
 
           const drawWireFlow = (x1, y1, x2, y2, count) => {
             const angle = Math.atan2(y2 - y1, x2 - x1);
@@ -2057,8 +2501,8 @@
               const px = x1 + (x2 - x1) * t;
               const py = y1 + (y2 - y1) * t;
               const ang = dirRight ? angle : angle + Math.PI;
-              drawArrowHead(ctx, px, py, ang, 6.0, '#FFFFFF');
-              drawArrowHead(ctx, px, py, ang, 4.9, col);
+              drawArrowHead(ctx, px, py, ang, arrowBgSize, '#FFFFFF');
+              drawArrowHead(ctx, px, py, ang, arrowFgSize, col);
             }
           };
 
@@ -2075,12 +2519,12 @@
         }
 
         // 3) Desenha os 3 componentes: Galvanômetro, Resistor e Par de LEDs
-        drawGalvanometer(ctx, c.galvX, c.galvY, c.galvR);
-        drawResistor(ctx, c.resX, c.resY, c.resHalfW);
-        drawAntiparallelLEDs(ctx, c.ledCenterX, c.ledY, c.ledBranchH);
+        drawGalvanometer(ctx, c.galvX, c.galvY, c.galvR, c.compact);
+        drawResistor(ctx, c.resX, c.resY, c.resHalfW, c.compact);
+        drawAntiparallelLEDs(ctx, c.ledCenterX, c.ledY, c.ledBranchH, c.compact);
       }
 
-      function drawGalvanometer(ctx, cx, cy, r) {
+      function drawGalvanometer(ctx, cx, cy, r, compact) {
         ctx.save();
         // Corpo circular do instrumento com sombra sutil
         ctx.shadowColor = 'rgba(15, 41, 74, 0.12)';
@@ -2094,16 +2538,16 @@
 
         ctx.save();
         ctx.strokeStyle = PALETTE.navy;
-        ctx.lineWidth = 2.4;
+        ctx.lineWidth = compact ? 2.0 : 2.4;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
 
         // Anel interno
         ctx.strokeStyle = '#E2E8F0';
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
-        ctx.arc(cx, cy, r - 4, 0, Math.PI * 2);
+        ctx.arc(cx, cy, r - (compact ? 3 : 4), 0, Math.PI * 2);
         ctx.stroke();
 
         // Escala graduada (-55° a +55° em torno do topo -90°)
@@ -2116,15 +2560,16 @@
           const ang = -Math.PI * 0.5 + frac * maxSweep;
           const isZero = i === 0;
           ctx.strokeStyle = isZero ? PALETTE.navy : '#64748B';
-          ctx.lineWidth = isZero ? 2.0 : 1.2;
+          ctx.lineWidth = isZero ? 1.8 : 1.1;
           ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(ang) * (isZero ? tickInner - 2 : tickInner), cy + Math.sin(ang) * (isZero ? tickInner - 2 : tickInner));
+          ctx.moveTo(cx + Math.cos(ang) * (isZero ? tickInner - 1.5 : tickInner), cy + Math.sin(ang) * (isZero ? tickInner - 1.5 : tickInner));
           ctx.lineTo(cx + Math.cos(ang) * tickOuter, cy + Math.sin(ang) * tickOuter);
           ctx.stroke();
         }
 
         // Sinais −, 0 e + na escala
-        ctx.font = `700 ${Math.max(10, Math.round(r * 0.27))}px ${getComputedStyle(document.body).fontFamily}`;
+        const scaleFont = compact ? Math.max(8, Math.round(r * 0.30)) : Math.max(10, Math.round(r * 0.27));
+        ctx.font = `700 ${scaleFont}px ${getComputedStyle(document.body).fontFamily}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
@@ -2137,9 +2582,9 @@
         ctx.fillStyle = PALETTE.southBlue;
         ctx.fillText('+', cx + r * 0.50, cy - r * 0.34);
 
-        // Rótulo central "G (mA)"
+        // Rótulo central "mA"
         ctx.fillStyle = PALETTE.slate500;
-        ctx.font = `700 ${Math.max(9, Math.round(r * 0.23))}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `700 ${compact ? Math.max(7.5, Math.round(r * 0.27)) : Math.max(9, Math.round(r * 0.23))}px ${getComputedStyle(document.body).fontFamily}`;
         ctx.fillText('mA', cx, cy + r * 0.42);
 
         // Ponteiro amortecido
@@ -2149,27 +2594,27 @@
         const needleLen = r * 0.82;
 
         ctx.strokeStyle = PALETTE.gold;
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = compact ? 2.1 : 2.6;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(cx - Math.cos(needleAng) * 5, pivotY - Math.sin(needleAng) * 5);
+        ctx.moveTo(cx - Math.cos(needleAng) * 4, pivotY - Math.sin(needleAng) * 4);
         ctx.lineTo(cx + Math.cos(needleAng) * needleLen, pivotY + Math.sin(needleAng) * needleLen);
         ctx.stroke();
 
         // Pivô
         ctx.fillStyle = PALETTE.navy;
         ctx.beginPath();
-        ctx.arc(cx, pivotY, 4.2, 0, Math.PI * 2);
+        ctx.arc(cx, pivotY, compact ? 3.2 : 4.2, 0, Math.PI * 2);
         ctx.fill();
 
         // Legenda abaixo do galvanômetro
         ctx.fillStyle = PALETTE.navy;
-        ctx.font = `700 ${Math.max(11, Math.round(r * 0.30))}px ${getComputedStyle(document.body).fontFamily}`;
-        ctx.fillText('Galvanômetro', cx, cy + r + 14);
+        ctx.font = `700 ${compact ? 10 : Math.max(11, Math.round(r * 0.30))}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.fillText('Galvanômetro', cx, cy + r + (compact ? 11 : 14));
         ctx.restore();
       }
 
-      function drawResistor(ctx, cx, cy, halfW) {
+      function drawResistor(ctx, cx, cy, halfW, compact) {
         ctx.save();
         // Fundo branco atrás do zigue-zague para apagar o fio contínuo
         ctx.fillStyle = '#FFFFFF';
@@ -2177,11 +2622,11 @@
 
         // Zigue-zague clássico do resistor
         ctx.strokeStyle = PALETTE.navy;
-        ctx.lineWidth = 2.4;
+        ctx.lineWidth = compact ? 2.0 : 2.4;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
         const peaks = 6;
-        const amp = 8.5;
+        const amp = compact ? 6.5 : 8.5;
         ctx.beginPath();
         ctx.moveTo(cx - halfW, cy);
         for (let i = 0; i < peaks; i++) {
@@ -2193,14 +2638,14 @@
         ctx.stroke();
 
         ctx.fillStyle = PALETTE.navy;
-        ctx.font = `700 12px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `700 ${compact ? 10.5 : 12}px ${getComputedStyle(document.body).fontFamily}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillText(`R = ${state.R} Ω`, cx, cy + 14);
+        ctx.fillText(`R = ${state.R} Ω`, cx, cy + (compact ? 11 : 14));
         ctx.restore();
       }
 
-      function drawAntiparallelLEDs(ctx, cx, cy, branchH) {
+      function drawAntiparallelLEDs(ctx, cx, cy, branchH, compact) {
         const rIntensity = state.current < -PHYS.curThreshold
           ? Math.min(1, Math.abs(state.current) / 8.0)
           : 0;
@@ -2209,27 +2654,28 @@
           : 0;
 
         // LED Vermelho (ramo superior, apontando para a ESQUERDA |◁, conduz I < 0)
-        drawSingleLED(ctx, cx, cy - branchH, -1, PALETTE.northRed, rIntensity, 'LED (−)', 'top');
+        drawSingleLED(ctx, cx, cy - branchH, -1, PALETTE.northRed, rIntensity, 'LED (−)', 'top', compact);
 
         // LED Azul (ramo inferior, apontando para a DIREITA ▷|, conduz I > 0)
-        drawSingleLED(ctx, cx, cy + branchH, +1, PALETTE.southBlue, bIntensity, 'LED (+)', 'bottom');
+        drawSingleLED(ctx, cx, cy + branchH, +1, PALETTE.southBlue, bIntensity, 'LED (+)', 'bottom', compact);
 
         ctx.save();
         ctx.fillStyle = PALETTE.navy;
-        ctx.font = `700 11.5px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `700 ${compact ? 9.8 : 11.5}px ${getComputedStyle(document.body).fontFamily}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillText('LEDs em antiparalelo', cx, cy + branchH + 30);
+        ctx.fillText('LEDs em antiparalelo', cx, cy + branchH + (compact ? 23 : 30));
         ctx.restore();
       }
 
-      function drawSingleLED(ctx, cx, cy, dir, color, intensity, label, labelPos) {
+      function drawSingleLED(ctx, cx, cy, dir, color, intensity, label, labelPos, compact) {
+        const capR = compact ? 9.5 : 12.5;
         ctx.save();
         // Halo luminoso proporcional a |I|
         if (intensity > 0.01) {
-          const glowR = 16 + intensity * 26;
+          const glowR = (compact ? 12 : 16) + intensity * (compact ? 18 : 26);
           const rgb = color === PALETTE.northRed ? '200, 62, 55' : '37, 99, 235';
-          const grad = ctx.createRadialGradient(cx, cy, 3, cx, cy, glowR);
+          const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, glowR);
           grad.addColorStop(0, `rgba(${rgb}, ${0.55 + intensity * 0.4})`);
           grad.addColorStop(0.55, `rgba(${rgb}, ${0.22 * intensity})`);
           grad.addColorStop(1, `rgba(${rgb}, 0)`);
@@ -2242,7 +2688,7 @@
         // Encapsulamento translúcido circular do diodo emissor de luz
         ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
-        ctx.arc(cx, cy, 12.5, 0, Math.PI * 2);
+        ctx.arc(cx, cy, capR, 0, Math.PI * 2);
         ctx.fill();
 
         const rgb = color === PALETTE.northRed ? '200, 62, 55' : '37, 99, 235';
@@ -2250,14 +2696,14 @@
           ? `rgba(${rgb}, ${0.24 + intensity * 0.65})`
           : 'rgba(226, 232, 240, 0.45)';
         ctx.strokeStyle = intensity > 0.01 ? color : '#94A3B8';
-        ctx.lineWidth = intensity > 0.01 ? 2.2 : 1.5;
+        ctx.lineWidth = intensity > 0.01 ? 2.0 : 1.4;
         ctx.beginPath();
-        ctx.arc(cx, cy, 12.5, 0, Math.PI * 2);
+        ctx.arc(cx, cy, capR, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
         // Símbolo interno do diodo (triângulo + barra cátodo apontando para `dir`)
-        const s = 6.2;
+        const s = compact ? 4.6 : 6.2;
         ctx.fillStyle = intensity > 0.25 ? '#FFFFFF' : color;
         ctx.beginPath();
         ctx.moveTo(cx + dir * s, cy);
@@ -2267,7 +2713,7 @@
         ctx.fill();
 
         ctx.strokeStyle = intensity > 0.25 ? '#FFFFFF' : color;
-        ctx.lineWidth = 2.0;
+        ctx.lineWidth = compact ? 1.6 : 2.0;
         ctx.beginPath();
         ctx.moveTo(cx + dir * s, cy - s * 0.88);
         ctx.lineTo(cx + dir * s, cy + s * 0.88);
@@ -2275,19 +2721,21 @@
 
         // Rótulo limpo acima (LED superior) ou abaixo (LED inferior) sem cruzar os fios
         ctx.fillStyle = intensity > 0.05 ? color : PALETTE.slate500;
-        ctx.font = `700 10.5px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `700 ${compact ? 9 : 10.5}px ${getComputedStyle(document.body).fontFamily}`;
         ctx.textAlign = 'center';
+        const lblGap = compact ? 11.5 : 15.5;
         if (labelPos === 'top') {
           ctx.textBaseline = 'bottom';
-          ctx.fillText(label, cx, cy - 15.5);
+          ctx.fillText(label, cx, cy - lblGap);
         } else {
           ctx.textBaseline = 'top';
-          ctx.fillText(label, cx, cy + 15.5);
+          ctx.fillText(label, cx, cy + lblGap);
         }
         ctx.restore();
       }
 
       function drawLenzOverlay(ctx, coil, mx, my, cy, px) {
+        const compact = layout.stageW < 540 || layout.stageH < 380;
         const leftNorth = state.current < 0;
         const leftPole = leftNorth ? 'N' : 'S';
         const rightPole = leftNorth ? 'S' : 'N';
@@ -2297,6 +2745,7 @@
         const coilLeft = coil.turnXs[0];
         const coilRight = coil.turnXs[coil.turnXs.length - 1] + coil.spacing;
         const coilCenter = (coilLeft + coilRight) * 0.5;
+        const badgeR = compact ? 11 : 15;
 
         // 1) Polos induzidos nas faces esquerda e direita da bobina
         function drawPoleBadge(x, y, letter, color) {
@@ -2305,39 +2754,41 @@
           ctx.shadowBlur = 8;
           ctx.fillStyle = color;
           ctx.beginPath();
-          ctx.arc(x, y, 15, 0, Math.PI * 2);
+          ctx.arc(x, y, badgeR, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
           ctx.save();
           ctx.strokeStyle = '#FFFFFF';
-          ctx.lineWidth = 2.2;
+          ctx.lineWidth = compact ? 1.8 : 2.2;
           ctx.beginPath();
-          ctx.arc(x, y, 15, 0, Math.PI * 2);
+          ctx.arc(x, y, badgeR, 0, Math.PI * 2);
           ctx.stroke();
 
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = `800 14px ${getComputedStyle(document.body).fontFamily}`;
+          ctx.font = `800 ${compact ? 11 : 14}px ${getComputedStyle(document.body).fontFamily}`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(letter, x, y + 0.5);
           ctx.restore();
         }
 
-        const badgeY = cy - coil.ry - 22;
-        drawPoleBadge(coilLeft - 6, badgeY, leftPole, leftColor);
-        drawPoleBadge(coilRight + 6, badgeY, rightPole, rightColor);
+        const badgeY = cy - coil.ry - (compact ? 14 : 22);
+        drawPoleBadge(coilLeft - (compact ? 4 : 6), badgeY, leftPole, leftColor);
+        drawPoleBadge(coilRight + (compact ? 4 : 6), badgeY, rightPole, rightColor);
 
         // 2) Vetor B_ind em dourado (#D49A2A) sobre o centro da bobina
         // Regra: I < 0 => B_ind aponta para a esquerda (-1); I > 0 => B_ind aponta para a direita (+1)
         const bDir = state.current < 0 ? -1 : 1;
         const bMagFrac = Math.min(1, 0.35 + Math.abs(state.emf) / 140);
-        const arrowHalf = Math.max(24, Math.min(54, 48 * bMagFrac));
-        const bY = badgeY - 18;
+        const arrowHalf = compact
+          ? Math.max(18, Math.min(34, 30 * bMagFrac))
+          : Math.max(24, Math.min(54, 48 * bMagFrac));
+        const bY = badgeY - (compact ? 14 : 18);
 
         ctx.save();
         ctx.strokeStyle = PALETTE.gold;
-        ctx.lineWidth = 4.2;
+        ctx.lineWidth = compact ? 3.2 : 4.2;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(coilCenter - bDir * arrowHalf, bY);
@@ -2349,30 +2800,29 @@
           coilCenter + bDir * arrowHalf,
           bY,
           bDir > 0 ? 0 : Math.PI,
-          9.5,
+          compact ? 7.5 : 9.5,
           PALETTE.gold
         );
 
         // Rótulo "B_ind" com subscrito limpo e fundo branco para legibilidade em projetor
         const fontBase = getComputedStyle(document.body).fontFamily;
         ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(coilCenter - 22, bY - 23, 44, 17);
+        ctx.fillRect(coilCenter - (compact ? 18 : 22), bY - (compact ? 18 : 23), compact ? 36 : 44, compact ? 13 : 17);
         ctx.fillStyle = PALETTE.copper;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        ctx.font = `800 13.5px ${fontBase}`;
+        ctx.font = `800 ${compact ? 11 : 13.5}px ${fontBase}`;
         const wB = ctx.measureText('B').width;
-        ctx.font = `800 9.5px ${fontBase}`;
+        ctx.font = `800 ${compact ? 8 : 9.5}px ${fontBase}`;
         const wInd = ctx.measureText('ind').width;
         const startBx = coilCenter - (wB + wInd) * 0.5;
-        ctx.font = `800 13.5px ${fontBase}`;
-        ctx.fillText('B', startBx, bY - 8);
-        ctx.font = `800 9.5px ${fontBase}`;
-        ctx.fillText('ind', startBx + wB + 0.5, bY - 5);
+        ctx.font = `800 ${compact ? 11 : 13.5}px ${fontBase}`;
+        ctx.fillText('B', startBx, bY - (compact ? 6 : 8));
+        ctx.font = `800 ${compact ? 8 : 9.5}px ${fontBase}`;
+        ctx.fillText('ind', startBx + wB + 0.5, bY - (compact ? 4 : 5));
         ctx.restore();
 
         // 3) Setas de Força Magnética (REPULSÃO ou ATRAÇÃO) atuando no ímã
-        const onLeft = state.magX < PHYS.coilCenterX;
         const nearZeroCenter = Math.abs(state.magX - PHYS.coilCenterX) < 0.7;
         if (!nearZeroCenter && Math.abs(state.forceX) > 2.5 && !state.isFlipping) {
           const isRepulsion = (state.magX - PHYS.coilCenterX) * state.forceX > 0;
@@ -2381,34 +2831,37 @@
           const fLabel = isRepulsion ? 'REPULSÃO' : 'ATRAÇÃO';
 
           const magHalfW = PHYS.magLength * px * 0.5;
-          const fy = my - PHYS.magHeight * px * 0.5 - 20;
+          const fy = my - PHYS.magHeight * px * 0.5 - (compact ? 14 : 20);
           const fStartX = mx;
-          const fEndX = mx + fDir * Math.max(42, Math.min(72, magHalfW * 0.95));
+          const fEndX = mx + fDir * (compact
+            ? Math.max(26, Math.min(44, magHalfW * 0.95))
+            : Math.max(42, Math.min(72, magHalfW * 0.95)));
 
           ctx.save();
           ctx.strokeStyle = PALETTE.navy;
-          ctx.lineWidth = 3.2;
+          ctx.lineWidth = compact ? 2.4 : 3.2;
           ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.moveTo(fStartX, fy);
           ctx.lineTo(fEndX, fy);
           ctx.stroke();
-          drawArrowHead(ctx, fEndX, fy, fDir > 0 ? 0 : Math.PI, 8.5, PALETTE.navy);
+          drawArrowHead(ctx, fEndX, fy, fDir > 0 ? 0 : Math.PI, compact ? 6.5 : 8.5, PALETTE.navy);
 
-          ctx.font = `800 12px ${getComputedStyle(document.body).fontFamily}`;
-          const textW = ctx.measureText(fLabel).width + 12;
+          ctx.font = `800 ${compact ? 10 : 12}px ${getComputedStyle(document.body).fontFamily}`;
+          const textW = ctx.measureText(fLabel).width + (compact ? 9 : 12);
           const labelX = (fStartX + fEndX) * 0.5;
-          drawRoundedRect(ctx, labelX - textW * 0.5, fy - 24, textW, 18, 5);
+          const boxH = compact ? 15 : 18;
+          drawRoundedRect(ctx, labelX - textW * 0.5, fy - (boxH + 5), textW, boxH, 4.5);
           ctx.fillStyle = PALETTE.goldSoft;
           ctx.fill();
           ctx.strokeStyle = PALETTE.gold;
-          ctx.lineWidth = 1.3;
+          ctx.lineWidth = 1.2;
           ctx.stroke();
 
           ctx.fillStyle = PALETTE.navy;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(fLabel, labelX, fy - 15);
+          ctx.fillText(fLabel, labelX, fy - (boxH * 0.5 + 5));
           ctx.restore();
         }
       }
@@ -2420,20 +2873,21 @@
         const ctx = scopeCtx;
         const W = layout.scopeW;
         const H = layout.scopeH;
+        const compact = W < 360 || H < 280;
 
         ctx.clearRect(0, 0, W, H);
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, W, H);
 
         // Dimensões compartilhadas exatamente entre ambos os gráficos (alinhamento vertical 1:1)
-        const padLeft = 56;
-        const padRight = 20;
-        const padTop = 26;
-        const padBottom = 26;
-        const gapBetween = 34;
+        const padLeft = compact ? 40 : 56;
+        const padRight = compact ? 12 : 20;
+        const padTop = compact ? 17 : 26;
+        const padBottom = compact ? 17 : 26;
+        const gapBetween = compact ? 20 : 34;
 
         const plotW = Math.max(80, W - padLeft - padRight);
-        const totalPlotH = Math.max(120, H - padTop - padBottom - gapBetween);
+        const totalPlotH = Math.max(80, H - padTop - padBottom - gapBetween);
         const topH = totalPlotH * 0.5;
         const botH = totalPlotH * 0.5;
 
@@ -2467,7 +2921,7 @@
           }
 
           // Linhas horizontais
-          ctx.font = `600 10.5px ${getComputedStyle(document.body).fontFamily}`;
+          ctx.font = `600 ${compact ? 9.5 : 10.5}px ${getComputedStyle(document.body).fontFamily}`;
           ctx.textAlign = 'right';
           ctx.textBaseline = 'middle';
 
@@ -2483,7 +2937,7 @@
 
             ctx.fillStyle = isZero ? PALETTE.navy : PALETTE.slate500;
             const lbl = tv > 0 ? `+${tv}` : (tv < 0 ? `−${Math.abs(tv)}` : '0');
-            ctx.fillText(lbl, padLeft - 7, gy);
+            ctx.fillText(lbl, padLeft - (compact ? 5 : 7), gy);
           }
 
           // Borda da área de plotagem
@@ -2493,28 +2947,31 @@
 
           // Título acima do gráfico (suportando subscrito limpo para Φ_B)
           const fontFam = getComputedStyle(document.body).fontFamily;
+          const titleFontSize = compact ? 10.5 : 12.5;
+          const subFontSize = compact ? 8 : 9;
+          const titleY = y0 - (compact ? 4 : 7);
           ctx.textAlign = 'left';
           ctx.textBaseline = 'alphabetic';
           ctx.fillStyle = PALETTE.navy;
           if (titleText.includes('Φ_B')) {
             const prefix = 'Fluxo Magnético Φ';
-            ctx.font = `700 12.5px ${fontFam}`;
-            ctx.fillText(prefix, padLeft, y0 - 7);
+            ctx.font = `700 ${titleFontSize}px ${fontFam}`;
+            ctx.fillText(prefix, padLeft, titleY);
             const wPre = ctx.measureText(prefix).width;
-            ctx.font = `700 9px ${fontFam}`;
-            ctx.fillText('B', padLeft + wPre + 0.5, y0 - 4.5);
+            ctx.font = `700 ${subFontSize}px ${fontFam}`;
+            ctx.fillText('B', padLeft + wPre + 0.5, titleY + 2.2);
             const wSub = ctx.measureText('B').width;
-            ctx.font = `700 12.5px ${fontFam}`;
-            ctx.fillText('(t)', padLeft + wPre + wSub + 1, y0 - 7);
+            ctx.font = `700 ${titleFontSize}px ${fontFam}`;
+            ctx.fillText('(t)', padLeft + wPre + wSub + 1, titleY);
           } else {
-            ctx.font = `700 12.5px ${fontFam}`;
-            ctx.fillText(titleText, padLeft, y0 - 7);
+            ctx.font = `700 ${titleFontSize}px ${fontFam}`;
+            ctx.fillText(titleText, padLeft, titleY);
           }
 
           ctx.textAlign = 'right';
-          ctx.font = `600 11px ${fontFam}`;
+          ctx.font = `600 ${compact ? 9.5 : 11}px ${fontFam}`;
           ctx.fillStyle = PALETTE.slate500;
-          ctx.fillText(unitText, padLeft + plotW, y0 - 7);
+          ctx.fillText(unitText, padLeft + plotW, titleY);
           ctx.restore();
 
           return { yMid, valToY };
@@ -2524,7 +2981,7 @@
           topY0,
           topH,
           PHYS.scopePhiMax,
-          [10, 5, 0, -5, -10],
+          compact ? [10, 0, -10] : [10, 5, 0, -5, -10],
           'Fluxo Magnético Φ_B(t)',
           'mWb',
           false
@@ -2534,7 +2991,7 @@
           botY0,
           botH,
           PHYS.scopeEmfMax,
-          [400, 200, 0, -200, -400],
+          compact ? [400, 0, -400] : [400, 200, 0, -200, -400],
           'fem Induzida ε(t)',
           'mV',
           true
@@ -2567,14 +3024,14 @@
             else ctx.lineTo(x, y);
           }
           ctx.strokeStyle = PALETTE.navy;
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = compact ? 2.0 : 2.5;
           ctx.lineJoin = 'round';
           ctx.stroke();
 
           const lastTop = visible[visible.length - 1];
           ctx.fillStyle = PALETTE.navy;
           ctx.beginPath();
-          ctx.arc(timeToX(lastTop.t), topFrame.valToY(lastTop.phi), 3.8, 0, Math.PI * 2);
+          ctx.arc(timeToX(lastTop.t), topFrame.valToY(lastTop.phi), compact ? 3.0 : 3.8, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
@@ -2625,7 +3082,7 @@
             else ctx.lineTo(x, y);
           }
           ctx.strokeStyle = PALETTE.gold;
-          ctx.lineWidth = 2.6;
+          ctx.lineWidth = compact ? 2.1 : 2.6;
           ctx.lineJoin = 'round';
           ctx.stroke();
 
@@ -2635,14 +3092,14 @@
             : (lastBot.emf < 0 ? PALETTE.northRed : PALETTE.southBlue);
           ctx.fillStyle = dotColor;
           ctx.beginPath();
-          ctx.arc(timeToX(lastBot.t), botFrame.valToY(lastBot.emf), 4.0, 0, Math.PI * 2);
+          ctx.arc(timeToX(lastBot.t), botFrame.valToY(lastBot.emf), compact ? 3.2 : 4.0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
 
         // Eixo inferior de tempo relativo (0 s até -8 s)
         ctx.save();
-        ctx.font = `600 10.5px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `600 ${compact ? 9.5 : 10.5}px ${getComputedStyle(document.body).fontFamily}`;
         ctx.fillStyle = PALETTE.slate500;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
@@ -2650,7 +3107,7 @@
           const tx = padLeft + ((PHYS.scopeWindow - dtSec) / PHYS.scopeWindow) * plotW;
           ctx.textAlign = dtSec === 0 ? 'right' : 'center';
           const label = dtSec === 0 ? 'Agora' : `−${dtSec} s`;
-          ctx.fillText(label, tx, botY0 + botH + 5);
+          ctx.fillText(label, tx, botY0 + botH + (compact ? 3.5 : 5));
         }
         ctx.restore();
 
@@ -2722,7 +3179,7 @@
       /* ===================================================================
          12. INTERAÇÃO DE PONTEIRO (ARRASTE DO ÍMÃ) E CONTROLES DE UI
          =================================================================== */
-      function hitTestMagnet(canvasX, canvasY) {
+      function hitTestMagnet(canvasX, canvasY, isTouch = false) {
         const mx = worldToCanvasX(state.magX);
         const my = worldToCanvasY(state.magY);
         const dx = canvasX - mx;
@@ -2731,8 +3188,10 @@
         const sinT = Math.sin(-state.theta);
         const localX = dx * cosT - dy * sinT;
         const localY = dx * sinT + dy * cosT;
-        const halfW = PHYS.magLength * layout.pxPerCm * 0.55;
-        const halfH = PHYS.magHeight * layout.pxPerCm * 0.78;
+        // Área de captura ampliada (+30px em todas as direções) para arraste confortável por toque
+        const touchPad = isTouch ? 30 : 0;
+        const halfW = PHYS.magLength * layout.pxPerCm * 0.55 + touchPad;
+        const halfH = PHYS.magHeight * layout.pxPerCm * 0.78 + touchPad;
         return Math.abs(localX) <= halfW && Math.abs(localY) <= halfH;
       }
 
@@ -2750,9 +3209,11 @@
         const rect = el.stageCanvas.getBoundingClientRect();
         const px = e.clientX - rect.left;
         const py = e.clientY - rect.top;
+        const isTouch = e.pointerType === 'touch';
 
-        if (hitTestMagnet(px, py)) {
-          // Clicar no ímã em modo automático troca imediatamente para arraste Manual
+        if (hitTestMagnet(px, py, isTouch)) {
+          e.preventDefault();
+          // Clicar ou tocar no ímã em modo automático troca imediatamente para arraste Manual
           if (state.mode !== 'manual') {
             setMode('manual');
           }
@@ -2763,7 +3224,11 @@
           state.dragPointerId = e.pointerId;
           state.dragOffsetX = state.magX - canvasToWorldX(px);
           state.dragOffsetY = state.magY - canvasToWorldY(py);
-          el.stageCanvas.setPointerCapture(e.pointerId);
+          try {
+            el.stageCanvas.setPointerCapture(e.pointerId);
+          } catch (_) {
+            // Ignora caso o ponteiro sintético não possua captura ativa
+          }
           updateStageCursor();
         }
       });
@@ -2774,13 +3239,14 @@
         const py = e.clientY - rect.top;
 
         if (state.isDragging && e.pointerId === state.dragPointerId) {
+          e.preventDefault();
           const rawX = canvasToWorldX(px) + state.dragOffsetX;
           const rawY = state.lockAxis ? 0 : canvasToWorldY(py) + state.dragOffsetY;
           const clamped = clampMagnetPosition(rawX, rawY);
           state.targetX = clamped.x;
           state.targetY = clamped.y;
-        } else {
-          state.isHoveringMagnet = hitTestMagnet(px, py);
+        } else if (e.pointerType !== 'touch') {
+          state.isHoveringMagnet = hitTestMagnet(px, py, false);
           updateStageCursor();
         }
       });
@@ -2789,6 +3255,11 @@
         if (state.isDragging && e.pointerId === state.dragPointerId) {
           state.isDragging = false;
           state.dragPointerId = null;
+          try {
+            el.stageCanvas.releasePointerCapture(e.pointerId);
+          } catch (_) {
+            // Ponteiro já liberado
+          }
           updateStageCursor();
         }
       }
@@ -2799,6 +3270,14 @@
         state.isHoveringMagnet = false;
         updateStageCursor();
       });
+
+      // Garante bloqueio total de rolagem/pull-to-refresh exclusivamente ao tocar/arrastar sobre o palco
+      el.stageCanvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+      }, { passive: false });
+      el.stageCanvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+      }, { passive: false });
 
       // Crosshair sincronizado no osciloscópio
       el.scopeCanvas.addEventListener('mousemove', (e) => {
@@ -2938,8 +3417,12 @@
         requestAnimationFrame(frame);
       }
 
-      // Inicialização
+      // Inicialização e recálculo automático em mudança de orientação
       window.addEventListener('resize', resizeCanvases);
+      window.addEventListener('orientationchange', () => {
+        resizeCanvases();
+        setTimeout(resizeCanvases, 180);
+      });
       resizeCanvases();
       resetSimulation();
       requestAnimationFrame((now) => {
