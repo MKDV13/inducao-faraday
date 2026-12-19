@@ -382,6 +382,51 @@
       border-color: var(--gold-border);
     }
 
+    .sat-badge {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: clamp(9.5px, 0.66vw, 10.5px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FCA5A5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sat-badge.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-scope-step {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-scope-step[hidden] {
+      display: none;
+    }
+
+    .btn-action.flipping {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-action.flipping .mini-pole {
+      opacity: 0.6;
+    }
+
+    #flipLabel {
+      display: inline-block;
+      min-width: 11.8ch;
+      text-align: center;
+    }
+
     .scope-actions {
       display: flex;
       align-items: center;
@@ -672,6 +717,11 @@
       }
     }
 
+    @media (max-width: 1480px) {
+      .scope-sync-word { display: none; }
+      #btnPause .kb-hint { display: none; }
+    }
+
     @media (max-width: 1280px) {
       .brand-sub { display: none; }
     }
@@ -827,7 +877,9 @@
       }
 
       .scope-header {
-        padding: 5px 9px;
+        padding: 5px 8px;
+        flex-wrap: wrap;
+        row-gap: 4px;
       }
 
       .scope-title {
@@ -839,9 +891,14 @@
         padding: 1px 6px;
       }
 
+      .sat-badge {
+        font-size: 9px;
+        padding: 1px 5px;
+      }
+
       .btn-scope {
-        padding: 4px 8px;
-        font-size: 11.5px;
+        padding: 4px 7px;
+        font-size: 11px;
         min-height: 28px;
       }
 
@@ -1020,6 +1077,8 @@
 
       .scope-header {
         padding: 4px 8px;
+        flex-wrap: wrap;
+        row-gap: 3px;
       }
 
       .scope-title {
@@ -1030,9 +1089,14 @@
         display: none;
       }
 
+      .sat-badge {
+        font-size: 9px;
+        padding: 1px 4px;
+      }
+
       .btn-scope {
-        padding: 3px 7px;
-        font-size: 11px;
+        padding: 3px 6px;
+        font-size: 10.5px;
         min-height: 26px;
       }
 
@@ -1129,10 +1193,13 @@
       <section class="card scope-card" id="scopeCard" aria-label="Osciloscópio sincronizado">
         <div class="scope-header">
           <div class="scope-title-group">
-            <span class="scope-title"><span class="only-desktop">Osciloscópio Sincronizado</span><span class="only-mobile">Osciloscópio</span></span>
+            <span class="scope-title"><span class="only-desktop">Osciloscópio<span class="scope-sync-word"> Sincronizado</span></span><span class="only-mobile">Osciloscópio</span></span>
             <span class="scope-status" id="scopeStatus">Ao vivo</span>
+            <span class="sat-badge" id="scopeSatBadge" title="Saturação de escala no osciloscópio" aria-live="polite">SAT</span>
           </div>
           <div class="scope-actions">
+            <button type="button" class="btn-scope" id="btnScopeScale" title="Alternar escala vertical do osciloscópio (Auto / Fixa)">Auto</button>
+            <button type="button" class="btn-scope btn-scope-step" id="btnScopeStep" title="Alternar degrau da escala fixa (100 / 250 / 500 / 1000 / 2000 mV)" hidden>&plusmn;500 mV</button>
             <button type="button" class="btn-scope" id="btnPause" title="Pausar ou congelar gráficos (Espaço)">Pausar<span class="kb-hint"> (Espaço)</span></button>
             <button type="button" class="btn-scope" id="btnClearScope" title="Limpar histórico dos gráficos">
               Limpar
@@ -1175,7 +1242,7 @@
         <div class="ctrl-group">
           <button type="button" class="btn-action" id="btnFlip" title="Inverter polos do ímã em 180° (F)">
             <span class="mini-pole s" id="flipLeftTag">S</span>
-            <span>Inverter (N &harr; S)</span>
+            <span id="flipLabel">Inverter (N &harr; S)</span>
             <span class="mini-pole n" id="flipRightTag">N</span>
           </button>
         </div>
@@ -1239,13 +1306,20 @@
         worldXMin: -18.5,     // Limite esquerdo do palco em coordenadas físicas (cm)
         worldXMax: 15.5,      // Limite direito do palco (coloca a bobina no centro-direita)
         startX: -11.5,        // Posição inicial padrão do ímã (cm)
-        maxDragY: 3.4,        // Limite vertical quando eixo está destravado (cm)
+        maxDragY: 4.6,        // Limite vertical superior quando eixo está destravado (permite passar acima de R_c)
+        wireClearanceCm: 0.24,// Folga geométrica entre o corpo do ímã e os fios de cobre da bobina/terminais (cm)
+        forceToMilliNewton: 0.1, // Conversão: (1 mA)·(1 mWb/cm) = 10⁻³ A · 10⁻¹ Wb/m = 10⁻⁴ N = 0,1 mN
+        forceThreshold: 0.25, // Limiar mínimo de força (mN) para exibir vetor na camada Lei de Lenz
         emfThreshold: 4.5,    // Limiar mínimo de fem (mV) para indicar corrente/polos visíveis
         curThreshold: 0.14,   // Limiar mínimo de corrente (mA) para indicadores visuais
         scopeWindow: 8.0,     // Janela deslizante do osciloscópio (segundos)
-        scopePhiMax: 12.0,    // Escala vertical fixa de Φ_B (±12 mWb)
-        scopeEmfMax: 440.0,   // Escala vertical fixa de ε (±440 mV)
-        galvFullScale: 15.0   // Fundo de escala do galvanômetro analógico (±15 mA)
+        scopePhiMax: 12.0,    // Fundo de escala fixo de Φ_B (±12 mWb)
+        scopeEmfMax: 500.0,   // Fundo de escala fixo padrão de ε (±500 mV)
+        emfScaleSteps: [100, 250, 500, 1000, 2000], // Degraus didáticos para ε (mV)
+        phiScaleSteps: [2, 5, 12, 20],              // Degraus didáticos compatíveis para Φ_B (mWb)
+        galvFullScale: 15.0,  // Fundo de escala do galvanômetro analógico (±15 mA)
+        ledLogKnee: 2.0,      // Corrente de joelho (mA) da curva log1p dos LEDs
+        ledLogRef: 140.0      // Referência (mA) em que o brilho log1p dos LEDs atinge 100%
       };
 
       const PALETTE = {
@@ -1277,21 +1351,27 @@
         showLenz: false,
         lockAxis: true,
         paused: false,
+        scopeScaleMode: 'auto',  // 'auto' | 'fixed'
+        scopeScaleIndex: 2,      // Índice em PHYS.emfScaleSteps (2 => ±500 mV)
+        lastAutoEmfStep: 100,    // Último degrau usado no modo Auto (para transição suave para Fixa)
 
-        // Cinemática do ímã (cm e radianos)
+        // Cinemática do ímã (cm, radianos e respectivas velocidades)
         magX: PHYS.startX,
         magY: 0,
         targetX: PHYS.startX,
         targetY: 0,
         magVx: 0,
+        magVy: 0,
+        magOmega: 0,
         theta: 0,                // 0 rad => p = +1 (Norte à direita); π rad => p = -1 (Norte à esquerda)
-        polaritySign: 1,         // Sinal alvo (+1 ou -1) para legendas e controle
+        polaritySign: 1,         // Sinal exibido (+1 ou -1) para legendas e botão
 
         // Animação suave de giro de 180° (Inverter Polos)
         isFlipping: false,
         flipElapsed: 0,
         flipDuration: 0.58,
         flipStartTheta: 0,
+        flipTargetSign: 1,
 
         // Cronômetros de animação e modos automáticos
         simTime: 0,
@@ -1299,13 +1379,13 @@
         pulsePhase: 0,           // Cronômetro próprio do Pulso Didático
         pulseResetSettled: false,
 
-        // Leituras físicas instantâneas
+        // Leituras físicas instantâneas (dΦ/dt analítico, sem atraso de filtro)
         phiB: 0,
-        prevPhiB: 0,
-        smoothDPhiDt: 0,
+        dPhiDt: 0,
         emf: 0,
         current: 0,
-        forceX: 0,
+        forceX: 0,               // Força axial sobre o ímã (mN)
+        forceY: 0,               // Força transversal sobre o ímã (mN)
 
         // Dinâmica visual de agulha do galvanômetro (oscilador amortecido) e fase de corrente
         needleAngle: 0,
@@ -1329,57 +1409,98 @@
          =================================================================== */
 
       /**
-       * Calcula o fluxo magnético médio por espira Φ_B (em mWb) para um ímã
-       * centrado em (xm, ym) com orientação angular contínua theta e bobina de N espiras.
+       * Calcula simultaneamente o fluxo magnético médio por espira Φ_B (em mWb) e suas
+       * derivadas parciais analíticas exatas (∂Φ/∂x, ∂Φ/∂y, ∂Φ/∂θ) para um ímã centrado
+       * em (xm, ym) com orientação angular contínua theta e bobina de N espiras.
        *
        * Fórmula analítica contínua (solenoide finito atravessando espira circular de raio R_c):
-       *   x_N = x_m + a * cos(theta),   x_S = x_m - a * cos(theta)
-       *   Φ_espira(x_k) = Φ_0 * [ (x_k - x_S) / sqrt((x_k - x_S)^2 + R_c^2)
-       *                         - (x_k - x_N) / sqrt((x_k - x_N)^2 + R_c^2) ] * f_trans(y_m)
-       *
-       * Verificação de sinal:
-       *   Para theta = 0 (Polo Norte à direita, p = +1) e x_m = x_c = 0:
-       *   x_S = -a < 0 e x_N = +a > 0 => o termo resulta positivo e máximo!
-       *   Quanto mais distante o ímã (|x_m| >> a), ambos os termos tendem a ±1 e se cancelam (Φ_B → 0).
+       *   x_N = x_m + a · cos(θ),   x_S = x_m − a · cos(θ)
+       *   u = y_m / R_c,            f_trans(y_m) = (1 − u²) / (1 + u²)^(5/2)
+       *     • No eixo (u = 0): f_trans = +1 e df_trans/dy = 0.
+       *     • Em |y_m| = R_c (u = ±1): f_trans = 0 (cruza o plano do fio).
+       *     • Para |y_m| > R_c: f_trans < 0 (inversão suave pelas linhas de retorno, decaindo como −u⁻³).
+       *   Φ_espira(x_k) = Φ_0 · [ (x_k − x_S)/√((x_k − x_S)² + R_c²)
+       *                         − (x_k − x_N)/√((x_k − x_N)² + R_c²) ] · f_trans(y_m)
        */
-      function computeMagneticFlux(xm, ym, theta, turns) {
-        const proj = Math.cos(theta);
-        const xN = xm + PHYS.poleHalfDist * proj;
-        const xS = xm - PHYS.poleHalfDist * proj;
+      function computeFluxAndDerivatives(xm, ym, theta, turns) {
+        const cosT = Math.cos(theta);
+        const sinT = Math.sin(theta);
+        const xN = xm + PHYS.poleHalfDist * cosT;
+        const xS = xm - PHYS.poleHalfDist * cosT;
         const rc = PHYS.coilRadius;
         const rcSq = rc * rc;
-        const fTrans = 1 / Math.pow(1 + (ym / rc) * (ym / rc), 1.5);
+        const u = ym / rc;
+        const uSq = u * u;
+        const s = 1 + uSq;
+        const sPow52 = s * s * Math.sqrt(s);
+        const sPow72 = sPow52 * s;
+        const fTrans = (1 - uSq) / sPow52;
+        const dfTransDy = (u * (3 * uSq - 7)) / (rc * sPow72);
 
-        let sumPhi = 0;
+        let sumG = 0;
+        let sumDGdx = 0;
+        let sumDGdTheta = 0;
         const centerOffset = (turns - 1) * 0.5;
         for (let k = 0; k < turns; k++) {
           const xk = PHYS.coilCenterX + (k - centerOffset) * PHYS.turnSpacing;
           const dS = xk - xS;
           const dN = xk - xN;
-          const termS = dS / Math.sqrt(dS * dS + rcSq);
-          const termN = dN / Math.sqrt(dN * dN + rcSq);
-          sumPhi += PHYS.phi0 * (termS - termN) * fTrans;
+          const invS2 = 1 / (dS * dS + rcSq);
+          const invN2 = 1 / (dN * dN + rcSq);
+          const invS = Math.sqrt(invS2);
+          const invN = Math.sqrt(invN2);
+          const gpS = rcSq * invS2 * invS;
+          const gpN = rcSq * invN2 * invN;
+
+          sumG += dS * invS - dN * invN;
+          sumDGdx += gpN - gpS;
+          sumDGdTheta += -(gpS + gpN);
         }
-        return sumPhi / turns;
+
+        const scale = PHYS.phi0 / turns;
+        return {
+          phi: scale * sumG * fTrans,
+          dPhiDx: scale * sumDGdx * fTrans,
+          dPhiDy: scale * sumG * dfTransDy,
+          dPhiDTheta: scale * PHYS.poleHalfDist * sinT * sumDGdTheta * fTrans
+        };
+      }
+
+      function computeMagneticFlux(xm, ym, theta, turns) {
+        return computeFluxAndDerivatives(xm, ym, theta, turns).phi;
       }
 
       /**
-       * Gradiente espacial aproximado ΔΦ_B / Δx (mWb/cm) para estimar a força magnética axial
-       * pela Lei de Lenz (força proporcional ao produto corrente × gradiente do fluxo).
+       * Recalcula Φ_B, dΦ/dt (regra da cadeia analítica), ε, I e o vetor de força (Fx, Fy) em mN.
+       * Pode ser chamada também com a simulação pausada (ex.: ao trocar N ou R).
        */
-      function computeFluxGradientX(xm, ym, theta, turns) {
-        const h = 0.05;
-        return (
-          computeMagneticFlux(xm + h, ym, theta, turns) -
-          computeMagneticFlux(xm - h, ym, theta, turns)
-        ) / (2 * h);
+      function updateDerivedPhysics() {
+        const deriv = computeFluxAndDerivatives(state.magX, state.magY, state.theta, state.N);
+        state.phiB = deriv.phi;
+        state.dPhiDt =
+          deriv.dPhiDx * state.magVx +
+          deriv.dPhiDy * state.magVy +
+          deriv.dPhiDTheta * state.magOmega;
+
+        // Lei de Faraday: ε = −N · (dΦ_B / dt)  [1 mWb/s = 1 mV]
+        state.emf = (-state.N * state.dPhiDt) || 0;
+        // Lei de Ohm: I = ε / R  [1 mV / 1 Ω = 1 mA]
+        state.current = (state.emf / state.R) || 0;
+
+        // Força magnética de Lenz sobre o ímã (em mN):
+        //   F_k = N · I · (∂Φ_B / ∂k) · forceToMilliNewton
+        // Balanço de potência instantâneo (ω = 0):
+        //   −(F_x·v_x + F_y·v_y) = forceToMilliNewton · (ε · I)
+        const forceFactor = state.N * state.current * PHYS.forceToMilliNewton;
+        state.forceX = (forceFactor * deriv.dPhiDx) || 0;
+        state.forceY = (forceFactor * deriv.dPhiDy) || 0;
       }
 
       /* ===================================================================
          4. PRÉ-COMPUTAÇÃO DAS LINHAS DE CAMPO MAGNÉTICO (REFERENCIAL DO ÍMÃ)
          =================================================================== */
       function buildDipoleFieldLines() {
-        const a = 3.25;          // Posição axial dos polos internos no modelo visual de campo (cm)
+        const a = PHYS.poleHalfDist; // Posição axial dos polos internos (cm), consistente com o modelo de fluxo
         const halfL = PHYS.magLength * 0.5;
         const halfH = PHYS.magHeight * 0.5;
         const coreSoft = 0.55;   // Suavização numérica junto aos polos para traçado regular
@@ -1469,6 +1590,9 @@
         scopeWrap: document.getElementById('scopeWrap'),
         scopeCanvas: document.getElementById('scopeCanvas'),
         scopeStatus: document.getElementById('scopeStatus'),
+        scopeSatBadge: document.getElementById('scopeSatBadge'),
+        btnScopeScale: document.getElementById('btnScopeScale'),
+        btnScopeStep: document.getElementById('btnScopeStep'),
         btnPause: document.getElementById('btnPause'),
         btnClearScope: document.getElementById('btnClearScope'),
         turnsReadout: document.getElementById('turnsReadout'),
@@ -1477,6 +1601,7 @@
         resButtons: document.getElementById('resButtons'),
         btnFlip: document.getElementById('btnFlip'),
         flipLeftTag: document.getElementById('flipLeftTag'),
+        flipLabel: document.getElementById('flipLabel'),
         flipRightTag: document.getElementById('flipRightTag'),
         modeButtons: document.getElementById('modeButtons'),
         togField: document.getElementById('togField'),
@@ -1487,6 +1612,9 @@
 
       const stageCtx = el.stageCanvas.getContext('2d');
       const scopeCtx = el.scopeCanvas.getContext('2d');
+      const FONT_SANS = getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif';
+      let lastLenzBadgeHTML = '';
+      let lastLenzBadgeVisible = false;
 
       const layout = {
         stageW: 800,
@@ -1551,13 +1679,65 @@
         return (layout.axisY - py) / layout.pxPerCm;
       }
 
-      function clampMagnetPosition(x, y) {
+      function getCoilWireBoundsCm() {
+        const halfSpan = (state.N - 1) * 0.5 * PHYS.turnSpacing;
+        const pad = PHYS.wireClearanceCm;
+        const magHalfW = PHYS.magLength * 0.5;
+        const magHalfH = PHYS.magHeight * 0.5;
+        const compactStage = layout.stageW < 540 || layout.stageH < 380;
+        const topBusPx = compactStage
+          ? Math.min(layout.axisY + PHYS.coilRadius * layout.pxPerCm + Math.max(9, layout.stageH * 0.032), layout.stageH * 0.55)
+          : Math.min(layout.axisY + PHYS.coilRadius * layout.pxPerCm + Math.max(16, layout.stageH * 0.045), layout.stageH * 0.62);
+        const topBusWorldY = (layout.axisY - topBusPx) / Math.max(1, layout.pxPerCm);
+
+        return {
+          // Faixa horizontal de x_m em que o corpo do ímã sobrepõe os fios da bobina
+          overlapMinX: PHYS.coilCenterX - halfSpan - magHalfW - pad,
+          overlapMaxX: PHYS.coilCenterX + halfSpan + PHYS.turnSpacing * 0.28 + magHalfW + pad,
+          // Folga dentro do núcleo oco da bobina (sem tocar as espiras)
+          maxInsideY: Math.max(0.2, PHYS.coilRadius - magHalfH - pad),
+          // Posição mínima com o ímã inteiramente acima dos fios superiores da bobina
+          minAboveY: PHYS.coilRadius + magHalfH + pad,
+          // Limite inferior fora da bobina para não cruzar o fio de retorno (topBusY)
+          minLowerY: Math.min(-0.2, topBusWorldY + magHalfH + pad)
+        };
+      }
+
+      function clampMagnetPosition(x, y, refX = state.magX, refY = state.magY) {
         const minX = PHYS.worldXMin + PHYS.magLength * 0.42;
         const maxX = PHYS.worldXMax - PHYS.magLength * 0.42;
-        const clampedX = Math.max(minX, Math.min(maxX, x));
-        const clampedY = state.lockAxis
-          ? 0
-          : Math.max(-PHYS.maxDragY, Math.min(PHYS.maxDragY, y));
+        let clampedX = Math.max(minX, Math.min(maxX, x));
+
+        if (state.lockAxis) {
+          return { x: clampedX, y: 0 };
+        }
+
+        const b = getCoilWireBoundsCm();
+        let clampedY = Math.max(b.minLowerY, Math.min(PHYS.maxDragY, y));
+
+        const overlapsCoilX = clampedX > b.overlapMinX && clampedX < b.overlapMaxX;
+        if (overlapsCoilX) {
+          const wasOutsideX = refX <= b.overlapMinX + 1e-4 || refX >= b.overlapMaxX - 1e-4;
+          if (wasOutsideX) {
+            const inBlockedY = (clampedY > b.maxInsideY && clampedY < b.minAboveY) || clampedY < -b.maxInsideY;
+            if (inBlockedY) {
+              // Impede o corpo do ímã de entrar na parede lateral dos fios de cobre ou abaixo da bobina
+              clampedX = refX <= b.overlapMinX + 1e-4 ? b.overlapMinX : b.overlapMaxX;
+            }
+          } else if (refY >= b.minAboveY - 1e-4) {
+            // Já está acima da bobina: impede atravessar as espiras superiores para baixo
+            if (clampedY < b.minAboveY) clampedY = b.minAboveY;
+          } else if (Math.abs(refY) <= b.maxInsideY + 1e-4) {
+            // Já está dentro do núcleo oco: impede atravessar as espiras superiores ou inferiores
+            clampedY = Math.max(-b.maxInsideY, Math.min(b.maxInsideY, clampedY));
+          } else {
+            // Caso N tenha aumentado sobre o ímã na faixa proibida, empurra para a face livre mais próxima
+            const dLeft = Math.abs(clampedX - b.overlapMinX);
+            const dRight = Math.abs(b.overlapMaxX - clampedX);
+            clampedX = dLeft <= dRight ? b.overlapMinX : b.overlapMaxX;
+          }
+        }
+
         return { x: clampedX, y: clampedY };
       }
 
@@ -1591,58 +1771,89 @@
        * Só é exibido quando o professor ativa a camada "Lei de Lenz (L)".
        */
       function updateLenzBadge() {
-        if (!state.showLenz) {
-          el.lenzBadge.classList.remove('visible');
-          return;
+        if (state.showLenz !== lastLenzBadgeVisible) {
+          el.lenzBadge.classList.toggle('visible', state.showLenz);
+          lastLenzBadgeVisible = state.showLenz;
         }
-        el.lenzBadge.classList.add('visible');
+        if (!state.showLenz) return;
 
+        let html = '';
         const absEmf = Math.abs(state.emf);
+        const outsideCoil = Math.abs(state.magY) > PHYS.coilRadius;
+
         if (absEmf < PHYS.emfThreshold) {
           if (Math.abs(state.magX - PHYS.coilCenterX) < 1.1 && Math.abs(state.magY) < 1.2) {
-            el.lenzBadgeText.innerHTML =
-              'Ímã parado no centro &rarr; Fluxo máximo constante &rarr; <strong>&epsilon; = 0 e I = 0</strong>';
+            html = 'Ímã parado no centro &rarr; Fluxo máximo constante &rarr; <strong>&epsilon; = 0 e I = 0</strong>';
+          } else if (outsideCoil && Math.abs(state.magX - PHYS.coilCenterX) < 1.4) {
+            html = 'Ímã parado fora de R<sub>c</sub> &rarr; Fluxo de retorno constante &rarr; <strong>&epsilon; = 0 e I = 0</strong>';
           } else {
-            el.lenzBadgeText.innerHTML =
-              'Ímã parado &rarr; Fluxo constante &rarr; <strong>Corrente nula</strong>';
+            html = 'Ímã parado &rarr; Fluxo constante &rarr; <strong>Corrente nula</strong>';
           }
-          return;
+        } else if (state.isFlipping) {
+          html = 'Invertendo polos &rarr; Fluxo varia &rarr; <strong>B<sub>ind</sub></strong> opõe-se à variação';
+        } else {
+          const isTransverse =
+            !state.lockAxis &&
+            Math.abs(state.magVy) > 0.35 &&
+            Math.abs(state.magVy) > Math.abs(state.magVx) * 0.8;
+
+          const fluxIncreasing = state.phiB * state.dPhiDt > 0;
+          const bIndArrow = state.current < 0 ? 'B<sub>ind</sub> (&larr;)' : 'B<sub>ind</sub> (&rarr;)';
+
+          if (isTransverse) {
+            let moveWord;
+            let forceWord;
+            if (Math.abs(state.magY) < 0.15) {
+              moveWord = 'Cruzando o eixo (transversal)';
+              forceWord = 'Força opõe-se (F<sub>y</sub>)';
+            } else {
+              const towardAxis = state.magY * state.magVy < 0;
+              moveWord = towardAxis ? 'Aproximando do eixo' : 'Afastando do eixo';
+              forceWord = towardAxis ? 'Força opõe-se (F<sub>y</sub>)' : 'Força restauradora (F<sub>y</sub>)';
+            }
+            const fluxWord = outsideCoil
+              ? (fluxIncreasing ? '|&Phi;<sub>B</sub>| de retorno aumenta' : '|&Phi;<sub>B</sub>| de retorno diminui')
+              : (fluxIncreasing ? 'Fluxo aumenta' : 'Fluxo diminui');
+            html = `${moveWord} &rarr; ${fluxWord} &rarr; <strong>${bIndArrow}</strong> &rarr; <span class="force-word">${forceWord}</span>`;
+          } else {
+            // Movimento predominantemente axial (ou diagonal)
+            const onLeft = state.magX < PHYS.coilCenterX;
+            const approaching = Math.abs(state.phiB) > 0.05
+              ? fluxIncreasing
+              : (onLeft ? state.magVx > 0 : state.magVx < 0);
+
+            if (outsideCoil) {
+              const actionWord = approaching ? 'Aproximando acima de R<sub>c</sub>' : 'Afastando acima de R<sub>c</sub>';
+              const fluxWord = fluxIncreasing ? '|&Phi;<sub>B</sub>| de retorno aumenta' : '|&Phi;<sub>B</sub>| de retorno diminui';
+              const dotRadial = state.magX * state.forceX + state.magY * state.forceY;
+              const forceWord = dotRadial > 0 ? 'Repulsão' : 'Atração';
+              html = `${actionWord} (fluxo invertido) &rarr; ${fluxWord} &rarr; <strong>${bIndArrow}</strong> &rarr; <span class="force-word">${forceWord}</span>`;
+            } else {
+              // Com polaritySign === +1, Norte está à direita e Sul à esquerda
+              const magPoleIsNorth = onLeft ? (state.polaritySign > 0) : (state.polaritySign < 0);
+              const magPoleHTML = magPoleIsNorth
+                ? '<span class="pole-n">Norte</span>'
+                : '<span class="pole-s">Sul</span>';
+
+              // Face voltada ao ímã: I < 0 => B_ind para −x (esq = N, dir = S); I > 0 => B_ind para +x (esq = S, dir = N)
+              const faceIsNorth = onLeft ? (state.current < 0) : (state.current > 0);
+              const faceHTML = faceIsNorth
+                ? '<span class="pole-n">Face Norte</span>'
+                : '<span class="pole-s">Face Sul</span>';
+
+              const actionWord = approaching ? 'Aproximando' : 'Afastando';
+              const fluxWord = approaching ? 'Fluxo aumenta' : 'Fluxo diminui';
+              const forceWord = approaching ? 'Repulsão' : 'Atração';
+
+              html = `${actionWord} ${magPoleHTML} &rarr; ${fluxWord} &rarr; ${faceHTML} &rarr; <span class="force-word">${forceWord}</span>`;
+            }
+          }
         }
 
-        if (state.isFlipping) {
-          el.lenzBadgeText.innerHTML =
-            'Invertendo polos &rarr; Fluxo varia &rarr; <strong>B<sub>ind</sub></strong> opõe-se à variação';
-          return;
+        if (html !== lastLenzBadgeHTML) {
+          el.lenzBadgeText.innerHTML = html;
+          lastLenzBadgeHTML = html;
         }
-
-        // Lado em relação ao centro da bobina e polo voltado para a bobina
-        const onLeft = state.magX < PHYS.coilCenterX;
-        const approaching = Math.abs(state.phiB) > 0.05
-          ? (state.phiB * state.smoothDPhiDt > 0)
-          : (onLeft ? state.magVx > 0 : state.magVx < 0);
-
-        // Com polaritySign === +1, Norte está à direita e Sul à esquerda:
-        // Se o ímã está à esquerda da bobina, o polo voltado à bobina é o da direita (Norte quando p=+1).
-        const magPoleIsNorth = onLeft ? (state.polaritySign > 0) : (state.polaritySign < 0);
-        const magPoleHTML = magPoleIsNorth
-          ? '<span class="pole-n">Norte</span>'
-          : '<span class="pole-s">Sul</span>';
-
-        // Polo induzido na face da bobina voltada para o ímã:
-        // B_ind aponta no sentido de sign(emf). A face de saída de B_ind é Norte e a de entrada é Sul.
-        // Logo, quando I < 0 (B_ind para -x): face esquerda = Norte, face direita = Sul.
-        // Quando I > 0 (B_ind para +x): face esquerda = Sul, face direita = Norte.
-        const faceIsNorth = onLeft ? (state.current < 0) : (state.current > 0);
-        const faceHTML = faceIsNorth
-          ? '<span class="pole-n">Face Norte</span>'
-          : '<span class="pole-s">Face Sul</span>';
-
-        const actionWord = approaching ? 'Aproximando' : 'Afastando';
-        const fluxWord = approaching ? 'Fluxo aumenta' : 'Fluxo diminui';
-        const forceWord = approaching ? 'Repulsão' : 'Atração';
-
-        el.lenzBadgeText.innerHTML =
-          `${actionWord} ${magPoleHTML} &rarr; ${fluxWord} &rarr; ${faceHTML} &rarr; <span class="force-word">${forceWord}</span>`;
       }
 
       /* ===================================================================
@@ -1652,9 +1863,21 @@
         const clamped = Math.max(1, Math.min(8, Math.round(newN)));
         if (clamped === state.N) return;
         state.N = clamped;
-        // Recalcula prevPhiB imediatamente para evitar pico artificial ao trocar N no meio do movimento
-        state.prevPhiB = computeMagneticFlux(state.magX, state.magY, state.theta, state.N);
-        state.phiB = state.prevPhiB;
+
+        // Se aumentar N colocar uma espira sobre o corpo do ímã na faixa proibida, ajusta com segurança
+        if (!state.lockAxis) {
+          const safe = clampMagnetPosition(state.magX, state.magY, state.magX, state.magY);
+          state.magX = safe.x;
+          state.magY = safe.y;
+          const safeT = clampMagnetPosition(state.targetX, state.targetY, state.magX, state.magY);
+          state.targetX = safeT.x;
+          state.targetY = safeT.y;
+        }
+
+        // Recalcula imediatamente Φ_B, ε, I e forças mesmo com a simulação pausada
+        updateDerivedPhysics();
+        updateHeaderReadouts();
+        updateLenzBadge();
 
         el.turnsReadout.textContent = String(clamped);
         el.turnsSlider.value = String(clamped);
@@ -1665,9 +1888,37 @@
 
       function setResistance(newR) {
         state.R = newR;
+        // Recalcula imediatamente I e forças (e mantém consistência de Φ_B/ε) mesmo pausado
+        updateDerivedPhysics();
+        updateHeaderReadouts();
+        updateLenzBadge();
+
         for (const btn of el.resButtons.querySelectorAll('button')) {
           btn.classList.toggle('active', Number(btn.dataset.r) === newR);
         }
+      }
+
+      function setScopeScaleMode(mode) {
+        if (mode === 'fixed' && state.scopeScaleMode !== 'fixed') {
+          const autoIdx = PHYS.emfScaleSteps.indexOf(state.lastAutoEmfStep);
+          if (autoIdx >= 0) state.scopeScaleIndex = autoIdx;
+        }
+        state.scopeScaleMode = mode;
+        syncScopeScaleButtons();
+      }
+
+      function cycleScopeScaleStep() {
+        state.scopeScaleIndex = (state.scopeScaleIndex + 1) % PHYS.emfScaleSteps.length;
+        syncScopeScaleButtons();
+      }
+
+      function syncScopeScaleButtons() {
+        const isFixed = state.scopeScaleMode === 'fixed';
+        el.btnScopeScale.textContent = isFixed ? 'Fixa' : 'Auto';
+        el.btnScopeScale.classList.toggle('active', isFixed);
+        el.btnScopeStep.hidden = !isFixed;
+        const stepMv = PHYS.emfScaleSteps[state.scopeScaleIndex];
+        el.btnScopeStep.textContent = `±${stepMv} mV`;
       }
 
       function setMode(newMode) {
@@ -1680,6 +1931,13 @@
           // Sincroniza fase senoidal com a posição horizontal atual para transição suave sem saltos
           const ratio = Math.max(-1, Math.min(1, (state.magX + 1.0) / 11.5));
           state.oscPhase = Math.asin(ratio);
+          const bounds = getCoilWireBoundsCm();
+          if (Math.abs(state.magY) > bounds.maxInsideY) {
+            state.magY = 0;
+            state.magVy = 0;
+            state.targetY = 0;
+            updateDerivedPhysics();
+          }
           if (state.paused) setPaused(false);
         } else if (newMode === 'pulse') {
           startDidacticPulse();
@@ -1699,12 +1957,11 @@
         state.targetX = PHYS.startX;
         state.targetY = 0;
         state.magVx = 0;
+        state.magVy = 0;
         state.pulsePhase = 0;
-        state.smoothDPhiDt = 0;
-        state.emf = 0;
-        state.current = 0;
-        state.prevPhiB = computeMagneticFlux(state.magX, state.magY, state.theta, state.N);
-        state.phiB = state.prevPhiB;
+        updateDerivedPhysics();
+        updateHeaderReadouts();
+        updateLenzBadge();
       }
 
       function triggerFlipPoles() {
@@ -1712,11 +1969,12 @@
         state.isFlipping = true;
         state.flipElapsed = 0;
         state.flipStartTheta = state.theta;
-        state.polaritySign *= -1;
+        state.flipTargetSign = -state.polaritySign;
         updateFlipTags();
       }
 
       function updateFlipTags() {
+        // Mantém as tags visuais no estado atual até o término dos 0,58 s de rotação
         if (state.polaritySign > 0) {
           el.flipLeftTag.textContent = 'S';
           el.flipLeftTag.className = 'mini-pole s';
@@ -1728,6 +1986,9 @@
           el.flipRightTag.textContent = 'S';
           el.flipRightTag.className = 'mini-pole s';
         }
+        el.btnFlip.classList.toggle('flipping', state.isFlipping);
+        el.btnFlip.setAttribute('aria-busy', String(state.isFlipping));
+        el.flipLabel.textContent = state.isFlipping ? 'Girando 180°…' : 'Inverter (N ↔ S)';
       }
 
       function setPaused(paused) {
@@ -1738,31 +1999,43 @@
         el.scopeStatus.classList.toggle('paused', paused);
       }
 
+      function syncLayerButtons() {
+        el.togField.classList.toggle('active', state.showFieldLines);
+        el.togField.setAttribute('aria-pressed', String(state.showFieldLines));
+        el.togCurrent.classList.toggle('active', state.showCurrent);
+        el.togCurrent.setAttribute('aria-pressed', String(state.showCurrent));
+        el.togLenz.classList.toggle('active', state.showLenz);
+        el.togLenz.setAttribute('aria-pressed', String(state.showLenz));
+        el.togLockAxis.classList.toggle('active', state.lockAxis);
+        el.togLockAxis.setAttribute('aria-pressed', String(state.lockAxis));
+        el.stageHintText.textContent = state.lockAxis
+          ? 'Arraste o ímã no eixo horizontal'
+          : 'Arraste livre (2D) ativo';
+      }
+
       function toggleLayer(key) {
         if (key === 'field') {
           state.showFieldLines = !state.showFieldLines;
-          el.togField.classList.toggle('active', state.showFieldLines);
-          el.togField.setAttribute('aria-pressed', String(state.showFieldLines));
         } else if (key === 'current') {
           state.showCurrent = !state.showCurrent;
-          el.togCurrent.classList.toggle('active', state.showCurrent);
-          el.togCurrent.setAttribute('aria-pressed', String(state.showCurrent));
         } else if (key === 'lenz') {
           state.showLenz = !state.showLenz;
-          el.togLenz.classList.toggle('active', state.showLenz);
-          el.togLenz.setAttribute('aria-pressed', String(state.showLenz));
-          updateLenzBadge();
         } else if (key === 'lock') {
           state.lockAxis = !state.lockAxis;
-          el.togLockAxis.classList.toggle('active', state.lockAxis);
-          el.togLockAxis.setAttribute('aria-pressed', String(state.lockAxis));
           if (state.lockAxis) {
+            const bounds = getCoilWireBoundsCm();
             state.targetY = 0;
+            if (Math.abs(state.magY) > bounds.maxInsideY) {
+              // Evita atravessar os fios de cobre da bobina ao retravar o eixo
+              state.magY = 0;
+              state.magVy = 0;
+              updateDerivedPhysics();
+              updateHeaderReadouts();
+            }
           }
-          el.stageHintText.textContent = state.lockAxis
-            ? 'Arraste o ímã no eixo horizontal'
-            : 'Arraste livre (2D) ativo';
         }
+        syncLayerButtons();
+        updateLenzBadge();
       }
 
       function clearScope() {
@@ -1771,14 +2044,26 @@
       }
 
       function resetSimulation() {
+        state.isFlipping = false;
+        state.flipElapsed = 0;
+        state.theta = 0;
+        state.polaritySign = 1;
+        state.flipTargetSign = 1;
+
+        state.showFieldLines = true;
+        state.showCurrent = true;
+        state.showLenz = false;
+        state.lockAxis = true;
+        syncLayerButtons();
+
+        state.scopeScaleIndex = 2;
+        state.lastAutoEmfStep = 100;
+        setScopeScaleMode('auto');
+
         setTurns(4);
         setResistance(25);
         setMode('manual');
         if (state.paused) setPaused(false);
-
-        state.isFlipping = false;
-        state.theta = 0;
-        state.polaritySign = 1;
         updateFlipTags();
 
         state.magX = PHYS.startX;
@@ -1786,16 +2071,13 @@
         state.targetX = PHYS.startX;
         state.targetY = 0;
         state.magVx = 0;
-        state.smoothDPhiDt = 0;
-        state.emf = 0;
-        state.current = 0;
-        state.forceX = 0;
+        state.magVy = 0;
+        state.magOmega = 0;
         state.needleAngle = 0;
         state.needleVel = 0;
         state.currentPhase = 0;
 
-        state.phiB = computeMagneticFlux(state.magX, state.magY, state.theta, state.N);
-        state.prevPhiB = state.phiB;
+        updateDerivedPhysics();
         clearScope();
         seedInitialScopeSamples();
         updateHeaderReadouts();
@@ -1803,7 +2085,7 @@
       }
 
       function seedInitialScopeSamples() {
-        // Preenche 0,5 s de linha de base inicial para visualização imediata ao abrir
+        // Preenche 0,4 s de linha de base inicial apenas quando o ímã está em repouso / reset
         const steps = 20;
         for (let i = 0; i <= steps; i++) {
           const t = (i / steps) * 0.4;
@@ -1813,11 +2095,17 @@
       }
 
       /* ===================================================================
-         9. PASSO FÍSICO EM 60 FPS (INTEGRAÇÃO E SUAVIZAÇÃO ANTI-RUÍDO)
+         9. PASSO FÍSICO EM 60 FPS (DERIVADA ANALÍTICA EXATA DE Φ_B)
          =================================================================== */
       function quinticEase(u) {
         const c = Math.max(0, Math.min(1, u));
         return c * c * c * (10 + c * (-15 + 6 * c));
+      }
+
+      function quinticEasePrime(u) {
+        const c = Math.max(0, Math.min(1, u));
+        const om = 1 - c;
+        return 30 * c * c * om * om;
       }
 
       function stepPhysics(dt) {
@@ -1826,8 +2114,9 @@
         // Limita dt para evitar saltos se a aba ficar em segundo plano, mantendo mínimo positivo
         const safeDt = Math.max(1e-4, Math.min(dt, 0.04));
         const prevX = state.magX;
+        const prevY = state.magY;
 
-        // 1) Atualiza rotação suave de 180° se estiver invertendo polos
+        // 1) Atualiza rotação suave de 180° e sua velocidade angular analítica ω = dθ/dt
         if (state.isFlipping) {
           state.flipElapsed += safeDt;
           const u = Math.min(1, state.flipElapsed / state.flipDuration);
@@ -1835,74 +2124,96 @@
           state.theta = state.flipStartTheta + Math.PI * eased;
           if (u >= 1) {
             state.isFlipping = false;
-            // Normaliza ângulo para 0 ou π sem alterar cos(theta)
+            state.polaritySign = state.flipTargetSign;
             state.theta = state.polaritySign > 0 ? 0 : Math.PI;
+            state.magOmega = 0;
+            updateFlipTags();
+          } else {
+            state.magOmega = ((Math.PI * Math.PI * 0.5) / state.flipDuration) * Math.sin(Math.PI * u);
           }
+        } else {
+          state.magOmega = 0;
         }
 
-        // 2) Atualiza posição conforme o modo ativo
+        // 2) Atualiza posição e velocidade conforme o modo ativo
         if (state.mode === 'manual') {
-          // Filtro exponencial de baixa latência (tau = 26 ms) suaviza o arraste do mouse
+          // Suavização leve na trajetória/velocidade do ponteiro (nunca sobre dΦ/dt)
           const alphaPos = 1 - Math.exp(-safeDt / 0.026);
-          const clamped = clampMagnetPosition(state.targetX, state.targetY);
-          state.magX += (clamped.x - state.magX) * alphaPos;
-          state.magY += (clamped.y - state.magY) * alphaPos;
+          const clampedTarget = clampMagnetPosition(state.targetX, state.targetY, state.magX, state.magY);
+          const nextX = state.magX + (clampedTarget.x - state.magX) * alphaPos;
+          const nextY = state.magY + (clampedTarget.y - state.magY) * alphaPos;
+          const safePos = clampMagnetPosition(nextX, nextY, state.magX, state.magY);
+          state.magX = safePos.x;
+          state.magY = safePos.y;
           if (state.lockAxis && Math.abs(state.magY) < 0.004) state.magY = 0;
+
+          const rawVx = (state.magX - prevX) / safeDt;
+          const rawVy = (state.magY - prevY) / safeDt;
+          const distToTarget = Math.hypot(clampedTarget.x - state.magX, clampedTarget.y - state.magY);
+          if (!state.isDragging && distToTarget < 0.004 && Math.hypot(rawVx, rawVy) < 0.05) {
+            state.magX = clampedTarget.x;
+            state.magY = clampedTarget.y;
+            state.magVx = 0;
+            state.magVy = 0;
+          } else {
+            const alphaVel = 1 - Math.exp(-safeDt / 0.018);
+            state.magVx += (rawVx - state.magVx) * alphaVel;
+            state.magVy += (rawVy - state.magVy) * alphaVel;
+            if (state.lockAxis) state.magVy = 0;
+          }
         } else if (state.mode === 'slow' || state.mode === 'fast') {
           const period = state.mode === 'slow' ? 5.8 : 2.5;
-          const omega = (2 * Math.PI) / period;
-          state.oscPhase += omega * safeDt;
+          const omegaOsc = (2 * Math.PI) / period;
+          state.oscPhase += omegaOsc * safeDt;
           state.magX = -1.0 + 11.5 * Math.sin(state.oscPhase);
-          state.magY += (0 - state.magY) * (1 - Math.exp(-safeDt / 0.08));
+          state.magVx = 11.5 * omegaOsc * Math.cos(state.oscPhase);
+          const alphaY = 1 - Math.exp(-safeDt / 0.08);
+          state.magY += (0 - state.magY) * alphaY;
+          if (Math.abs(state.magY) < 0.004) {
+            state.magY = 0;
+            state.magVy = 0;
+          } else {
+            state.magVy = (state.magY - prevY) / safeDt;
+          }
         } else if (state.mode === 'pulse') {
           // Pulso Didático:
-          //   0,00–0,30 s: repouso à esquerda (-11,5 cm)
+          //   0,00–0,30 s: repouso à esquerda (−11,5 cm)
           //   0,30–1,40 s: entrada suave até o centro exato (0,0 cm)
-          //   1,40–2,60 s: PAUSA DE 1,20 s NO CENTRO (Φ_B máximo, ε = 0!)
+          //   1,40–2,60 s: PAUSA DE 1,20 s NO CENTRO (Φ_B máximo, ε = 0,0 mV!)
           //   2,60–3,70 s: saída suave até a direita (+11,5 cm)
           //   3,70–4,15 s: repouso final e retorno ao modo Manual
           state.pulsePhase += safeDt;
           const tp = state.pulsePhase;
           if (tp < 0.30) {
             state.magX = -11.5;
+            state.magVx = 0;
           } else if (tp < 1.40) {
             const u = (tp - 0.30) / 1.10;
             state.magX = -11.5 + 11.5 * quinticEase(u);
+            state.magVx = (11.5 / 1.10) * quinticEasePrime(u);
           } else if (tp < 2.60) {
             state.magX = 0.0;
+            state.magVx = 0;
           } else if (tp < 3.70) {
             const u = (tp - 2.60) / 1.10;
-            state.magX = 0.0 + 11.5 * quinticEase(u);
+            state.magX = 11.5 * quinticEase(u);
+            state.magVx = (11.5 / 1.10) * quinticEasePrime(u);
           } else if (tp < 4.15) {
             state.magX = 11.5;
+            state.magVx = 0;
           } else {
             state.magX = 11.5;
             state.targetX = 11.5;
             state.targetY = 0;
+            state.magVx = 0;
             setMode('manual');
           }
           state.magY = 0;
+          state.magVy = 0;
         }
 
-        state.magVx = (state.magX - prevX) / safeDt;
-
-        // 3) Calcula fluxo magnético e taxa de variação ΔΦ_B / Δt com filtro anti-ruído (~40 ms)
-        const newPhi = computeMagneticFlux(state.magX, state.magY, state.theta, state.N);
-        const rawDPhiDt = (newPhi - state.prevPhiB) / safeDt;
-        const alphaRate = 1 - Math.exp(-safeDt / 0.040);
-        state.smoothDPhiDt += (rawDPhiDt - state.smoothDPhiDt) * alphaRate;
-
-        state.prevPhiB = newPhi;
-        state.phiB = newPhi;
-
-        // Lei de Faraday: ε = -N · (ΔΦ_B / Δt)
-        state.emf = -state.N * state.smoothDPhiDt;
-        // Lei de Ohm: I = ε / R
-        state.current = state.emf / state.R;
-
-        // Força magnética axial aproximada entre bobina e ímã
-        const dPhiDx = computeFluxGradientX(state.magX, state.magY, state.theta, state.N);
-        state.forceX = state.N * state.current * dPhiDx;
+        // 3) Calcula Φ_B, dΦ/dt analítico, ε, I e força 2D (Fx, Fy) em mN
+        updateDerivedPhysics();
 
         // 4) Dinâmica amortecida de 2ª ordem para o ponteiro do galvanômetro
         const clampedCurrent = Math.max(-16.2, Math.min(16.2, state.current));
@@ -2314,7 +2625,7 @@
         const fontSize = h >= 28
           ? Math.max(15, Math.round(h * 0.54))
           : Math.max(10.5, Math.round(h * 0.56));
-        ctx.font = `800 ${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `800 ${fontSize}px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#FFFFFF';
@@ -2569,7 +2880,7 @@
 
         // Sinais −, 0 e + na escala
         const scaleFont = compact ? Math.max(8, Math.round(r * 0.30)) : Math.max(10, Math.round(r * 0.27));
-        ctx.font = `700 ${scaleFont}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `700 ${scaleFont}px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
@@ -2584,16 +2895,17 @@
 
         // Rótulo central "mA"
         ctx.fillStyle = PALETTE.slate500;
-        ctx.font = `700 ${compact ? Math.max(7.5, Math.round(r * 0.27)) : Math.max(9, Math.round(r * 0.23))}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `700 ${compact ? Math.max(7.5, Math.round(r * 0.27)) : Math.max(9, Math.round(r * 0.23))}px ${FONT_SANS}`;
         ctx.fillText('mA', cx, cy + r * 0.42);
 
-        // Ponteiro amortecido
+        // Ponteiro amortecido com indicação explícita de saturação acima de ±15 mA
+        const galvSat = Math.abs(state.current) > PHYS.galvFullScale;
         const clampedNeedle = Math.max(-1.08, Math.min(1.08, state.needleAngle));
         const needleAng = -Math.PI * 0.5 + clampedNeedle * maxSweep;
         const pivotY = cy + r * 0.16;
         const needleLen = r * 0.82;
 
-        ctx.strokeStyle = PALETTE.gold;
+        ctx.strokeStyle = galvSat ? '#B91C1C' : PALETTE.gold;
         ctx.lineWidth = compact ? 2.1 : 2.6;
         ctx.lineCap = 'round';
         ctx.beginPath();
@@ -2607,9 +2919,30 @@
         ctx.arc(cx, pivotY, compact ? 3.2 : 4.2, 0, Math.PI * 2);
         ctx.fill();
 
+        // Selo discreto SAT quando |I| ultrapassa o fundo de escala (±15 mA)
+        if (galvSat) {
+          const satW = compact ? 24 : 30;
+          const satH = compact ? 12 : 14;
+          const satX = cx + r * 0.48;
+          const satY = cy - r * 1.02;
+          drawRoundedRect(ctx, satX, satY, satW, satH, 4);
+          ctx.fillStyle = '#FEF2F2';
+          ctx.fill();
+          ctx.strokeStyle = '#FCA5A5';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          ctx.fillStyle = '#B91C1C';
+          ctx.font = `800 ${compact ? 7.5 : 8.5}px ${FONT_SANS}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('SAT', satX + satW * 0.5, satY + satH * 0.5 + 0.3);
+        }
+
         // Legenda abaixo do galvanômetro
         ctx.fillStyle = PALETTE.navy;
-        ctx.font = `700 ${compact ? 10 : Math.max(11, Math.round(r * 0.30))}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `700 ${compact ? 10 : Math.max(11, Math.round(r * 0.30))}px ${FONT_SANS}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillText('Galvanômetro', cx, cy + r + (compact ? 11 : 14));
         ctx.restore();
       }
@@ -2638,19 +2971,25 @@
         ctx.stroke();
 
         ctx.fillStyle = PALETTE.navy;
-        ctx.font = `700 ${compact ? 10.5 : 12}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `700 ${compact ? 10.5 : 12}px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillText(`R = ${state.R} Ω`, cx, cy + (compact ? 11 : 14));
         ctx.restore();
       }
 
+      function computeLedIntensity(absCurrent) {
+        if (absCurrent < PHYS.curThreshold) return 0;
+        const denom = Math.log1p(PHYS.ledLogRef / PHYS.ledLogKnee);
+        return Math.min(1, Math.log1p(absCurrent / PHYS.ledLogKnee) / denom);
+      }
+
       function drawAntiparallelLEDs(ctx, cx, cy, branchH, compact) {
         const rIntensity = state.current < -PHYS.curThreshold
-          ? Math.min(1, Math.abs(state.current) / 8.0)
+          ? computeLedIntensity(Math.abs(state.current))
           : 0;
         const bIntensity = state.current > PHYS.curThreshold
-          ? Math.min(1, Math.abs(state.current) / 8.0)
+          ? computeLedIntensity(Math.abs(state.current))
           : 0;
 
         // LED Vermelho (ramo superior, apontando para a ESQUERDA |◁, conduz I < 0)
@@ -2661,7 +3000,7 @@
 
         ctx.save();
         ctx.fillStyle = PALETTE.navy;
-        ctx.font = `700 ${compact ? 9.8 : 11.5}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `700 ${compact ? 9.8 : 11.5}px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillText('LEDs em antiparalelo', cx, cy + branchH + (compact ? 23 : 30));
@@ -2721,7 +3060,7 @@
 
         // Rótulo limpo acima (LED superior) ou abaixo (LED inferior) sem cruzar os fios
         ctx.fillStyle = intensity > 0.05 ? color : PALETTE.slate500;
-        ctx.font = `700 ${compact ? 9 : 10.5}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `700 ${compact ? 9 : 10.5}px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         const lblGap = compact ? 11.5 : 15.5;
         if (labelPos === 'top') {
@@ -2766,7 +3105,7 @@
           ctx.stroke();
 
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = `800 ${compact ? 11 : 14}px ${getComputedStyle(document.body).fontFamily}`;
+          ctx.font = `800 ${compact ? 11 : 14}px ${FONT_SANS}`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(letter, x, y + 0.5);
@@ -2805,53 +3144,114 @@
         );
 
         // Rótulo "B_ind" com subscrito limpo e fundo branco para legibilidade em projetor
-        const fontBase = getComputedStyle(document.body).fontFamily;
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(coilCenter - (compact ? 18 : 22), bY - (compact ? 18 : 23), compact ? 36 : 44, compact ? 13 : 17);
         ctx.fillStyle = PALETTE.copper;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        ctx.font = `800 ${compact ? 11 : 13.5}px ${fontBase}`;
+        ctx.font = `800 ${compact ? 11 : 13.5}px ${FONT_SANS}`;
         const wB = ctx.measureText('B').width;
-        ctx.font = `800 ${compact ? 8 : 9.5}px ${fontBase}`;
+        ctx.font = `800 ${compact ? 8 : 9.5}px ${FONT_SANS}`;
         const wInd = ctx.measureText('ind').width;
         const startBx = coilCenter - (wB + wInd) * 0.5;
-        ctx.font = `800 ${compact ? 11 : 13.5}px ${fontBase}`;
+        ctx.font = `800 ${compact ? 11 : 13.5}px ${FONT_SANS}`;
         ctx.fillText('B', startBx, bY - (compact ? 6 : 8));
-        ctx.font = `800 ${compact ? 8 : 9.5}px ${fontBase}`;
+        ctx.font = `800 ${compact ? 8 : 9.5}px ${FONT_SANS}`;
         ctx.fillText('ind', startBx + wB + 0.5, bY - (compact ? 4 : 5));
         ctx.restore();
 
-        // 3) Setas de Força Magnética (REPULSÃO ou ATRAÇÃO) atuando no ímã
-        const nearZeroCenter = Math.abs(state.magX - PHYS.coilCenterX) < 0.7;
-        if (!nearZeroCenter && Math.abs(state.forceX) > 2.5 && !state.isFlipping) {
-          const isRepulsion = (state.magX - PHYS.coilCenterX) * state.forceX > 0;
-          // Direção da força no ímã dada diretamente pelo sinal físico de forceX
-          const fDir = state.forceX >= 0 ? 1 : -1;
-          const fLabel = isRepulsion ? 'REPULSÃO' : 'ATRAÇÃO';
+        // 3) Vetor de Força Magnética 2D (Fx, Fy) em mN atuando no ímã
+        const forceMag = Math.hypot(state.forceX, state.forceY);
+        if (forceMag > PHYS.forceThreshold && !state.isFlipping) {
+          const dotRadial = (state.magX - PHYS.coilCenterX) * state.forceX + state.magY * state.forceY;
+          const hasVertComp = Math.abs(state.forceY) >= 0.15 * forceMag;
+          const hasBothComp = Math.abs(state.forceX) >= 0.2 * forceMag && Math.abs(state.forceY) >= 0.2 * forceMag;
+          const isRepulsion = dotRadial > 0;
+          const fLabel = hasVertComp
+            ? (isRepulsion ? 'F: REPULSÃO' : 'F: ATRAÇÃO')
+            : (isRepulsion ? 'REPULSÃO' : 'ATRAÇÃO');
 
           const magHalfW = PHYS.magLength * px * 0.5;
-          const fy = my - PHYS.magHeight * px * 0.5 - (compact ? 14 : 20);
-          const fStartX = mx;
-          const fEndX = mx + fDir * (compact
-            ? Math.max(26, Math.min(44, magHalfW * 0.95))
-            : Math.max(42, Math.min(72, magHalfW * 0.95)));
+          const magHalfH = PHYS.magHeight * px * 0.5;
 
           ctx.save();
+          let fStartX;
+          let fStartY;
+          let fEndX;
+          let fEndY;
+          let labelX;
+          let labelY;
+          const boxH = compact ? 15 : 18;
+
+          if (!hasVertComp) {
+            // Caso axial puro: barra acima do ímã para leitura limpa em projetor
+            const fDir = state.forceX >= 0 ? 1 : -1;
+            const len = compact
+              ? Math.max(26, Math.min(44, magHalfW * 0.95))
+              : Math.max(42, Math.min(72, magHalfW * 0.95));
+            fStartX = mx;
+            fStartY = my - magHalfH - (compact ? 14 : 20);
+            fEndX = mx + fDir * len;
+            fEndY = fStartY;
+            labelX = (fStartX + fEndX) * 0.5;
+            labelY = fStartY - (boxH * 0.5 + 5);
+          } else {
+            // Caso 2D (eixo destravado): vetor real (Fx, −Fy) partindo do centro do ímã
+            const ux = state.forceX / forceMag;
+            const uyCanvas = -state.forceY / forceMag;
+            const len = compact
+              ? Math.max(28, Math.min(54, 24 + Math.log1p(forceMag) * 11))
+              : Math.max(42, Math.min(82, 34 + Math.log1p(forceMag) * 17));
+            fStartX = mx;
+            fStartY = my;
+            fEndX = mx + ux * len;
+            fEndY = my + uyCanvas * len;
+
+            // Decomposição tracejada sutil (Fx, Fy) quando ambas as componentes são relevantes
+            if (hasBothComp) {
+              ctx.strokeStyle = 'rgba(15, 41, 74, 0.35)';
+              ctx.lineWidth = 1.2;
+              ctx.setLineDash([3, 3]);
+              ctx.beginPath();
+              ctx.moveTo(fStartX, fStartY);
+              ctx.lineTo(fEndX, fStartY);
+              ctx.lineTo(fEndX, fEndY);
+              ctx.moveTo(fStartX, fStartY);
+              ctx.lineTo(fStartX, fEndY);
+              ctx.lineTo(fEndX, fEndY);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+
+            labelX = fEndX + ux * (compact ? 18 : 24);
+            labelY = fEndY + uyCanvas * (compact ? 14 : 18);
+          }
+
+          const arrowAngle = Math.atan2(fEndY - fStartY, fEndX - fStartX);
+          ctx.lineCap = 'round';
+          // Contorno branco sutil para destaque sobre o corpo do ímã no modo 2D
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.lineWidth = (compact ? 2.4 : 3.2) + 2.4;
+          ctx.beginPath();
+          ctx.moveTo(fStartX, fStartY);
+          ctx.lineTo(fEndX, fEndY);
+          ctx.stroke();
+
           ctx.strokeStyle = PALETTE.navy;
           ctx.lineWidth = compact ? 2.4 : 3.2;
-          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.moveTo(fStartX, fy);
-          ctx.lineTo(fEndX, fy);
+          ctx.moveTo(fStartX, fStartY);
+          ctx.lineTo(fEndX, fEndY);
           ctx.stroke();
-          drawArrowHead(ctx, fEndX, fy, fDir > 0 ? 0 : Math.PI, compact ? 6.5 : 8.5, PALETTE.navy);
+          drawArrowHead(ctx, fEndX, fEndY, arrowAngle, compact ? 7.5 : 9.5, '#FFFFFF');
+          drawArrowHead(ctx, fEndX, fEndY, arrowAngle, compact ? 6.5 : 8.5, PALETTE.navy);
 
-          ctx.font = `800 ${compact ? 10 : 12}px ${getComputedStyle(document.body).fontFamily}`;
+          ctx.font = `800 ${compact ? 10 : 12}px ${FONT_SANS}`;
           const textW = ctx.measureText(fLabel).width + (compact ? 9 : 12);
-          const labelX = (fStartX + fEndX) * 0.5;
-          const boxH = compact ? 15 : 18;
-          drawRoundedRect(ctx, labelX - textW * 0.5, fy - (boxH + 5), textW, boxH, 4.5);
+          // Garante que o rótulo nunca saia dos limites do palco
+          const clampedLblX = Math.max(textW * 0.5 + 8, Math.min(layout.stageW - textW * 0.5 - 8, labelX));
+          const clampedLblY = Math.max(boxH * 0.5 + 8, Math.min(layout.stageH - boxH * 0.5 - 8, labelY));
+          drawRoundedRect(ctx, clampedLblX - textW * 0.5, clampedLblY - boxH * 0.5, textW, boxH, 4.5);
           ctx.fillStyle = PALETTE.goldSoft;
           ctx.fill();
           ctx.strokeStyle = PALETTE.gold;
@@ -2861,7 +3261,7 @@
           ctx.fillStyle = PALETTE.navy;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(fLabel, labelX, fy - (boxH * 0.5 + 5));
+          ctx.fillText(fLabel, clampedLblX, clampedLblY + 0.3);
           ctx.restore();
         }
       }
@@ -2869,6 +3269,27 @@
       /* ===================================================================
          11. RENDERIZAÇÃO DO OSCILOSCÓPIO SINCRONIZADO (2 GRÁFICOS EMPILHADOS)
          =================================================================== */
+      function pickScaleStep(maxAbs, steps) {
+        const needed = maxAbs * 1.02;
+        for (const step of steps) {
+          if (needed <= step) return step;
+        }
+        return steps[steps.length - 1];
+      }
+
+      function buildSymmetricTicks(maxVal, compact) {
+        if (compact) return [maxVal, 0, -maxVal];
+        const half = maxVal * 0.5;
+        return [maxVal, half, 0, -half, -maxVal];
+      }
+
+      function formatTickLabel(val) {
+        if (val === 0) return '0';
+        const abs = Math.abs(val);
+        const text = Number.isInteger(abs) ? String(abs) : abs.toFixed(1).replace('.', ',');
+        return val > 0 ? `+${text}` : `−${text}`;
+      }
+
       function renderScope() {
         const ctx = scopeCtx;
         const W = layout.scopeW;
@@ -2880,7 +3301,7 @@
         ctx.fillRect(0, 0, W, H);
 
         // Dimensões compartilhadas exatamente entre ambos os gráficos (alinhamento vertical 1:1)
-        const padLeft = compact ? 40 : 56;
+        const padLeft = compact ? 42 : 56;
         const padRight = compact ? 12 : 20;
         const padTop = compact ? 17 : 26;
         const padBottom = compact ? 17 : 26;
@@ -2896,10 +3317,35 @@
 
         const tEnd = state.samples.length > 0 ? Math.max(PHYS.scopeWindow, state.simTime) : PHYS.scopeWindow;
         const tStart = tEnd - PHYS.scopeWindow;
+        const visible = state.samples.filter(s => s.t >= tStart - 0.1);
+
+        let maxAbsPhi = Math.abs(state.phiB);
+        let maxAbsEmf = Math.abs(state.emf);
+        for (const s of visible) {
+          const ap = Math.abs(s.phi);
+          const ae = Math.abs(s.emf);
+          if (ap > maxAbsPhi) maxAbsPhi = ap;
+          if (ae > maxAbsEmf) maxAbsEmf = ae;
+        }
+
+        let phiMax;
+        let emfMax;
+        if (state.scopeScaleMode === 'auto') {
+          phiMax = pickScaleStep(maxAbsPhi, PHYS.phiScaleSteps);
+          emfMax = pickScaleStep(maxAbsEmf, PHYS.emfScaleSteps);
+          state.lastAutoEmfStep = emfMax;
+        } else {
+          phiMax = PHYS.scopePhiMax;
+          emfMax = PHYS.emfScaleSteps[state.scopeScaleIndex];
+        }
+
+        const phiSaturated = maxAbsPhi > phiMax * 1.0005;
+        const emfSaturated = maxAbsEmf > emfMax * 1.0005;
+        el.scopeSatBadge.classList.toggle('visible', phiSaturated || emfSaturated);
 
         const timeToX = (t) => padLeft + ((t - tStart) / PHYS.scopeWindow) * plotW;
 
-        function drawPlotFrame(y0, h, maxVal, ticks, titleText, unitText, zeroStrong) {
+        function drawPlotFrame(y0, h, maxVal, ticks, titleText, unitText, zeroStrong, isSaturated) {
           const yMid = y0 + h * 0.5;
           const valToY = (v) => yMid - (Math.max(-maxVal, Math.min(maxVal, v)) / maxVal) * (h * 0.46);
 
@@ -2921,7 +3367,7 @@
           }
 
           // Linhas horizontais
-          ctx.font = `600 ${compact ? 9.5 : 10.5}px ${getComputedStyle(document.body).fontFamily}`;
+          ctx.font = `600 ${compact ? 9.5 : 10.5}px ${FONT_SANS}`;
           ctx.textAlign = 'right';
           ctx.textBaseline = 'middle';
 
@@ -2936,17 +3382,15 @@
             ctx.stroke();
 
             ctx.fillStyle = isZero ? PALETTE.navy : PALETTE.slate500;
-            const lbl = tv > 0 ? `+${tv}` : (tv < 0 ? `−${Math.abs(tv)}` : '0');
-            ctx.fillText(lbl, padLeft - (compact ? 5 : 7), gy);
+            ctx.fillText(formatTickLabel(tv), padLeft - (compact ? 5 : 7), gy);
           }
 
-          // Borda da área de plotagem
-          ctx.strokeStyle = PALETTE.borderStrong;
-          ctx.lineWidth = 1.1;
+          // Borda da área de plotagem (aviso visual sutil se saturado)
+          ctx.strokeStyle = isSaturated ? '#FCA5A5' : PALETTE.borderStrong;
+          ctx.lineWidth = isSaturated ? 1.5 : 1.1;
           ctx.strokeRect(padLeft, y0, plotW, h);
 
           // Título acima do gráfico (suportando subscrito limpo para Φ_B)
-          const fontFam = getComputedStyle(document.body).fontFamily;
           const titleFontSize = compact ? 10.5 : 12.5;
           const subFontSize = compact ? 8 : 9;
           const titleY = y0 - (compact ? 4 : 7);
@@ -2955,23 +3399,42 @@
           ctx.fillStyle = PALETTE.navy;
           if (titleText.includes('Φ_B')) {
             const prefix = 'Fluxo Magnético Φ';
-            ctx.font = `700 ${titleFontSize}px ${fontFam}`;
+            ctx.font = `700 ${titleFontSize}px ${FONT_SANS}`;
             ctx.fillText(prefix, padLeft, titleY);
             const wPre = ctx.measureText(prefix).width;
-            ctx.font = `700 ${subFontSize}px ${fontFam}`;
+            ctx.font = `700 ${subFontSize}px ${FONT_SANS}`;
             ctx.fillText('B', padLeft + wPre + 0.5, titleY + 2.2);
             const wSub = ctx.measureText('B').width;
-            ctx.font = `700 ${titleFontSize}px ${fontFam}`;
+            ctx.font = `700 ${titleFontSize}px ${FONT_SANS}`;
             ctx.fillText('(t)', padLeft + wPre + wSub + 1, titleY);
           } else {
-            ctx.font = `700 ${titleFontSize}px ${fontFam}`;
+            ctx.font = `700 ${titleFontSize}px ${FONT_SANS}`;
             ctx.fillText(titleText, padLeft, titleY);
           }
 
           ctx.textAlign = 'right';
-          ctx.font = `600 ${compact ? 9.5 : 11}px ${fontFam}`;
+          ctx.font = `600 ${compact ? 9.5 : 11}px ${FONT_SANS}`;
           ctx.fillStyle = PALETTE.slate500;
           ctx.fillText(unitText, padLeft + plotW, titleY);
+
+          if (isSaturated) {
+            const unitW = ctx.measureText(unitText).width;
+            const badgeW = compact ? 25 : 30;
+            const badgeH = compact ? 12 : 14;
+            const bx = padLeft + plotW - unitW - badgeW - 6;
+            const by = titleY - badgeH + 2.5;
+            drawRoundedRect(ctx, bx, by, badgeW, badgeH, 3.5);
+            ctx.fillStyle = '#FEF2F2';
+            ctx.fill();
+            ctx.strokeStyle = '#FCA5A5';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = '#B91C1C';
+            ctx.font = `800 ${compact ? 8 : 9}px ${FONT_SANS}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('SAT', bx + badgeW * 0.5, by + badgeH * 0.5 + 0.3);
+          }
           ctx.restore();
 
           return { yMid, valToY };
@@ -2980,25 +3443,26 @@
         const topFrame = drawPlotFrame(
           topY0,
           topH,
-          PHYS.scopePhiMax,
-          compact ? [10, 0, -10] : [10, 5, 0, -5, -10],
+          phiMax,
+          buildSymmetricTicks(phiMax, compact),
           'Fluxo Magnético Φ_B(t)',
           'mWb',
-          false
+          false,
+          phiSaturated
         );
 
         const botFrame = drawPlotFrame(
           botY0,
           botH,
-          PHYS.scopeEmfMax,
-          compact ? [400, 0, -400] : [400, 200, 0, -200, -400],
+          emfMax,
+          buildSymmetricTicks(emfMax, compact),
           'fem Induzida ε(t)',
           'mV',
-          true
+          true,
+          emfSaturated
         );
 
         // Desenha curvas sincronizadas se houver amostras
-        const visible = state.samples.filter(s => s.t >= tStart - 0.1);
         if (visible.length >= 2) {
           // 1) Área e curva de Φ_B(t) em azul-marinho (#0F294A)
           ctx.save();
@@ -3028,8 +3492,21 @@
           ctx.lineJoin = 'round';
           ctx.stroke();
 
+          if (phiSaturated) {
+            ctx.strokeStyle = '#DC2626';
+            ctx.lineWidth = compact ? 2.6 : 3.2;
+            for (let i = 1; i < visible.length; i++) {
+              if (Math.abs(visible[i].phi) > phiMax || Math.abs(visible[i - 1].phi) > phiMax) {
+                ctx.beginPath();
+                ctx.moveTo(timeToX(visible[i - 1].t), topFrame.valToY(visible[i - 1].phi));
+                ctx.lineTo(timeToX(visible[i].t), topFrame.valToY(visible[i].phi));
+                ctx.stroke();
+              }
+            }
+          }
+
           const lastTop = visible[visible.length - 1];
-          ctx.fillStyle = PALETTE.navy;
+          ctx.fillStyle = Math.abs(lastTop.phi) > phiMax ? '#DC2626' : PALETTE.navy;
           ctx.beginPath();
           ctx.arc(timeToX(lastTop.t), topFrame.valToY(lastTop.phi), compact ? 3.0 : 3.8, 0, Math.PI * 2);
           ctx.fill();
@@ -3086,10 +3563,26 @@
           ctx.lineJoin = 'round';
           ctx.stroke();
 
+          // Realce em vermelho nos trechos onde ε(t) sofre saturação na escala
+          if (emfSaturated) {
+            ctx.strokeStyle = '#DC2626';
+            ctx.lineWidth = compact ? 2.8 : 3.4;
+            for (let i = 1; i < visible.length; i++) {
+              if (Math.abs(visible[i].emf) > emfMax || Math.abs(visible[i - 1].emf) > emfMax) {
+                ctx.beginPath();
+                ctx.moveTo(timeToX(visible[i - 1].t), botFrame.valToY(visible[i - 1].emf));
+                ctx.lineTo(timeToX(visible[i].t), botFrame.valToY(visible[i].emf));
+                ctx.stroke();
+              }
+            }
+          }
+
           const lastBot = visible[visible.length - 1];
-          const dotColor = Math.abs(lastBot.emf) < PHYS.emfThreshold
-            ? PALETTE.gold
-            : (lastBot.emf < 0 ? PALETTE.northRed : PALETTE.southBlue);
+          const dotColor = Math.abs(lastBot.emf) > emfMax
+            ? '#DC2626'
+            : (Math.abs(lastBot.emf) < PHYS.emfThreshold
+              ? PALETTE.gold
+              : (lastBot.emf < 0 ? PALETTE.northRed : PALETTE.southBlue));
           ctx.fillStyle = dotColor;
           ctx.beginPath();
           ctx.arc(timeToX(lastBot.t), botFrame.valToY(lastBot.emf), compact ? 3.2 : 4.0, 0, Math.PI * 2);
@@ -3099,7 +3592,7 @@
 
         // Eixo inferior de tempo relativo (0 s até -8 s)
         ctx.save();
-        ctx.font = `600 ${compact ? 9.5 : 10.5}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.font = `600 ${compact ? 9.5 : 10.5}px ${FONT_SANS}`;
         ctx.fillStyle = PALETTE.slate500;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
@@ -3157,7 +3650,7 @@
 
             // Etiquetas compactas de inspeção
             const drawInspectorTag = (yPos, text) => {
-              ctx.font = `700 11px ${getComputedStyle(document.body).fontFamily}`;
+              ctx.font = `700 11px ${FONT_SANS}`;
               const tw = ctx.measureText(text).width + 10;
               const bx = cx + tw + 14 > padLeft + plotW ? cx - tw - 8 : cx + 8;
               drawRoundedRect(ctx, bx, yPos - 10, tw, 19, 4);
@@ -3323,6 +3816,16 @@
       el.togLenz.addEventListener('click', () => { toggleLayer('lenz'); el.togLenz.blur(); });
       el.togLockAxis.addEventListener('click', () => { toggleLayer('lock'); el.togLockAxis.blur(); });
 
+      el.btnScopeScale.addEventListener('click', () => {
+        setScopeScaleMode(state.scopeScaleMode === 'auto' ? 'fixed' : 'auto');
+        el.btnScopeScale.blur();
+      });
+
+      el.btnScopeStep.addEventListener('click', () => {
+        cycleScopeScaleStep();
+        el.btnScopeStep.blur();
+      });
+
       el.btnPause.addEventListener('click', () => {
         setPaused(!state.paused);
         el.btnPause.blur();
@@ -3330,7 +3833,18 @@
 
       el.btnClearScope.addEventListener('click', () => {
         clearScope();
-        seedInitialScopeSamples();
+        const isAtRest =
+          state.mode === 'manual' &&
+          !state.isFlipping &&
+          Math.abs(state.magVx) < 0.02 &&
+          Math.abs(state.magVy) < 0.02 &&
+          Math.abs(state.emf) < PHYS.emfThreshold * 0.5;
+        if (isAtRest) {
+          seedInitialScopeSamples();
+        } else {
+          // Em movimento, inicia do ponto instantâneo real sem injetar 0,4 s artificial com ε = 0
+          state.samples.push({ t: 0, phi: state.phiB, emf: state.emf });
+        }
         el.btnClearScope.blur();
       });
 
