@@ -2,38 +2,136 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Indução Eletromagnética — Leis de Faraday e de Lenz</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' rx='4' fill='%232563EB'/%3E%3Crect x='16' width='16' height='32' rx='4' fill='%23C83E37'/%3E%3C/svg%3E">
   <style>
     /* =====================================================================
        IDENTIDADE VISUAL EDITORIAL CIENTÍFICA (PROJETOR 16:9 — 100% OFFLINE)
-       Paleta restrita:
-         - Fundo / Cards: #F8FAFC / #FFFFFF / borda #E2E8F0
-         - Institucional: #0F294A (azul-marinho)
-         - Destaques / Energia / Cobre: #D49A2A e #B45309
-         - Polos & LEDs EXCLUSIVAMENTE: Norte = #C83E37 | Sul = #2563EB
+       Temas: Sala Clara (alto contraste para projetor) / Escuro
+       Polos & LEDs EXCLUSIVAMENTE: Norte = #C83E37 | Sul = #2563EB
        ===================================================================== */
     :root {
       --bg-page: #F8FAFC;
       --bg-card: #FFFFFF;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
+      --bg-subtle: #F8FAFC;
+      --bg-elevated: rgba(255, 255, 255, 0.97);
+      --bg-overlay: rgba(248, 250, 252, 0.95);
+      --bg-seg: #E2E8F0;
+      --bg-warm: #FFFDF5;
+      --bg-kbd: #F1F5F9;
+      --border: #D8E1EC;
+      --border-strong: #B8C7D9;
+      --topbar-bg: #0F294A;
+      --topbar-border: #091B33;
       --navy: #0F294A;
       --navy-soft: #1E3A5F;
       --navy-tint: #EEF2F6;
+      --ink: #0F294A;
       --text-main: #0F294A;
-      --text-muted: #475569;
-      --text-subtle: #64748B;
+      --text-muted: #334155;
+      --text-subtle: #475569;
+      --btn-active-bg: #0F294A;
+      --btn-active-text: #FFFFFF;
+      --btn-hover-bg: rgba(255, 255, 255, 0.78);
+      --btn-soft-hover: #DCE5F0;
       --gold: #D49A2A;
       --gold-soft: #FEF3C7;
-      --gold-border: #E5B95C;
+      --gold-border: #D99B26;
+      --gold-ink: #92400E;
       --copper: #B45309;
       --copper-dark: #78350F;
+      --emf-curve: #B45309;
       --north-red: #C83E37;
       --south-blue: #2563EB;
+      --sat-bg: #FEF2F2;
+      --sat-text: #B91C1C;
+      --sat-border: #FCA5A5;
+      --focus-ring: #B45309;
+      --shadow-card: rgba(15, 41, 74, 0.05);
+      --shadow-pop: rgba(15, 41, 74, 0.14);
+      --backdrop: rgba(15, 41, 74, 0.34);
+      /* Tokens espelhados para o canvas (lidos via syncPaletteFromTheme) */
+      --cv-bg: #FFFFFF;
+      --cv-plot-bg: #FCFDFE;
+      --cv-ink: #0F294A;
+      --cv-muted: #475569;
+      --cv-wire: #0F294A;
+      --cv-field-line: rgba(15, 41, 74, 0.44);
+      --cv-field-arrow: rgba(15, 41, 74, 0.68);
+      --cv-grid-v: #DCE5F0;
+      --cv-grid-h: #D4DFEC;
+      --cv-zero-strong: #64748B;
+      --cv-zero-weak: #94A3B8;
+      --cv-emf-curve: #B45309;
+      --cv-phi-curve: #0F294A;
+      --cv-pow-curve: #B45309;
+      --cv-instrument-bg: #FFFFFF;
+      --cv-arrow-halo: #FFFFFF;
+      --cv-inspector-bg: rgba(15, 41, 74, 0.94);
+      --cv-inspector-text: #FFFFFF;
       --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0B1220;
+      --bg-card: #111C2E;
+      --bg-subtle: #162338;
+      --bg-elevated: rgba(17, 28, 46, 0.97);
+      --bg-overlay: rgba(17, 28, 46, 0.94);
+      --bg-seg: #1E2E47;
+      --bg-warm: #241F14;
+      --bg-kbd: #1B2A42;
+      --border: #263854;
+      --border-strong: #3A5073;
+      --topbar-bg: #070E1A;
+      --topbar-border: #1E3252;
+      --navy: #0D1829;
+      --navy-soft: #1B2D4A;
+      --navy-tint: #1B2B44;
+      --ink: #F1F5F9;
+      --text-main: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --text-subtle: #94A3B8;
+      --btn-active-bg: #E2E8F0;
+      --btn-active-text: #0B1220;
+      --btn-hover-bg: rgba(255, 255, 255, 0.12);
+      --btn-soft-hover: #253A59;
+      --gold: #EAB308;
+      --gold-soft: #3A2B12;
+      --gold-border: #A16207;
+      --gold-ink: #FDE68A;
+      --copper: #F59E0B;
+      --copper-dark: #FBBF24;
+      --emf-curve: #FBBF24;
+      --north-red: #E04F47;
+      --south-blue: #3B82F6;
+      --sat-bg: #451418;
+      --sat-text: #FCA5A5;
+      --sat-border: #DC2626;
+      --focus-ring: #FBBF24;
+      --shadow-card: rgba(0, 0, 0, 0.35);
+      --shadow-pop: rgba(0, 0, 0, 0.55);
+      --backdrop: rgba(2, 6, 14, 0.68);
+      --cv-bg: #111C2E;
+      --cv-plot-bg: #0D1626;
+      --cv-ink: #F1F5F9;
+      --cv-muted: #94A3B8;
+      --cv-wire: #CBD5E1;
+      --cv-field-line: rgba(203, 213, 225, 0.38);
+      --cv-field-arrow: rgba(226, 232, 240, 0.68);
+      --cv-grid-v: rgba(148, 163, 184, 0.16);
+      --cv-grid-h: rgba(148, 163, 184, 0.18);
+      --cv-zero-strong: #94A3B8;
+      --cv-zero-weak: #64748B;
+      --cv-emf-curve: #FBBF24;
+      --cv-phi-curve: #E2E8F0;
+      --cv-pow-curve: #FB923C;
+      --cv-instrument-bg: #162338;
+      --cv-arrow-halo: #0B1220;
+      --cv-inspector-bg: rgba(241, 245, 249, 0.94);
+      --cv-inspector-text: #0B1220;
     }
 
     *, *::before, *::after {
@@ -56,8 +154,28 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .only-mobile {
+    .only-mobile,
+    .title-proj,
+    .poe-label-compact {
       display: none;
+    }
+
+    .title-wide,
+    .poe-label-wide,
+    .label-wide {
+      display: inline;
+    }
+
+    /* Foco visível acessível e nítido em toda a interface */
+    :is(button, input, summary, [tabindex]):focus-visible {
+      outline: 2.5px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .topbar :is(button, [tabindex]):focus-visible,
+    .poe-drawer-head :is(button, [tabindex]):focus-visible,
+    .help-modal-head :is(button, [tabindex]):focus-visible {
+      outline-color: #FDE68A;
     }
 
     .app-shell {
@@ -75,14 +193,14 @@
 
     /* ==================== BARRA SUPERIOR ==================== */
     .topbar {
-      background-color: var(--navy);
+      background-color: var(--topbar-bg);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: clamp(8px, 0.9vw, 18px);
-      padding: clamp(6px, 0.65vh, 10px) clamp(12px, 1.2vw, 20px);
-      border-bottom: 2px solid #091B33;
+      gap: clamp(6px, 0.75vw, 16px);
+      padding: clamp(5px, 0.58vh, 9px) clamp(10px, 1vw, 18px);
+      border-bottom: 2px solid var(--topbar-border);
       min-width: 0;
       max-width: 100%;
       flex-shrink: 0;
@@ -164,10 +282,17 @@
     }
 
     .polarity-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
       background-color: #64748B;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1;
       flex-shrink: 0;
       transition: background-color 0.08s ease;
     }
@@ -219,12 +344,12 @@
     .btn-header.btn-gold {
       background: var(--gold);
       border-color: var(--gold);
-      color: #0F294A;
+      color: #0B1220;
       font-weight: 700;
     }
 
     .btn-header.btn-gold:hover {
-      background: #E2AA38;
+      filter: brightness(1.08);
     }
 
     .btn-header.btn-poe {
@@ -233,10 +358,31 @@
     }
 
     .btn-header.btn-poe.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--navy);
+      background: #FEF3C7;
+      border-color: #D49A2A;
+      color: #0F294A;
       font-weight: 700;
+    }
+
+    .btn-header.btn-theme.active {
+      background: rgba(234, 179, 8, 0.22);
+      border-color: rgba(234, 179, 8, 0.65);
+      color: #FEF08A;
+    }
+
+    .btn-header.btn-help {
+      min-width: 30px;
+      padding-left: 8px;
+      padding-right: 8px;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+    }
+
+    .btn-header.btn-help.active {
+      background: #FEF3C7;
+      border-color: #D49A2A;
+      color: #0F294A;
     }
 
     .poe-progress-pill {
@@ -253,9 +399,9 @@
     }
 
     .btn-header.btn-poe.active .poe-progress-pill {
-      background: var(--navy);
+      background: #0F294A;
       color: #FDE68A;
-      border-color: var(--navy);
+      border-color: #0F294A;
     }
 
     /* ==================== HUD COMPACTO DA MISSÃO POE ==================== */
@@ -263,7 +409,7 @@
       display: none;
       flex-direction: column;
       gap: 4px;
-      background: #FFFDF5;
+      background: var(--bg-warm);
       border-bottom: 1.5px solid var(--gold-border);
       padding: 5px clamp(10px, 1.1vw, 18px);
       flex-shrink: 0;
@@ -297,7 +443,7 @@
     }
 
     .poe-hud-badge {
-      background: var(--navy);
+      background: var(--topbar-bg);
       color: #FDE68A;
       font-family: var(--font-mono);
       font-size: 10px;
@@ -312,7 +458,7 @@
     .poe-hud-title {
       font-size: clamp(11px, 0.8vw, 13px);
       font-weight: 800;
-      color: var(--navy);
+      color: var(--ink);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -332,8 +478,8 @@
       font-variant-numeric: tabular-nums;
       font-size: clamp(10px, 0.7vw, 11.5px);
       font-weight: 700;
-      color: var(--copper-dark);
-      background: rgba(254, 243, 199, 0.85);
+      color: var(--gold-ink);
+      background: var(--gold-soft);
       border: 1px solid var(--gold-border);
       border-radius: 999px;
       padding: 2px 8px;
@@ -342,9 +488,9 @@
     }
 
     .poe-hud.completed .poe-hud-status {
-      background: var(--navy);
+      background: var(--topbar-bg);
       color: #FDE68A;
-      border-color: var(--navy);
+      border-color: var(--topbar-bg);
     }
 
     .poe-hud-actions {
@@ -357,8 +503,8 @@
     .btn-poe-hud {
       appearance: none;
       border: 1px solid var(--border-strong);
-      background: #FFFFFF;
-      color: var(--navy);
+      background: var(--bg-card);
+      color: var(--ink);
       font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 700;
@@ -371,24 +517,24 @@
 
     .btn-poe-hud:hover {
       background: var(--navy-tint);
-      border-color: var(--navy);
+      border-color: var(--ink);
     }
 
     .btn-poe-hud.primary {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #FFFFFF;
+      background: var(--btn-active-bg);
+      border-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
     }
 
     .btn-poe-hud.primary:hover {
-      background: var(--navy-soft);
+      filter: brightness(1.06);
     }
 
     .poe-hud-hint-box {
       font-size: 11.5px;
       line-height: 1.35;
-      color: var(--navy);
-      background: #FFFFFF;
+      color: var(--ink);
+      background: var(--bg-card);
       border: 1px dashed var(--gold-border);
       border-radius: 6px;
       padding: 4px 9px;
@@ -403,16 +549,16 @@
       display: none;
       align-items: center;
       gap: 7px;
-      background: rgba(248, 250, 252, 0.96);
+      background: var(--bg-overlay);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       padding: 4px 6px 4px 9px;
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.08);
+      box-shadow: 0 2px 8px var(--shadow-card);
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: clamp(10.5px, 0.72vw, 12px);
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
       white-space: nowrap;
     }
 
@@ -424,8 +570,10 @@
       display: none;
     }
 
-    .stage-card:has(.lenz-badge.visible) .brake-pill {
-      top: 48px;
+    @media (min-width: 960px) {
+      .stage-card:has(.lenz-badge.visible) .brake-pill {
+        top: 48px;
+      }
     }
 
     .brake-status-dot {
@@ -437,14 +585,14 @@
     }
 
     .brake-status-dot.done {
-      background: var(--navy);
+      background: var(--ink);
     }
 
     .btn-brake-redrop {
       appearance: none;
-      border: 1px solid var(--navy);
-      background: var(--navy);
-      color: #FFFFFF;
+      border: 1px solid var(--btn-active-bg);
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
       font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 700;
@@ -452,19 +600,19 @@
       border-radius: 5px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.14s ease;
+      transition: filter 0.14s ease;
     }
 
     .btn-brake-redrop:hover {
-      background: var(--navy-soft);
+      filter: brightness(1.08);
     }
 
     /* ==================== ÁREA PRINCIPAL (62% / 38%) ==================== */
     .workspace {
       display: grid;
       grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
-      gap: clamp(8px, 0.8vw, 14px);
-      padding: clamp(8px, 0.8vw, 12px);
+      gap: clamp(7px, 0.75vw, 13px);
+      padding: clamp(7px, 0.72vw, 11px);
       min-height: 0;
       min-width: 0;
       max-width: 100%;
@@ -475,7 +623,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.04);
+      box-shadow: 0 2px 8px var(--shadow-card);
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -489,18 +637,26 @@
       position: relative;
     }
 
+    .stage-canvas-wrap {
+      position: relative;
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
     #stageCanvas {
       width: 100%;
       height: 100%;
       display: block;
-      touch-action: none;
+      touch-action: pan-y;
     }
 
     .stage-hint {
       position: absolute;
       top: 10px;
       left: 14px;
-      background: rgba(248, 250, 252, 0.92);
+      background: var(--bg-overlay);
       border: 1px solid var(--border);
       border-radius: 7px;
       padding: 4px 10px;
@@ -531,14 +687,14 @@
       top: 10px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--bg-elevated);
       border: 2px solid var(--gold);
-      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.12);
+      box-shadow: 0 4px 14px var(--shadow-pop);
       border-radius: 10px;
       padding: clamp(5px, 0.55vh, 8px) clamp(10px, 1vw, 16px);
-      font-size: clamp(11.5px, 0.92vw, 15.5px);
+      font-size: clamp(11.5px, 0.9vw, 15px);
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
       white-space: nowrap;
       pointer-events: none;
       z-index: 5;
@@ -556,7 +712,7 @@
 
     .lenz-tag {
       background: var(--gold-soft);
-      color: #92400E;
+      color: var(--gold-ink);
       border: 1px solid var(--gold-border);
       font-size: clamp(9.5px, 0.7vw, 11px);
       font-weight: 800;
@@ -579,7 +735,7 @@
       gap: 6px;
       padding: clamp(6px, 0.65vh, 9px) clamp(10px, 0.9vw, 14px);
       border-bottom: 1px solid var(--border);
-      background: #F8FAFC;
+      background: var(--bg-subtle);
       flex-shrink: 0;
       min-width: 0;
     }
@@ -594,7 +750,7 @@
     .scope-title {
       font-size: clamp(12px, 0.92vw, 15px);
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -606,7 +762,7 @@
       padding: 2px 7px;
       border-radius: 999px;
       background: var(--navy-tint);
-      color: var(--navy);
+      color: var(--ink);
       border: 1px solid var(--border-strong);
       white-space: nowrap;
       flex-shrink: 0;
@@ -614,7 +770,7 @@
 
     .scope-status.paused {
       background: var(--gold-soft);
-      color: #92400E;
+      color: var(--gold-ink);
       border-color: var(--gold-border);
     }
 
@@ -626,9 +782,9 @@
       letter-spacing: 0.04em;
       padding: 2px 6px;
       border-radius: 999px;
-      background: #FEF2F2;
-      color: #B91C1C;
-      border: 1px solid #FCA5A5;
+      background: var(--sat-bg);
+      color: var(--sat-text);
+      border: 1px solid var(--sat-border);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -650,7 +806,7 @@
     .btn-action.flipping {
       background: var(--gold-soft);
       border-color: var(--gold);
-      color: var(--navy);
+      color: var(--ink);
     }
 
     .btn-action.flipping .mini-pole {
@@ -659,7 +815,7 @@
 
     #flipLabel {
       display: inline-block;
-      min-width: 11.8ch;
+      min-width: 11.4ch;
       text-align: center;
     }
 
@@ -673,8 +829,8 @@
     .btn-scope {
       appearance: none;
       border: 1px solid var(--border-strong);
-      background: #FFFFFF;
-      color: var(--navy);
+      background: var(--bg-card);
+      color: var(--ink);
       font-family: var(--font-sans);
       font-size: clamp(11px, 0.76vw, 12.5px);
       font-weight: 600;
@@ -687,13 +843,13 @@
 
     .btn-scope:hover {
       background: var(--navy-tint);
-      border-color: var(--navy);
+      border-color: var(--ink);
     }
 
     .btn-scope.active {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-color: var(--navy);
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
     }
 
     .btn-scope-ref {
@@ -712,8 +868,8 @@
 
     .btn-scope-ref.active {
       background: var(--navy-tint);
-      color: var(--navy);
-      border: 1.5px dashed var(--navy);
+      color: var(--ink);
+      border: 1.5px dashed var(--ink);
       font-weight: 700;
     }
 
@@ -730,7 +886,7 @@
       gap: 6px;
       padding: 4px clamp(10px, 0.9vw, 14px);
       border-bottom: 1px solid var(--border);
-      background: #FFFFFF;
+      background: var(--bg-card);
       flex-shrink: 0;
       min-width: 0;
     }
@@ -756,7 +912,7 @@
       font-size: clamp(9.5px, 0.66vw, 11px);
       font-weight: 600;
       color: var(--text-subtle);
-      background: #F8FAFC;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 2px 7px;
@@ -767,14 +923,14 @@
     }
 
     .scope-pulse-metrics.has-data {
-      color: var(--navy);
+      color: var(--ink);
       border-color: var(--gold-border);
-      background: #FFFDF5;
+      background: var(--bg-warm);
     }
 
     .scope-metric-val {
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
     }
 
     .scope-metric-sep {
@@ -800,7 +956,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(248, 250, 252, 0.94);
+      background: var(--bg-overlay);
       border: 1px solid var(--border-strong);
       border-radius: 7px;
       padding: 4px 9px;
@@ -808,22 +964,22 @@
       font-variant-numeric: tabular-nums;
       font-size: clamp(10.5px, 0.72vw, 12px);
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.06);
+      box-shadow: 0 2px 6px var(--shadow-card);
       transition: background-color 0.14s ease, border-color 0.14s ease;
     }
 
     .btn-energy-pill:hover {
-      background: #FFFFFF;
-      border-color: var(--navy);
+      background: var(--bg-card);
+      border-color: var(--ink);
     }
 
     .btn-energy-pill.active {
-      background: #FFFFFF;
+      background: var(--bg-card);
       border-color: var(--gold);
-      box-shadow: 0 2px 10px rgba(212, 154, 42, 0.22);
+      box-shadow: 0 2px 10px rgba(212, 154, 42, 0.24);
     }
 
     .energy-dot {
@@ -839,10 +995,10 @@
     .energy-popover {
       pointer-events: auto;
       width: 232px;
-      background: rgba(255, 255, 255, 0.97);
+      background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      box-shadow: 0 8px 22px rgba(15, 41, 74, 0.13);
+      box-shadow: 0 8px 22px var(--shadow-pop);
       padding: 9px 11px;
       display: none;
       flex-direction: column;
@@ -859,7 +1015,7 @@
       justify-content: space-between;
       font-size: 11px;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--ink);
       letter-spacing: 0.01em;
     }
 
@@ -870,7 +1026,7 @@
       padding: 1px 5px;
       border-radius: 4px;
       background: var(--gold-soft);
-      color: #92400E;
+      color: var(--gold-ink);
       border: 1px solid var(--gold-border);
     }
 
@@ -898,7 +1054,7 @@
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
       white-space: nowrap;
     }
 
@@ -906,7 +1062,7 @@
       width: 100%;
       height: 5px;
       border-radius: 999px;
-      background: #E2E8F0;
+      background: var(--bg-seg);
       overflow: hidden;
     }
 
@@ -918,7 +1074,7 @@
     }
 
     .energy-bar-fill.mec {
-      background: var(--navy);
+      background: var(--ink);
     }
 
     .energy-bar-fill.el {
@@ -955,23 +1111,24 @@
       flex: 1;
       min-height: 0;
       position: relative;
-      background: #FFFFFF;
+      background: var(--bg-card);
     }
 
     #scopeCanvas {
       width: 100%;
       height: 100%;
       display: block;
+      touch-action: pan-y;
     }
 
     /* ==================== BARRA INFERIOR DE CONTROLES ==================== */
     .bottom-dock {
       background: var(--bg-card);
       border-top: 1px solid var(--border);
-      padding: clamp(5px, 0.55vh, 8px) clamp(10px, 1vw, 16px) clamp(4px, 0.4vh, 6px);
+      padding: clamp(5px, 0.52vh, 8px) clamp(8px, 0.9vw, 14px);
       display: flex;
       flex-direction: column;
-      gap: clamp(4px, 0.4vh, 6px);
+      gap: 4px;
       min-width: 0;
       max-width: 100%;
       flex-shrink: 0;
@@ -982,35 +1139,35 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: clamp(5px, 0.5vw, 9px);
+      gap: clamp(4px, 0.42vw, 8px);
       width: 100%;
     }
 
     .ctrl-group {
       display: flex;
       align-items: center;
-      gap: clamp(4px, 0.35vw, 6px);
-      background: #F8FAFC;
+      gap: clamp(3px, 0.3vw, 5px);
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: clamp(3px, 0.35vh, 4px) clamp(6px, 0.45vw, 8px);
+      padding: clamp(2px, 0.3vh, 4px) clamp(5px, 0.42vw, 7px);
       flex-shrink: 0;
     }
 
     .ctrl-label {
       font-size: clamp(11px, 0.72vw, 12.5px);
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
       white-space: nowrap;
     }
 
     .ctrl-value-badge {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(11px, 0.74vw, 13px);
+      font-size: clamp(11px, 0.74vw, 12.5px);
       font-weight: 700;
-      color: var(--navy);
-      background: #FFFFFF;
+      color: var(--ink);
+      background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 5px;
       padding: 1px 5px;
@@ -1019,8 +1176,8 @@
     }
 
     input[type="range"].turns-slider {
-      width: clamp(58px, 4.4vw, 88px);
-      accent-color: var(--navy);
+      width: clamp(52px, 4vw, 84px);
+      accent-color: var(--ink);
       cursor: pointer;
       height: 18px;
     }
@@ -1028,7 +1185,7 @@
     .seg-group {
       display: inline-flex;
       align-items: center;
-      background: #E2E8F0;
+      background: var(--bg-seg);
       border-radius: 6px;
       padding: 2px;
       gap: 2px;
@@ -1042,7 +1199,7 @@
       font-family: var(--font-sans);
       font-size: clamp(11px, 0.7vw, 12.5px);
       font-weight: 600;
-      padding: clamp(4px, 0.4vh, 6px) clamp(6px, 0.46vw, 9px);
+      padding: clamp(4px, 0.38vh, 6px) clamp(5px, 0.44vw, 8px);
       border-radius: 5px;
       cursor: pointer;
       white-space: nowrap;
@@ -1051,31 +1208,31 @@
     }
 
     .btn-ctrl:hover {
-      color: var(--navy);
-      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink);
+      background: var(--btn-hover-bg);
     }
 
     .btn-ctrl.active {
-      background: var(--navy);
-      color: #FFFFFF;
-      box-shadow: 0 1px 3px rgba(15, 41, 74, 0.18);
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 1px 3px var(--shadow-card);
     }
 
     .btn-ctrl.btn-pulse {
       border-color: var(--gold-border);
       background: var(--gold-soft);
-      color: #78350F;
+      color: var(--gold-ink);
       font-weight: 700;
     }
 
     .btn-ctrl.btn-pulse:hover {
-      background: #FDE68A;
+      filter: brightness(0.96);
     }
 
     .btn-ctrl.btn-pulse.active {
       background: var(--gold);
       border-color: var(--copper);
-      color: #0F294A;
+      color: #0B1220;
     }
 
     .btn-ctrl.btn-open-r {
@@ -1084,50 +1241,50 @@
     }
 
     .btn-ctrl.btn-open-r.active {
-      background: var(--copper-dark);
+      background: var(--copper);
       color: #FFFFFF;
-      border-color: var(--copper-dark);
+      border-color: var(--copper);
     }
 
     .btn-ctrl.btn-brake {
       background: var(--navy-tint);
       border-color: var(--border-strong);
-      color: var(--navy);
+      color: var(--ink);
       font-weight: 700;
     }
 
     .btn-ctrl.btn-brake:hover {
-      background: #DCE5F0;
+      background: var(--btn-soft-hover);
     }
 
     .btn-ctrl.btn-brake.active {
-      background: var(--navy);
+      background: var(--btn-active-bg);
       border-color: var(--gold);
-      color: #FFFFFF;
-      box-shadow: 0 0 0 1px rgba(212, 154, 42, 0.4);
+      color: var(--btn-active-text);
+      box-shadow: 0 0 0 1px rgba(212, 154, 42, 0.45);
     }
 
     .btn-action {
       appearance: none;
       border: 1px solid var(--border-strong);
-      background: #FFFFFF;
-      color: var(--navy);
+      background: var(--bg-card);
+      color: var(--ink);
       font-family: var(--font-sans);
       font-size: clamp(11px, 0.72vw, 12.5px);
       font-weight: 700;
-      padding: clamp(4px, 0.45vh, 6px) clamp(7px, 0.55vw, 10px);
+      padding: clamp(4px, 0.42vh, 6px) clamp(6px, 0.5vw, 9px);
       border-radius: 6px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
       transition: all 0.14s ease;
     }
 
     .btn-action:hover {
       background: var(--navy-tint);
-      border-color: var(--navy);
+      border-color: var(--ink);
     }
 
     .mini-pole {
@@ -1148,24 +1305,24 @@
     .btn-toggle {
       appearance: none;
       border: 1px solid var(--border-strong);
-      background: #FFFFFF;
+      background: var(--bg-card);
       color: var(--text-muted);
       font-family: var(--font-sans);
       font-size: clamp(11px, 0.7vw, 12.5px);
       font-weight: 600;
-      padding: clamp(4px, 0.45vh, 6px) clamp(6px, 0.5vw, 9px);
+      padding: clamp(4px, 0.42vh, 6px) clamp(5px, 0.46vw, 8px);
       border-radius: 6px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
       transition: all 0.14s ease;
     }
 
     .btn-toggle:hover {
-      border-color: var(--navy);
-      color: var(--navy);
+      border-color: var(--ink);
+      color: var(--ink);
     }
 
     .btn-toggle .chk-dot {
@@ -1177,9 +1334,9 @@
     }
 
     .btn-toggle.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #FFFFFF;
+      background: var(--btn-active-bg);
+      border-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
     }
 
     .btn-toggle.active .chk-dot {
@@ -1187,64 +1344,129 @@
     }
 
     .btn-toggle.lenz-toggle.active {
-      background: #FEF3C7;
+      background: var(--gold-soft);
       border-color: var(--gold);
-      color: var(--navy);
+      color: var(--gold-ink);
       font-weight: 700;
-      box-shadow: 0 0 0 1px rgba(212, 154, 42, 0.35);
+      box-shadow: 0 0 0 1px rgba(212, 154, 42, 0.4);
     }
 
     .btn-toggle.lenz-toggle.active .chk-dot {
       background: var(--copper);
     }
 
-    /* Legenda discreta de atalhos no rodapé */
-    .shortcuts-footer {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: clamp(8px, 0.9vw, 16px);
-      font-size: clamp(10px, 0.68vw, 11.5px);
-      color: var(--text-subtle);
-      padding-top: 1px;
-    }
-
-    .shortcut-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
     kbd {
       font-family: var(--font-mono);
-      font-size: 0.92em;
+      font-size: 0.9em;
       font-weight: 700;
-      color: var(--navy);
-      background: #F1F5F9;
+      color: var(--ink);
+      background: var(--bg-kbd);
       border: 1px solid var(--border-strong);
       border-bottom-width: 2px;
       border-radius: 4px;
       padding: 0 5px;
       line-height: 1.35;
+      display: inline-block;
     }
 
-    @media (min-width: 1620px) {
+    /* Compactação dedicada para Projetor 16:9 (1280×720 e 1366×768) */
+    @media (min-width: 960px) and (max-width: 1519px) {
+      .title-wide { display: none; }
+      .title-proj { display: inline; }
+      .poe-label-wide { display: none; }
+      .poe-label-compact { display: inline; }
+      .label-wide { display: none; }
+      .scope-sync-word { display: none; }
+      #btnPause .kb-hint { display: none; }
+      #btnScopeRef .kb-hint { display: none; }
+      .energy-pill-prefix { display: none; }
+      .btn-toggle .kb-hint { display: none; }
+      .theme-label { display: none; }
+    }
+
+    @media (min-width: 960px) and (max-width: 1440px) {
+      .topbar {
+        gap: 8px;
+        padding: 5px 10px;
+      }
+
+      .brand h1 {
+        font-size: clamp(13px, 1.08vw, 15.5px);
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .eq-pill {
+        padding: 4px 7px;
+        gap: 5px;
+      }
+
+      .eq-formula {
+        font-size: 11px;
+      }
+
+      .eq-value {
+        font-size: 12.5px;
+      }
+
+      #valPhi, #valEmf, #valCur {
+        min-width: 8.4ch;
+      }
+
+      .topbar-actions {
+        gap: 5px;
+      }
+
+      .btn-header {
+        padding: 5px 8px;
+        font-size: 11.5px;
+      }
+
+      .bottom-dock {
+        padding: 5px 8px;
+      }
+
+      .controls-row {
+        flex-wrap: nowrap;
+        gap: 5px;
+        justify-content: space-between;
+      }
+
+      .ctrl-group {
+        padding: 3px 5px;
+        gap: 4px;
+      }
+
+      .ctrl-label {
+        font-size: 11px;
+      }
+
+      .btn-ctrl,
+      .btn-action,
+      .btn-toggle {
+        font-size: 11px;
+        padding: 4px 6px;
+      }
+
+      input[type="range"].turns-slider {
+        width: 50px;
+      }
+
+      #flipLabel {
+        min-width: 10.6ch;
+      }
+    }
+
+    @media (min-width: 1441px) {
       .controls-row {
         justify-content: space-between;
         flex-wrap: nowrap;
       }
     }
 
-    @media (max-width: 1480px) {
-      .scope-sync-word { display: none; }
-      #btnPause .kb-hint { display: none; }
-      #btnScopeRef .kb-hint { display: none; }
-      .energy-pill-prefix { display: none; }
-    }
-
-    @media (max-width: 1280px) {
+    @media (max-height: 760px) and (min-width: 960px) {
       .brand-sub { display: none; }
     }
 
@@ -1256,7 +1478,7 @@
     .poe-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 41, 74, 0.28);
+      background: var(--backdrop);
       z-index: 40;
     }
 
@@ -1268,7 +1490,7 @@
       width: min(450px, 94vw);
       background: var(--bg-card);
       border-left: 1px solid var(--border-strong);
-      box-shadow: -8px 0 28px rgba(15, 41, 74, 0.16);
+      box-shadow: -8px 0 28px var(--shadow-pop);
       z-index: 50;
       display: flex;
       flex-direction: column;
@@ -1276,7 +1498,7 @@
     }
 
     .poe-drawer-head {
-      background: var(--navy);
+      background: var(--topbar-bg);
       color: #FFFFFF;
       padding: 12px 14px 10px;
       display: flex;
@@ -1374,7 +1596,7 @@
     .poe-tab {
       appearance: none;
       border: 1px solid var(--border-strong);
-      background: #FFFFFF;
+      background: var(--bg-card);
       color: var(--text-muted);
       font-family: var(--font-sans);
       font-size: 11.5px;
@@ -1391,24 +1613,24 @@
     }
 
     .poe-tab:hover {
-      border-color: var(--navy);
-      color: var(--navy);
+      border-color: var(--ink);
+      color: var(--ink);
     }
 
     .poe-tab.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #FFFFFF;
+      background: var(--btn-active-bg);
+      border-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
     }
 
     .poe-tab.done {
       border-color: var(--gold);
-      background: #FFFDF5;
-      color: var(--copper-dark);
+      background: var(--bg-warm);
+      color: var(--gold-ink);
     }
 
     .poe-tab.done.active {
-      background: var(--navy);
+      background: var(--topbar-bg);
       border-color: var(--gold);
       color: #FDE68A;
     }
@@ -1435,7 +1657,7 @@
     .poe-challenge-title {
       font-size: 15.5px;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--ink);
       line-height: 1.25;
     }
 
@@ -1446,7 +1668,7 @@
       padding: 2px 7px;
       border-radius: 999px;
       background: var(--gold-soft);
-      color: var(--copper-dark);
+      color: var(--gold-ink);
       border: 1px solid var(--gold);
       white-space: nowrap;
       flex-shrink: 0;
@@ -1463,12 +1685,12 @@
     }
 
     .poe-block-predict {
-      background: #FFFFFF;
+      background: var(--bg-card);
       border-color: var(--border-strong);
     }
 
     .poe-block-observe {
-      background: #FFFDF5;
+      background: var(--bg-warm);
       border-color: var(--gold-border);
     }
 
@@ -1480,7 +1702,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--navy);
+      color: var(--ink);
     }
 
     .poe-stage-num {
@@ -1490,8 +1712,8 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: var(--navy);
-      color: #FFFFFF;
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 800;
@@ -1499,7 +1721,7 @@
 
     .poe-block-observe .poe-stage-num {
       background: var(--gold);
-      color: var(--navy);
+      color: #0B1220;
     }
 
     .poe-question {
@@ -1520,7 +1742,7 @@
       text-align: left;
       width: 100%;
       border: 1px solid var(--border-strong);
-      background: #FFFFFF;
+      background: var(--bg-card);
       color: var(--text-main);
       font-family: var(--font-sans);
       font-size: 12.2px;
@@ -1533,14 +1755,14 @@
     }
 
     .poe-pred-opt:hover {
-      border-color: var(--navy);
+      border-color: var(--ink);
       background: var(--navy-tint);
     }
 
     .poe-pred-opt.selected {
-      border-color: var(--navy);
+      border-color: var(--ink);
       background: var(--navy-tint);
-      color: var(--navy);
+      color: var(--ink);
       font-weight: 700;
       box-shadow: inset 3px 0 0 var(--gold);
     }
@@ -1570,9 +1792,9 @@
 
     .btn-poe-mission {
       appearance: none;
-      border: 1px solid var(--navy);
-      background: var(--navy);
-      color: #FFFFFF;
+      border: 1px solid var(--btn-active-bg);
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
       font-family: var(--font-sans);
       font-size: 12.2px;
       font-weight: 700;
@@ -1580,18 +1802,18 @@
       border-radius: 7px;
       cursor: pointer;
       text-align: center;
-      transition: background-color 0.14s ease;
+      transition: filter 0.14s ease;
     }
 
     .btn-poe-mission:hover {
-      background: var(--navy-soft);
+      filter: brightness(1.08);
     }
 
     .btn-poe-demo {
       appearance: none;
       border: 1px solid var(--gold);
       background: var(--gold-soft);
-      color: var(--navy);
+      color: var(--gold-ink);
       font-family: var(--font-sans);
       font-size: 12.2px;
       font-weight: 700;
@@ -1599,17 +1821,17 @@
       border-radius: 7px;
       cursor: pointer;
       text-align: center;
-      transition: background-color 0.14s ease;
+      transition: filter 0.14s ease;
     }
 
     .btn-poe-demo:hover {
-      background: #FDE68A;
+      filter: brightness(0.96);
     }
 
     .poe-explain {
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      background: #FFFFFF;
+      background: var(--bg-card);
       overflow: hidden;
     }
 
@@ -1619,7 +1841,7 @@
       padding: 10px 12px;
       font-size: 12.2px;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1653,18 +1875,190 @@
     }
 
     .poe-explain-body strong {
-      color: var(--navy);
+      color: var(--ink);
     }
 
     .poe-eq-box {
       font-family: var(--font-mono);
       font-size: 11.8px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
       background: var(--navy-tint);
       border-left: 3px solid var(--gold);
       border-radius: 5px;
       padding: 6px 9px;
+    }
+
+    /* ==================== MODAL DE ATALHOS E CONVENÇÕES (?) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      z-index: 60;
+    }
+
+    .help-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(860px, 94vw);
+      max-height: 88dvh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px var(--shadow-pop);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .help-modal-head {
+      background: var(--topbar-bg);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .help-modal-head h2 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .help-modal-sub {
+      font-size: 11.5px;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    .help-close-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      min-width: 34px;
+      min-height: 34px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .help-close-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .help-modal-body {
+      overflow-y: auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 16px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .help-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .help-section h3 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 4px;
+    }
+
+    .shortcuts-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.2px;
+    }
+
+    .shortcuts-table th,
+    .shortcuts-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .shortcuts-table th {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-subtle);
+      font-weight: 700;
+    }
+
+    .shortcuts-table td:first-child {
+      white-space: nowrap;
+      width: 1%;
+      padding-right: 10px;
+    }
+
+    .shortcuts-table td:last-child {
+      color: var(--text-muted);
+    }
+
+    .conv-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.2px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .conv-card strong {
+      color: var(--ink);
+    }
+
+    .conv-card code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg-kbd);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .help-modal-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     @media (max-width: 600px) {
@@ -1681,11 +2075,16 @@
     /* ==================== MOBILE RETRATO (< 960px) ==================== */
     @media (max-width: 959px) {
       .only-desktop,
+      .title-wide,
+      .title-proj,
+      .poe-label-wide,
+      .theme-label,
       .kb-hint {
         display: none;
       }
 
-      .only-mobile {
+      .only-mobile,
+      .poe-label-compact {
         display: inline;
       }
 
@@ -1706,14 +2105,14 @@
         overflow: visible;
       }
 
-      /* 1) Cabeçalho compacto com título curto + Resetar + grade 3 colunas */
+      /* 1) Cabeçalho compacto com título curto + ações >= 40px + grade 3 colunas */
       .topbar {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         grid-template-areas:
           "brand actions"
           "eq eq";
-        gap: 6px 8px;
+        gap: 6px 6px;
         padding: 7px 10px;
       }
 
@@ -1722,7 +2121,7 @@
       }
 
       .brand h1 {
-        font-size: 14.5px;
+        font-size: 14px;
       }
 
       .brand-sub {
@@ -1731,22 +2130,29 @@
 
       .topbar-actions {
         grid-area: actions;
+        gap: 5px;
       }
 
       #btnFullscreen {
         display: none;
       }
 
-      #btnReset {
-        padding: 5px 10px;
+      #btnReset,
+      #btnPoeToggle,
+      #btnTheme,
+      #btnHelp {
+        min-height: 40px;
+        padding: 6px 8px;
         font-size: 12px;
-        min-height: 30px;
+      }
+
+      #btnHelp,
+      #btnTheme {
+        min-width: 40px;
+        justify-content: center;
       }
 
       #btnPoeToggle {
-        padding: 5px 8px;
-        font-size: 11.5px;
-        min-height: 30px;
         gap: 4px;
       }
 
@@ -1759,6 +2165,17 @@
         white-space: normal;
       }
 
+      .btn-poe-hud,
+      .btn-poe-head,
+      .poe-tab,
+      .help-close-btn {
+        min-height: 40px;
+      }
+
+      .btn-poe-hud {
+        padding: 6px 10px;
+      }
+
       .brake-pill {
         top: 6px;
         left: 8px;
@@ -1767,13 +2184,10 @@
         gap: 5px;
       }
 
-      .stage-card:has(.lenz-badge.visible) .brake-pill {
-        top: 42px;
-      }
-
       .btn-brake-redrop {
-        font-size: 10px;
-        padding: 2px 6px;
+        font-size: 11px;
+        min-height: 30px;
+        padding: 3px 8px;
       }
 
       .equations-bar {
@@ -1788,7 +2202,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 1px;
+        gap: 2px;
         padding: 4px 3px;
         border-radius: 6px;
         min-width: 0;
@@ -1808,8 +2222,9 @@
       }
 
       .polarity-dot {
-        width: 6.5px;
-        height: 6.5px;
+        min-width: 15px;
+        height: 15px;
+        font-size: 8.5px;
       }
 
       .eq-value {
@@ -1818,7 +2233,7 @@
         text-align: center;
       }
 
-      /* 2) Palco e 3) Osciloscópio empilhados para caberem juntos na tela */
+      /* 2) Palco e 3) Osciloscópio empilhados */
       .workspace {
         display: flex;
         flex-direction: column;
@@ -1830,7 +2245,7 @@
 
       .stage-card {
         width: 100%;
-        height: clamp(260px, 42dvh, 355px);
+        height: clamp(275px, 44dvh, 370px);
         flex: 0 0 auto;
       }
 
@@ -1841,14 +2256,23 @@
         padding: 3px 7px;
       }
 
+      /* No retrato, o badge de Lenz ocupa uma faixa dedicada acima do canvas (nunca cobre B_ind) */
       .lenz-badge {
-        top: 6px;
-        padding: 4px 8px;
+        position: static;
+        transform: none;
+        order: -1;
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        border-width: 0 0 1.5px 0;
+        box-shadow: none;
+        justify-content: center;
+        flex-shrink: 0;
+        padding: 5px 8px;
         font-size: 11px;
         white-space: normal;
         text-align: center;
-        line-height: 1.22;
-        max-width: calc(100% - 14px);
+        line-height: 1.25;
       }
 
       .lenz-tag {
@@ -1857,13 +2281,18 @@
 
       .scope-card {
         width: 100%;
-        height: 264px;
+        height: 284px;
         flex: 0 0 auto;
       }
 
       .scope-subbar {
         padding: 4px 8px;
         gap: 4px;
+      }
+
+      .scope-channel-seg .btn-ctrl {
+        min-height: 36px;
+        padding: 4px 9px;
       }
 
       .scope-pulse-metrics {
@@ -1877,12 +2306,13 @@
       }
 
       .btn-energy-pill {
-        font-size: 10px;
-        padding: 3px 6px;
+        font-size: 10.5px;
+        min-height: 34px;
+        padding: 4px 8px;
       }
 
       .energy-popover {
-        width: 210px;
+        width: 214px;
         padding: 8px 9px;
       }
 
@@ -1907,14 +2337,14 @@
       }
 
       .btn-scope {
-        padding: 4px 7px;
-        font-size: 11px;
-        min-height: 28px;
+        padding: 6px 8px;
+        font-size: 11.5px;
+        min-height: 40px;
       }
 
-      /* 4) Controles confortáveis para dedo abaixo do osciloscópio */
+      /* 4) Controles confortáveis (>= 40px) abaixo do osciloscópio */
       .bottom-dock {
-        padding: 8px 8px 14px;
+        padding: 8px 8px 16px;
         gap: 8px;
       }
 
@@ -1941,34 +2371,69 @@
       .btn-ctrl,
       .btn-action,
       .btn-toggle {
-        min-height: 38px;
+        min-height: 40px;
         padding: 6px 10px;
         font-size: 12.5px;
       }
 
       input[type="range"].turns-slider {
-        flex: 1 1 88px;
-        min-width: 72px;
-        height: 30px;
+        flex: 1 1 100px;
+        min-width: 84px;
+        height: 40px;
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
       }
 
-      /* 5) Ocultar legenda de atalhos abaixo de 960px */
-      .shortcuts-footer {
-        display: none;
+      input[type="range"].turns-slider::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 999px;
+        background: var(--bg-seg);
+      }
+
+      input[type="range"].turns-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--ink);
+        border: 2px solid var(--bg-card);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+        margin-top: -9px;
+      }
+
+      input[type="range"].turns-slider::-moz-range-track {
+        height: 6px;
+        border-radius: 999px;
+        background: var(--bg-seg);
+      }
+
+      input[type="range"].turns-slider::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--ink);
+        border: 2px solid var(--bg-card);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
       }
     }
 
     /* ==================== CELULAR NA HORIZONTAL (PAISAGEM) ==================== */
     @media (max-height: 520px) and (orientation: landscape) {
       .only-desktop,
+      .title-wide,
+      .title-proj,
+      .poe-label-wide,
+      .theme-label,
       .kb-hint,
       .brand-sub,
-      #btnFullscreen,
-      .shortcuts-footer {
+      #btnFullscreen {
         display: none;
       }
 
-      .only-mobile {
+      .only-mobile,
+      .poe-label-compact {
         display: inline;
       }
 
@@ -2037,20 +2502,27 @@
       }
 
       .polarity-dot {
-        width: 6px;
-        height: 6px;
+        min-width: 14px;
+        height: 14px;
+        font-size: 8px;
       }
 
-      #btnReset {
-        padding: 4px 9px;
-        font-size: 11.5px;
-        min-height: 28px;
+      #btnReset,
+      #btnPoeToggle,
+      #btnTheme,
+      #btnHelp {
+        padding: 4px 7px;
+        font-size: 11px;
+        min-height: 36px;
+      }
+
+      #btnTheme,
+      #btnHelp {
+        min-width: 36px;
+        justify-content: center;
       }
 
       #btnPoeToggle {
-        padding: 4px 7px;
-        font-size: 11px;
-        min-height: 28px;
         gap: 4px;
       }
 
@@ -2089,8 +2561,8 @@
       .scope-card,
       .stage-card {
         width: 100%;
-        height: clamp(245px, 75dvh, 340px);
-        min-height: 245px;
+        height: clamp(255px, 75dvh, 345px);
+        min-height: 255px;
       }
 
       .scope-subbar {
@@ -2159,9 +2631,9 @@
       }
 
       .btn-scope {
-        padding: 3px 6px;
+        padding: 4px 7px;
         font-size: 10.5px;
-        min-height: 26px;
+        min-height: 32px;
       }
 
       .bottom-dock {
@@ -2187,7 +2659,7 @@
       .btn-ctrl,
       .btn-action,
       .btn-toggle {
-        min-height: 38px;
+        min-height: 40px;
         padding: 6px 10px;
         font-size: 12px;
       }
@@ -2199,7 +2671,7 @@
     <!-- ==================== BARRA SUPERIOR ==================== -->
     <header class="topbar">
       <div class="brand">
-        <h1><span class="only-desktop">Indução Eletromagnética — Leis de Faraday e de Lenz</span><span class="only-mobile">Indução — Faraday e Lenz</span></h1>
+        <h1><span class="title-wide">Indução Eletromagnética — Leis de Faraday e de Lenz</span><span class="title-proj">Indução — Leis de Faraday e Lenz</span><span class="only-mobile">Indução — Faraday e Lenz</span></h1>
         <span class="brand-sub">Simulador Didático · 3º ano EM · UNESP/FCT – Presidente Prudente</span>
       </div>
 
@@ -2220,7 +2692,7 @@
           <span class="eq-formula">I = &epsilon; / R</span>
           <span class="eq-sep"></span>
           <span class="eq-value-wrap">
-            <span class="polarity-dot" id="currentDot" title="Polaridade da corrente"></span>
+            <span class="polarity-dot" id="currentDot" title="Corrente nula" aria-label="Corrente nula">&bull;</span>
             <span class="eq-value" id="valCur">+0,00 mA</span>
           </span>
         </div>
@@ -2228,8 +2700,15 @@
 
       <div class="topbar-actions">
         <button type="button" class="btn-header btn-poe" id="btnPoeToggle" aria-expanded="false" aria-controls="poeDrawer" title="Abrir Desafios POE (Prever → Observar → Explicar)">
-          <span class="only-desktop">Desafios POE</span><span class="only-mobile">POE</span>
+          <span class="poe-label-wide">Desafios POE</span><span class="poe-label-compact">POE</span>
           <span class="poe-progress-pill" id="poeHeaderBadge">0/5</span>
+        </button>
+        <button type="button" class="btn-header btn-theme" id="btnTheme" aria-pressed="false" title="Alternar tema Sala Clara / Escuro (T)">
+          <span id="themeIcon" aria-hidden="true">&#9790;</span>
+          <span class="theme-label" id="themeLabel">Escuro</span>
+        </button>
+        <button type="button" class="btn-header btn-help" id="btnHelp" aria-expanded="false" aria-controls="helpModal" title="Atalhos de teclado e convenções físicas (?)">
+          ?
         </button>
         <button type="button" class="btn-header" id="btnReset" title="Resetar simulação (R)">
           Resetar
@@ -2263,71 +2742,73 @@
     <main class="workspace">
       <!-- Palco Interativo -->
       <section class="card stage-card" id="stageCard" aria-label="Palco interativo da bobina e do ímã">
-        <canvas id="stageCanvas"></canvas>
-
-        <div class="stage-hint" id="stageHint">
-          <span class="stage-hint-dot"></span>
-          <span id="stageHintText">Arraste o ímã no eixo horizontal</span>
-        </div>
-
-        <div class="brake-pill" id="brakePill" aria-live="polite">
-          <span class="brake-status-dot" id="brakeStatusDot"></span>
-          <span id="brakeTelemetry">t = 0,00 s · v = 0,0 cm/s</span>
-          <button type="button" class="btn-brake-redrop" id="btnBrakeRedrop" title="Soltar o ímã novamente da extremidade esquerda">↻ Soltar</button>
-        </div>
-
         <div class="lenz-badge" id="lenzBadge" aria-live="polite">
           <span class="lenz-tag">Lei de Lenz</span>
           <span id="lenzBadgeText">Ímã parado → Fluxo constante → Corrente nula</span>
         </div>
 
-        <div class="energy-widget" id="energyWidget">
-          <button type="button" class="btn-energy-pill" id="btnEnergyToggle" aria-expanded="false" aria-controls="energyPopover" title="Mostrar/ocultar balanço energético (P_mec vs P_el)">
-            <span class="energy-dot" id="energyDot"></span>
-            <span class="energy-pill-prefix">E:</span>
-            <span id="energyPillVal">0,0 μJ</span>
-          </button>
-          <div class="energy-popover" id="energyPopover" role="region" aria-label="Balanço energético em tempo real">
-            <div class="energy-pop-head">
-              <span>Balanço Energético</span>
-              <span class="energy-eq-badge" id="energyCheckBadge">P<sub>mec</sub> = P<sub>el</sub></span>
-            </div>
-            <div class="energy-row">
-              <div class="energy-row-line">
-                <span class="energy-label" id="lblPmec">P<sub>mec</sub> = |F&middot;v|</span>
-                <span class="energy-val" id="valPmec">0,0 μW</span>
+        <div class="stage-canvas-wrap" id="stageWrap">
+          <canvas id="stageCanvas"></canvas>
+
+          <div class="stage-hint" id="stageHint">
+            <span class="stage-hint-dot"></span>
+            <span id="stageHintText">Arraste o ímã no eixo horizontal</span>
+          </div>
+
+          <div class="brake-pill" id="brakePill" aria-live="polite">
+            <span class="brake-status-dot" id="brakeStatusDot"></span>
+            <span id="brakeTelemetry">t = 0,00 s · v = 0,0 cm/s</span>
+            <button type="button" class="btn-brake-redrop" id="btnBrakeRedrop" title="Soltar o ímã novamente da extremidade esquerda">↻ Soltar</button>
+          </div>
+
+          <div class="energy-widget" id="energyWidget">
+            <button type="button" class="btn-energy-pill" id="btnEnergyToggle" aria-expanded="false" aria-controls="energyPopover" title="Mostrar/ocultar balanço energético (P_mec vs P_el)">
+              <span class="energy-dot" id="energyDot"></span>
+              <span class="energy-pill-prefix">E:</span>
+              <span id="energyPillVal">0,0 μJ</span>
+            </button>
+            <div class="energy-popover" id="energyPopover" role="region" aria-label="Balanço energético em tempo real">
+              <div class="energy-pop-head">
+                <span>Balanço Energético</span>
+                <span class="energy-eq-badge" id="energyCheckBadge">P<sub>mec</sub> = P<sub>el</sub></span>
               </div>
-              <div class="energy-bar-track"><div class="energy-bar-fill mec" id="barPmec"></div></div>
-            </div>
-            <div class="energy-row">
-              <div class="energy-row-line">
-                <span class="energy-label" id="lblPel">P<sub>el</sub> = I&sup2;&middot;R</span>
-                <span class="energy-val" id="valPel">0,0 μW</span>
+              <div class="energy-row">
+                <div class="energy-row-line">
+                  <span class="energy-label" id="lblPmec">P<sub>mec</sub> = |F&middot;v|</span>
+                  <span class="energy-val" id="valPmec">0,0 μW</span>
+                </div>
+                <div class="energy-bar-track"><div class="energy-bar-fill mec" id="barPmec"></div></div>
               </div>
-              <div class="energy-bar-track"><div class="energy-bar-fill el" id="barPel"></div></div>
-            </div>
-            <div class="energy-divider"></div>
-            <div class="energy-brake-rows" id="energyBrakeRows">
-              <div class="energy-row-line">
-                <span class="energy-label">W<sub>grav</sub> = m&middot;g<sub>eff</sub>&middot;&Delta;x</span>
-                <span class="energy-val" id="valBrakeWgrav">0,0 μJ</span>
+              <div class="energy-row">
+                <div class="energy-row-line">
+                  <span class="energy-label" id="lblPel">P<sub>el</sub> = I&sup2;&middot;R</span>
+                  <span class="energy-val" id="valPel">0,0 μW</span>
+                </div>
+                <div class="energy-bar-track"><div class="energy-bar-fill el" id="barPel"></div></div>
+              </div>
+              <div class="energy-divider"></div>
+              <div class="energy-brake-rows" id="energyBrakeRows">
+                <div class="energy-row-line">
+                  <span class="energy-label">W<sub>grav</sub> = m&middot;g<sub>eff</sub>&middot;&Delta;x</span>
+                  <span class="energy-val" id="valBrakeWgrav">0,0 μJ</span>
+                </div>
+                <div class="energy-row-line">
+                  <span class="energy-label">&Delta;K = &frac12;&middot;m&middot;v&sup2;</span>
+                  <span class="energy-val" id="valBrakeDK">0,0 μJ</span>
+                </div>
               </div>
               <div class="energy-row-line">
-                <span class="energy-label">&Delta;K = &frac12;&middot;m&middot;v&sup2;</span>
-                <span class="energy-val" id="valBrakeDK">0,0 μJ</span>
+                <span class="energy-label" id="lblWext">W<sub>ext</sub> = &int;P<sub>mec</sub> dt</span>
+                <span class="energy-val" id="valWext">0,0 μJ</span>
               </div>
-            </div>
-            <div class="energy-row-line">
-              <span class="energy-label" id="lblWext">W<sub>ext</sub> = &int;P<sub>mec</sub> dt</span>
-              <span class="energy-val" id="valWext">0,0 μJ</span>
-            </div>
-            <div class="energy-row-line">
-              <span class="energy-label" id="lblEjoule">E<sub>Joule</sub> = &int;P<sub>el</sub> dt</span>
-              <span class="energy-val" id="valEjoule">0,0 μJ</span>
-            </div>
-            <div class="energy-foot">
-              <span id="lblEnergyDiff">|W<sub>ext</sub> &minus; E<sub>Joule</sub>|</span>
-              <span id="valEnergyDiff">0,0%</span>
+              <div class="energy-row-line">
+                <span class="energy-label" id="lblEjoule">E<sub>Joule</sub> = &int;P<sub>el</sub> dt</span>
+                <span class="energy-val" id="valEjoule">0,0 μJ</span>
+              </div>
+              <div class="energy-foot">
+                <span id="lblEnergyDiff">|W<sub>ext</sub> &minus; E<sub>Joule</sub>|</span>
+                <span id="valEnergyDiff">0,0%</span>
+              </div>
             </div>
           </div>
         </div>
@@ -2342,23 +2823,23 @@
             <span class="sat-badge" id="scopeSatBadge" title="Saturação de escala no osciloscópio" aria-live="polite">SAT</span>
           </div>
           <div class="scope-actions">
-            <button type="button" class="btn-scope btn-scope-ref" id="btnScopeRef" title="Fixar captura atual como referência tracejada (M)">
+            <button type="button" class="btn-scope btn-scope-ref" id="btnScopeRef" aria-pressed="false" title="Fixar captura atual como referência tracejada (M)">
               <span class="ref-swatch" aria-hidden="true"></span>
               <span id="scopeRefLabel">Fixar Ref.</span><span class="kb-hint"> (M)</span>
             </button>
-            <button type="button" class="btn-scope" id="btnScopeScale" title="Alternar escala vertical do osciloscópio (Auto / Fixa)">Auto</button>
+            <button type="button" class="btn-scope" id="btnScopeScale" aria-pressed="false" title="Alternar escala vertical do osciloscópio (Auto / Fixa)">Auto</button>
             <button type="button" class="btn-scope btn-scope-step" id="btnScopeStep" title="Alternar degrau da escala fixa" hidden>&plusmn;500 mV</button>
-            <button type="button" class="btn-scope" id="btnPause" title="Pausar ou congelar gráficos (Espaço)">Pausar<span class="kb-hint"> (Espaço)</span></button>
-            <button type="button" class="btn-scope" id="btnClearScope" title="Limpar histórico dos gráficos e referência">
+            <button type="button" class="btn-scope" id="btnPause" aria-pressed="false" title="Pausar ou congelar gráficos (Espaço)">Pausar<span class="kb-hint"> (Espaço)</span></button>
+            <button type="button" class="btn-scope" id="btnClearScope" title="Limpar histórico dos gráficos e referência (C)">
               Limpar
             </button>
           </div>
         </div>
         <div class="scope-subbar">
           <div class="seg-group scope-channel-seg" id="scopeChannelButtons" role="group" aria-label="Canal inferior do osciloscópio">
-            <button type="button" class="btn-ctrl active" data-channel="emf">&epsilon;(t)</button>
-            <button type="button" class="btn-ctrl" data-channel="current">I(t)</button>
-            <button type="button" class="btn-ctrl" data-channel="power">P(t)</button>
+            <button type="button" class="btn-ctrl active" data-channel="emf" aria-pressed="true">&epsilon;(t)</button>
+            <button type="button" class="btn-ctrl" data-channel="current" aria-pressed="false">I(t)</button>
+            <button type="button" class="btn-ctrl" data-channel="power" aria-pressed="false">P(t)</button>
           </div>
           <div class="scope-pulse-metrics" id="pulseMetrics" title="Integrais acumuladas no Pulso Didático: |ΔΦ_B| e carga q = ∫|I| dt = N·|ΔΦ_B|/R">
             <span>|&Delta;&Phi;<sub>B</sub>|: <span class="scope-metric-val" id="valPulseDPhi">0,00 mWb</span></span>
@@ -2377,25 +2858,25 @@
       <div class="controls-row">
         <!-- Espiras (N) -->
         <div class="ctrl-group">
-          <span class="ctrl-label">Espiras (N):</span>
+          <span class="ctrl-label"><span class="label-wide">Espiras (</span>N<span class="label-wide">)</span>:</span>
           <span class="ctrl-value-badge" id="turnsReadout">4</span>
           <input type="range" class="turns-slider" id="turnsSlider" min="1" max="8" step="1" value="4" aria-label="Número de espiras N">
           <div class="seg-group" id="turnsButtons" role="group" aria-label="Atalhos de espiras">
-            <button type="button" class="btn-ctrl" data-n="1">1</button>
-            <button type="button" class="btn-ctrl" data-n="2">2</button>
-            <button type="button" class="btn-ctrl active" data-n="4">4</button>
-            <button type="button" class="btn-ctrl" data-n="8">8</button>
+            <button type="button" class="btn-ctrl" data-n="1" aria-pressed="false">1</button>
+            <button type="button" class="btn-ctrl" data-n="2" aria-pressed="false">2</button>
+            <button type="button" class="btn-ctrl active" data-n="4" aria-pressed="true">4</button>
+            <button type="button" class="btn-ctrl" data-n="8" aria-pressed="false">8</button>
           </div>
         </div>
 
         <!-- Resistência (R) -->
         <div class="ctrl-group">
           <span class="ctrl-label">R:</span>
-          <div class="seg-group" id="resButtons" role="group" aria-label="Resistência elétrica do circuito">
-            <button type="button" class="btn-ctrl" data-r="10" title="Resistência baixa (10 Ω)">10 &Omega;</button>
-            <button type="button" class="btn-ctrl active" data-r="25" title="Resistência média (25 Ω)">25 &Omega;</button>
-            <button type="button" class="btn-ctrl" data-r="50" title="Resistência alta (50 Ω)">50 &Omega;</button>
-            <button type="button" class="btn-ctrl btn-open-r" data-r="Infinity" title="Circuito aberto (R = ∞, sem corrente)">&infin; Aberto</button>
+          <div class="seg-group" id="resButtons" role="group" aria-label="Resistência elétrica do circuito (ciclar com D)">
+            <button type="button" class="btn-ctrl" data-r="10" aria-pressed="false" title="Resistência baixa (10 Ω · D para ciclar)">10 &Omega;</button>
+            <button type="button" class="btn-ctrl active" data-r="25" aria-pressed="true" title="Resistência média (25 Ω · D para ciclar)">25 &Omega;</button>
+            <button type="button" class="btn-ctrl" data-r="50" aria-pressed="false" title="Resistência alta (50 Ω · D para ciclar)">50 &Omega;</button>
+            <button type="button" class="btn-ctrl btn-open-r" data-r="Infinity" aria-pressed="false" title="Circuito aberto (R = ∞, sem corrente · D para ciclar)">&infin; Aberto</button>
           </div>
         </div>
 
@@ -2412,40 +2893,29 @@
         <div class="ctrl-group">
           <span class="ctrl-label">Modo:</span>
           <div class="seg-group" id="modeButtons" role="group" aria-label="Modos de demonstração">
-            <button type="button" class="btn-ctrl active" data-mode="manual">Manual</button>
-            <button type="button" class="btn-ctrl" data-mode="slow">Lento</button>
-            <button type="button" class="btn-ctrl" data-mode="fast">Rápido</button>
-            <button type="button" class="btn-ctrl btn-pulse" data-mode="pulse" title="Disparar Pulso Didático (P)">Pulso Didático</button>
-            <button type="button" class="btn-ctrl btn-brake" data-mode="brake" title="Modo Freio Magnético: queda com amortecimento de Lenz (clique novamente para re-soltar)">Freio</button>
+            <button type="button" class="btn-ctrl active" data-mode="manual" aria-pressed="true">Manual</button>
+            <button type="button" class="btn-ctrl" data-mode="slow" aria-pressed="false">Lento</button>
+            <button type="button" class="btn-ctrl" data-mode="fast" aria-pressed="false">Rápido</button>
+            <button type="button" class="btn-ctrl btn-pulse" data-mode="pulse" aria-pressed="false" title="Disparar Pulso Didático (P)">Pulso Didático</button>
+            <button type="button" class="btn-ctrl btn-brake" data-mode="brake" aria-pressed="false" title="Modo Freio Magnético: queda com amortecimento de Lenz (clique novamente para re-soltar)">Freio</button>
           </div>
         </div>
 
         <!-- Camadas Visuais -->
         <div class="ctrl-group">
-          <button type="button" class="btn-toggle active" id="togField" aria-pressed="true">
-            <span class="chk-dot"></span>Linhas de Campo
+          <button type="button" class="btn-toggle active" id="togField" aria-pressed="true" title="Mostrar/ocultar Linhas de Campo (B)">
+            <span class="chk-dot"></span>Linhas de Campo<span class="kb-hint"> (B)</span>
           </button>
-          <button type="button" class="btn-toggle active" id="togCurrent" aria-pressed="true">
+          <button type="button" class="btn-toggle active" id="togCurrent" aria-pressed="true" title="Mostrar/ocultar setas de Corrente (I)">
             <span class="chk-dot"></span>Corrente (I)
           </button>
           <button type="button" class="btn-toggle lenz-toggle" id="togLenz" aria-pressed="false" title="Ativar camada pedagógica da Lei de Lenz (L)">
             <span class="chk-dot"></span>Lei de Lenz<span class="kb-hint"> (L)</span>
           </button>
-          <button type="button" class="btn-toggle active" id="togLockAxis" aria-pressed="true">
-            <span class="chk-dot"></span>Travar Eixo
+          <button type="button" class="btn-toggle active" id="togLockAxis" aria-pressed="true" title="Alternar Travar Eixo 1D / 2D (X)">
+            <span class="chk-dot"></span>Travar Eixo<span class="kb-hint"> (X)</span>
           </button>
         </div>
-      </div>
-
-      <!-- Legenda discreta de atalhos -->
-      <div class="shortcuts-footer" aria-label="Atalhos de teclado">
-        <span class="shortcut-item"><kbd>Espaço</kbd> Pausar/Retomar</span>
-        <span class="shortcut-item"><kbd>F</kbd> Inverter Polos</span>
-        <span class="shortcut-item"><kbd>L</kbd> Lei de Lenz</span>
-        <span class="shortcut-item"><kbd>1</kbd><kbd>2</kbd><kbd>4</kbd><kbd>8</kbd> Espiras</span>
-        <span class="shortcut-item"><kbd>P</kbd> Pulso Didático</span>
-        <span class="shortcut-item"><kbd>M</kbd> Fixar Ref.</span>
-        <span class="shortcut-item"><kbd>R</kbd> Resetar</span>
       </div>
     </footer>
   </div>
@@ -2474,6 +2944,70 @@
     <nav class="poe-tabs" id="poeTabs" aria-label="Lista de desafios POE"></nav>
     <div class="poe-body" id="poeBody"></div>
   </aside>
+
+  <!-- ==================== MODAL DE ATALHOS E CONVENÇÕES (?) ==================== -->
+  <div class="modal-backdrop" id="helpBackdrop" hidden></div>
+  <div class="help-modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle" hidden>
+    <div class="help-modal-head">
+      <div>
+        <h2 id="helpModalTitle">Atalhos de Teclado e Convenções Físicas</h2>
+        <p class="help-modal-sub">Guia rápido para sala de aula · 100% offline</p>
+      </div>
+      <button type="button" class="help-close-btn" id="btnHelpClose" aria-label="Fechar janela" title="Fechar (Esc)">&times;</button>
+    </div>
+    <div class="help-modal-body">
+      <section class="help-section" aria-label="Tabela completa de atalhos de teclado">
+        <h3>Atalhos de Teclado</h3>
+        <table class="shortcuts-table">
+          <thead>
+            <tr>
+              <th>Tecla</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>Espaço</kbd></td><td>Pausar / Retomar simulação</td></tr>
+            <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Mover ímã no eixo horizontal (<kbd>Shift</kbd>: passo maior)</td></tr>
+            <tr><td><kbd>&uarr;</kbd> <kbd>&darr;</kbd></td><td>Mover ímã verticalmente com eixo destravado (<kbd>Shift</kbd>: maior)</td></tr>
+            <tr><td><kbd>F</kbd></td><td>Inverter polos do ímã (giro suave de 180&deg;)</td></tr>
+            <tr><td><kbd>L</kbd></td><td>Alternar camada pedagógica da Lei de Lenz</td></tr>
+            <tr><td><kbd>P</kbd></td><td>Disparar Pulso Didático</td></tr>
+            <tr><td><kbd>M</kbd></td><td>Fixar / Limpar Traço Fantasma (Referência)</td></tr>
+            <tr><td><kbd>C</kbd></td><td>Limpar osciloscópio</td></tr>
+            <tr><td><kbd>B</kbd></td><td>Alternar Linhas de Campo magnético</td></tr>
+            <tr><td><kbd>I</kbd></td><td>Alternar setas de Corrente convencional</td></tr>
+            <tr><td><kbd>X</kbd></td><td>Alternar Travar Eixo (1D / 2D)</td></tr>
+            <tr><td><kbd>D</kbd></td><td>Ciclar Resistência (10 &rarr; 25 &rarr; 50 &rarr; &infin; &Omega;)</td></tr>
+            <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>4</kbd> <kbd>8</kbd></td><td>Selecionar número de espiras (N)</td></tr>
+            <tr><td><kbd>T</kbd></td><td>Alternar tema Sala Clara / Escuro</td></tr>
+            <tr><td><kbd>?</kbd></td><td>Abrir / Fechar esta janela</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Resetar simulação</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Fechar modal, gaveta POE ou popover de energia</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="help-section" aria-label="Convenções físicas do simulador">
+        <h3>Convenções Físicas</h3>
+        <div class="conv-card">
+          <strong>1. Regra da mão direita e sentido convencional</strong>
+          <span>Fluxo positivo (<code>&Phi;<sub>B</sub> &gt; 0</code>) aponta para <code>+x</code> (direita). Corrente convencional <code>I &gt; 0</code> gera campo induzido <code>B<sub>ind</sub></code> para <code>+x</code> (face esquerda Sul, direita Norte); já <code>I &lt; 0</code> gera <code>B<sub>ind</sub></code> para <code>&minus;x</code> (face esquerda Norte, direita Sul).</span>
+        </div>
+        <div class="conv-card">
+          <strong>2. Por que <code>I &lt; 0</code> acende o LED Vermelho (&minus;)?</strong>
+          <span>Aproximando o polo Norte pela esquerda, <code>&Phi;<sub>B</sub></code> cresce (<code>d&Phi;<sub>B</sub>/dt &gt; 0</code>) &rarr; <code>&epsilon; = &minus;N&middot;d&Phi;<sub>B</sub>/dt &lt; 0</code> &rarr; <code>I &lt; 0</code>, criando face Norte à esquerda (repulsão de Lenz). Os LEDs estão em antiparalelo: o LED Vermelho (<code>&minus;</code>, &larr;) conduz para <code>I &lt; 0</code>; o LED Azul (<code>+</code>, &rarr;) conduz para <code>I &gt; 0</code>.</span>
+        </div>
+        <div class="conv-card">
+          <strong>3. Fluxo médio por espira <code>&Phi;<sub>B</sub></code> vs. <code>B&middot;A&middot;cos&phi;</code></strong>
+          <span>A expressão <code>B&middot;A&middot;cos&phi;</code> vale para campo uniforme numa única espira plana. Aqui o ímã em barra tem campo não uniforme e as <code>N</code> espiras têm espaçamento axial; por isso o motor calcula analiticamente o fluxo médio por espira <code>&Phi;<sub>B</sub> = (1/N)&sum;&Phi;<sub>k</sub></code> (solenoide finito) e sua derivada exata <code>d&Phi;<sub>B</sub>/dt</code>.</span>
+        </div>
+        <div class="conv-card">
+          <strong>4. Unidades coerentes (SI escalonado)</strong>
+          <span><code>cm</code>, <code>s</code>, <code>mWb</code>, <code>mV</code> (<code>1 mWb/s = 1 mV</code>), <code>&Omega;</code>, <code>mA</code> (<code>1 mV/&Omega; = 1 mA</code>), <code>mC</code> (<code>1 mA&middot;s</code>), <code>mN</code>, <code>&mu;W</code>/<code>mW</code> (<code>1 mV&middot;mA = 1 &mu;W</code>) e <code>&mu;J</code>/<code>mJ</code> (<code>1 &mu;W&middot;s = 1 &mu;J</code>).</span>
+        </div>
+      </section>
+    </div>
+  </div>
 
   <script>
     (() => {
@@ -2521,22 +3055,216 @@
         brakeSubSteps: 8      // Sub-passos mínimos de RK4 por frame para estabilidade numérica
       };
 
-      const PALETTE = {
-        bgPage: '#F8FAFC',
-        bgCard: '#FFFFFF',
-        border: '#E2E8F0',
-        borderStrong: '#CBD5E1',
-        navy: '#0F294A',
-        slate700: '#334155',
-        slate500: '#64748B',
-        gold: '#D49A2A',
-        goldSoft: '#FEF3C7',
-        copper: '#B45309',
-        copperDark: '#78350F',
-        copperHighlight: '#F59E0B',
-        northRed: '#C83E37',
-        southBlue: '#2563EB'
+      const THEME_STORAGE_KEY = 'faraday_theme_v1';
+
+      const THEME_PALETTES = {
+        light: {
+          bgPage: '#F8FAFC',
+          bgCard: '#FFFFFF',
+          instrumentBg: '#FFFFFF',
+          scopePlotBg: '#FCFDFE',
+          border: '#D8E1EC',
+          borderStrong: '#B8C7D9',
+          navy: '#0F294A',
+          ink: '#0F294A',
+          wire: '#0F294A',
+          slate700: '#334155',
+          slate500: '#475569',
+          neutralDot: '#64748B',
+          gold: '#D49A2A',
+          goldSoft: '#FEF3C7',
+          copper: '#B45309',
+          copperDark: '#78350F',
+          copperHighlight: '#F59E0B',
+          copperBackOutline: '#5C280B',
+          copperOutline: '#78350F',
+          copperSpec: 'rgba(253, 211, 77, 0.55)',
+          emfCurve: '#B45309',
+          emfHalo: 'rgba(255, 255, 255, 0.78)',
+          phiCurve: '#0F294A',
+          phiFill: 'rgba(15, 41, 74, 0.11)',
+          curCurve: '#0F294A',
+          powCurve: '#B45309',
+          powFill: 'rgba(180, 83, 9, 0.18)',
+          needle: '#B45309',
+          northRed: '#C83E37',
+          northLight: '#DC534C',
+          northDark: '#9E2A25',
+          northRedRgb: '200, 62, 55',
+          southBlue: '#2563EB',
+          southLight: '#3B82F6',
+          southDark: '#1D4ED8',
+          southBlueRgb: '37, 99, 235',
+          fieldLine: 'rgba(15, 41, 74, 0.44)',
+          fieldArrow: 'rgba(15, 41, 74, 0.68)',
+          scopeGridV: '#DCE5F0',
+          scopeGridH: '#D4DFEC',
+          scopeZeroStrong: '#64748B',
+          scopeZeroWeak: '#94A3B8',
+          axisLocked: '#94A3B8',
+          axisUnlocked: '#CBD5E1',
+          centerGuide: '#CBD5E1',
+          brakeGuide: 'rgba(15, 41, 74, 0.32)',
+          brakeArrow: 'rgba(15, 41, 74, 0.56)',
+          fgVector: 'rgba(15, 41, 74, 0.72)',
+          coreEdgeTop: 'rgba(15, 41, 74, 0.10)',
+          coreMid: 'rgba(248, 250, 252, 0.35)',
+          coreEdgeBot: 'rgba(15, 41, 74, 0.12)',
+          magnetShadow: 'rgba(15, 41, 74, 0.24)',
+          magnetStroke: 'rgba(15, 41, 74, 0.55)',
+          instrumentShadow: 'rgba(15, 41, 74, 0.12)',
+          arrowHalo: '#FFFFFF',
+          badgeRing: '#FFFFFF',
+          ledOffFill: 'rgba(226, 232, 240, 0.55)',
+          ledOffStroke: '#94A3B8',
+          resColdRgb: [15, 41, 74],
+          resHotRgb: [194, 65, 12],
+          satBg: '#FEF2F2',
+          satBorder: '#FCA5A5',
+          satText: '#B91C1C',
+          satStroke: '#DC2626',
+          ghostPhi: 'rgba(15, 41, 74, 0.38)',
+          ghostEmf: 'rgba(180, 83, 9, 0.46)',
+          ghostCur: 'rgba(30, 58, 95, 0.42)',
+          ghostPow: 'rgba(180, 83, 9, 0.46)',
+          refPillBg: 'rgba(255, 255, 255, 0.92)',
+          refSwatch: 'rgba(15, 41, 74, 0.62)',
+          crosshair: 'rgba(15, 41, 74, 0.48)',
+          inspectorBg: 'rgba(15, 41, 74, 0.94)',
+          inspectorText: '#FFFFFF',
+          forceDecomp: 'rgba(15, 41, 74, 0.38)'
+        },
+        dark: {
+          bgPage: '#0B1220',
+          bgCard: '#111C2E',
+          instrumentBg: '#162338',
+          scopePlotBg: '#0D1626',
+          border: '#263854',
+          borderStrong: '#3A5073',
+          navy: '#E2E8F0',
+          ink: '#F1F5F9',
+          wire: '#CBD5E1',
+          slate700: '#CBD5E1',
+          slate500: '#94A3B8',
+          neutralDot: '#64748B',
+          gold: '#EAB308',
+          goldSoft: '#3A2B12',
+          copper: '#F59E0B',
+          copperDark: '#D97706',
+          copperHighlight: '#FCD34D',
+          copperBackOutline: '#451A03',
+          copperOutline: '#78350F',
+          copperSpec: 'rgba(254, 240, 138, 0.65)',
+          emfCurve: '#FBBF24',
+          emfHalo: 'rgba(11, 18, 32, 0.78)',
+          phiCurve: '#E2E8F0',
+          phiFill: 'rgba(226, 232, 240, 0.13)',
+          curCurve: '#E2E8F0',
+          powCurve: '#FB923C',
+          powFill: 'rgba(249, 115, 22, 0.22)',
+          needle: '#FBBF24',
+          northRed: '#E04F47',
+          northLight: '#EF6860',
+          northDark: '#B8332C',
+          northRedRgb: '224, 79, 71',
+          southBlue: '#3B82F6',
+          southLight: '#60A5FA',
+          southDark: '#2563EB',
+          southBlueRgb: '59, 130, 246',
+          fieldLine: 'rgba(203, 213, 225, 0.38)',
+          fieldArrow: 'rgba(226, 232, 240, 0.68)',
+          scopeGridV: 'rgba(148, 163, 184, 0.16)',
+          scopeGridH: 'rgba(148, 163, 184, 0.18)',
+          scopeZeroStrong: '#94A3B8',
+          scopeZeroWeak: '#64748B',
+          axisLocked: '#475569',
+          axisUnlocked: '#334155',
+          centerGuide: '#334155',
+          brakeGuide: 'rgba(203, 213, 225, 0.32)',
+          brakeArrow: 'rgba(226, 232, 240, 0.62)',
+          fgVector: 'rgba(226, 232, 240, 0.78)',
+          coreEdgeTop: 'rgba(0, 0, 0, 0.26)',
+          coreMid: 'rgba(148, 163, 184, 0.10)',
+          coreEdgeBot: 'rgba(0, 0, 0, 0.30)',
+          magnetShadow: 'rgba(0, 0, 0, 0.45)',
+          magnetStroke: 'rgba(226, 232, 240, 0.45)',
+          instrumentShadow: 'rgba(0, 0, 0, 0.36)',
+          arrowHalo: '#0B1220',
+          badgeRing: '#0B1220',
+          ledOffFill: 'rgba(51, 65, 85, 0.55)',
+          ledOffStroke: '#64748B',
+          resColdRgb: [203, 213, 225],
+          resHotRgb: [251, 146, 60],
+          satBg: '#451418',
+          satBorder: '#DC2626',
+          satText: '#FCA5A5',
+          satStroke: '#F87171',
+          ghostPhi: 'rgba(226, 232, 240, 0.42)',
+          ghostEmf: 'rgba(251, 191, 36, 0.48)',
+          ghostCur: 'rgba(203, 213, 225, 0.44)',
+          ghostPow: 'rgba(251, 146, 60, 0.48)',
+          refPillBg: 'rgba(17, 28, 46, 0.92)',
+          refSwatch: 'rgba(226, 232, 240, 0.68)',
+          crosshair: 'rgba(226, 232, 240, 0.55)',
+          inspectorBg: 'rgba(241, 245, 249, 0.94)',
+          inspectorText: '#0B1220',
+          forceDecomp: 'rgba(226, 232, 240, 0.42)'
+        }
       };
+
+      const PALETTE = Object.assign({}, THEME_PALETTES.light);
+
+      function syncPaletteFromTheme(theme) {
+        const key = theme === 'dark' ? 'dark' : 'light';
+        Object.assign(PALETTE, THEME_PALETTES[key]);
+        if (typeof getComputedStyle === 'function' && document.documentElement) {
+          const cs = getComputedStyle(document.documentElement);
+          const map = [
+            ['bgCard', '--cv-bg'],
+            ['scopePlotBg', '--cv-plot-bg'],
+            ['ink', '--cv-ink'],
+            ['slate500', '--cv-muted'],
+            ['wire', '--cv-wire'],
+            ['fieldLine', '--cv-field-line'],
+            ['fieldArrow', '--cv-field-arrow'],
+            ['scopeGridV', '--cv-grid-v'],
+            ['scopeGridH', '--cv-grid-h'],
+            ['scopeZeroStrong', '--cv-zero-strong'],
+            ['scopeZeroWeak', '--cv-zero-weak'],
+            ['emfCurve', '--cv-emf-curve'],
+            ['phiCurve', '--cv-phi-curve'],
+            ['powCurve', '--cv-pow-curve'],
+            ['instrumentBg', '--cv-instrument-bg'],
+            ['arrowHalo', '--cv-arrow-halo'],
+            ['inspectorBg', '--cv-inspector-bg'],
+            ['inspectorText', '--cv-inspector-text'],
+            ['northRed', '--north-red'],
+            ['southBlue', '--south-blue'],
+            ['copper', '--copper'],
+            ['gold', '--gold'],
+            ['border', '--border'],
+            ['borderStrong', '--border-strong']
+          ];
+          for (const [prop, cssVar] of map) {
+            const val = cs.getPropertyValue(cssVar);
+            if (val && val.trim()) {
+              PALETTE[prop] = val.trim();
+            }
+          }
+        }
+      }
+
+      function prefersReducedMotion() {
+        try {
+          return Boolean(
+            typeof window !== 'undefined' &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          );
+        } catch (_) {
+          return false;
+        }
+      }
 
       /* ===================================================================
          2. ESTADO DA SIMULAÇÃO
@@ -2557,6 +3285,8 @@
         lastAutoEmfStep: 100,    // Último degrau usado no modo Auto (para transição suave para Fixa)
         lastAutoStepByChannel: { emf: 100, current: 1, power: 50 },
         energyOpen: false,       // Popover do balanço energético aberto/recolhido
+        theme: 'light',          // 'light' | 'dark'
+        helpOpen: false,         // Modal de atalhos e convenções (?) aberto/fechado
 
         // Cinemática do ímã (cm, radianos e respectivas velocidades)
         magX: PHYS.startX,
@@ -2659,6 +3389,7 @@
         dragOffsetY: 0,
         isHoveringMagnet: false,
         scopeHoverX: null,       // Posição horizontal do cursor sobre o osciloscópio (CSS px)
+        scopePointerId: null,
 
         // Buffer circular / deslizante do osciloscópio: [{ t, phi, emf, current, power }]
         samples: []
@@ -2877,6 +3608,10 @@
         currentDot: document.getElementById('currentDot'),
         btnPoeToggle: document.getElementById('btnPoeToggle'),
         poeHeaderBadge: document.getElementById('poeHeaderBadge'),
+        btnTheme: document.getElementById('btnTheme'),
+        themeIcon: document.getElementById('themeIcon'),
+        themeLabel: document.getElementById('themeLabel'),
+        btnHelp: document.getElementById('btnHelp'),
         btnReset: document.getElementById('btnReset'),
         btnFullscreen: document.getElementById('btnFullscreen'),
         poeHud: document.getElementById('poeHud'),
@@ -2890,6 +3625,7 @@
         btnPoeHudClose: document.getElementById('btnPoeHudClose'),
         poeHudHintBox: document.getElementById('poeHudHintBox'),
         stageCard: document.getElementById('stageCard'),
+        stageWrap: document.getElementById('stageWrap'),
         stageCanvas: document.getElementById('stageCanvas'),
         stageHintText: document.getElementById('stageHintText'),
         brakePill: document.getElementById('brakePill'),
@@ -2952,7 +3688,10 @@
         btnPoeResetProgress: document.getElementById('btnPoeResetProgress'),
         btnPoeClose: document.getElementById('btnPoeClose'),
         poeTabs: document.getElementById('poeTabs'),
-        poeBody: document.getElementById('poeBody')
+        poeBody: document.getElementById('poeBody'),
+        helpBackdrop: document.getElementById('helpBackdrop'),
+        helpModal: document.getElementById('helpModal'),
+        btnHelpClose: document.getElementById('btnHelpClose')
       };
 
       const stageCtx = el.stageCanvas.getContext('2d');
@@ -2974,7 +3713,7 @@
       function resizeCanvases() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
 
-        const sRect = el.stageCard.getBoundingClientRect();
+        const sRect = (el.stageWrap || el.stageCard).getBoundingClientRect();
         layout.stageW = Math.max(260, sRect.width);
         layout.stageH = Math.max(200, sRect.height);
         el.stageCanvas.width = Math.round(layout.stageW * dpr);
@@ -2991,7 +3730,7 @@
         layout.pxPerCm = Math.min(scaleByWidth, scaleByHeight);
         // Centro da bobina fica no centro-direita (~54,4% da largura)
         layout.originX = layout.stageW * 0.544;
-        layout.axisY = layout.stageH * (isCompactStage ? 0.375 : 0.365);
+        layout.axisY = layout.stageH * (layout.stageW < 540 ? 0.40 : (isCompactStage ? 0.375 : 0.365));
 
         const gRect = el.scopeWrap.getBoundingClientRect();
         layout.scopeW = Math.max(200, gRect.width);
@@ -3002,7 +3741,7 @@
       }
 
       const resizeObserver = new ResizeObserver(resizeCanvases);
-      resizeObserver.observe(el.stageCard);
+      resizeObserver.observe(el.stageWrap || el.stageCard);
       resizeObserver.observe(el.scopeWrap);
 
       /* ===================================================================
@@ -3273,11 +4012,20 @@
         el.valCur.textContent = formatSigned(state.current, 2, 'mA');
 
         if (Math.abs(state.current) < PHYS.curThreshold) {
-          el.currentDot.style.backgroundColor = '#64748B';
+          el.currentDot.style.backgroundColor = PALETTE.neutralDot;
+          el.currentDot.textContent = '•';
+          el.currentDot.title = 'Corrente nula';
+          el.currentDot.setAttribute('aria-label', 'Corrente nula');
         } else if (state.current < 0) {
           el.currentDot.style.backgroundColor = PALETTE.northRed;
+          el.currentDot.textContent = '◀';
+          el.currentDot.title = 'Corrente negativa (LED Vermelho)';
+          el.currentDot.setAttribute('aria-label', 'Corrente negativa (LED Vermelho)');
         } else {
           el.currentDot.style.backgroundColor = PALETTE.southBlue;
+          el.currentDot.textContent = '▶';
+          el.currentDot.title = 'Corrente positiva (LED Azul)';
+          el.currentDot.setAttribute('aria-label', 'Corrente positiva (LED Azul)');
         }
 
         updateEnergyReadouts();
@@ -3293,6 +4041,7 @@
         if (state.showLenz !== lastLenzBadgeVisible) {
           el.lenzBadge.classList.toggle('visible', state.showLenz);
           lastLenzBadgeVisible = state.showLenz;
+          resizeCanvases();
         }
         if (!state.showLenz) return;
 
@@ -3392,8 +4141,71 @@
       /* ===================================================================
          8. CONTROLE DE ESTADO E MODOS DIDÁTICOS
          =================================================================== */
+      function loadTheme() {
+        let saved = 'light';
+        try {
+          const raw = window.localStorage && window.localStorage.getItem(THEME_STORAGE_KEY);
+          if (raw === 'dark' || raw === 'light') saved = raw;
+        } catch (_) {
+          // Ambiente sem localStorage ignora silenciosamente
+        }
+        setTheme(saved, false);
+      }
+
+      function setTheme(theme, persist = true) {
+        const normalized = theme === 'dark' ? 'dark' : 'light';
+        state.theme = normalized;
+        if (document.documentElement && document.documentElement.setAttribute) {
+          document.documentElement.setAttribute('data-theme', normalized);
+        }
+        syncPaletteFromTheme(normalized);
+
+        const isDark = normalized === 'dark';
+        el.btnTheme.classList.toggle('active', isDark);
+        el.btnTheme.setAttribute('aria-pressed', String(isDark));
+        el.themeIcon.textContent = isDark ? '☀' : '☾';
+        el.themeLabel.textContent = isDark ? 'Sala Clara' : 'Escuro';
+        el.btnTheme.title = isDark
+          ? 'Mudar para tema Sala Clara (T)'
+          : 'Mudar para tema Escuro (T)';
+
+        if (persist) {
+          try {
+            if (window.localStorage) {
+              window.localStorage.setItem(THEME_STORAGE_KEY, normalized);
+            }
+          } catch (_) {
+            // Ignora erro de cota ou bloqueio de storage
+          }
+        }
+        updateHeaderReadouts();
+      }
+
+      function toggleTheme() {
+        setTheme(state.theme === 'dark' ? 'light' : 'dark', true);
+      }
+
+      function setHelpModalOpen(open) {
+        const next = Boolean(open);
+        if (next && state.poe.drawerOpen) {
+          setPoeDrawerOpen(false);
+        }
+        state.helpOpen = next;
+        el.helpBackdrop.hidden = !next;
+        el.helpModal.hidden = !next;
+        el.btnHelp.classList.toggle('active', next);
+        el.btnHelp.setAttribute('aria-expanded', String(next));
+      }
+
       function setTurns(newN) {
         const clamped = Math.max(1, Math.min(8, Math.round(newN)));
+        el.turnsReadout.textContent = String(clamped);
+        el.turnsSlider.value = String(clamped);
+        for (const btn of el.turnsButtons.querySelectorAll('button')) {
+          const isActive = Number(btn.dataset.n) === clamped;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        }
         if (clamped === state.N) return;
         state.N = clamped;
 
@@ -3411,12 +4223,6 @@
         updateDerivedPhysics();
         updateHeaderReadouts();
         updateLenzBadge();
-
-        el.turnsReadout.textContent = String(clamped);
-        el.turnsSlider.value = String(clamped);
-        for (const btn of el.turnsButtons.querySelectorAll('button')) {
-          btn.classList.toggle('active', Number(btn.dataset.n) === clamped);
-        }
       }
 
       function setResistance(newR) {
@@ -3433,8 +4239,16 @@
         updateLenzBadge();
 
         for (const btn of el.resButtons.querySelectorAll('button')) {
-          btn.classList.toggle('active', Number(btn.dataset.r) === parsedR);
+          const isActive = Number(btn.dataset.r) === parsedR;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
         }
+      }
+
+      function cycleResistance() {
+        const seq = [10, 25, 50, Infinity];
+        const idx = seq.findIndex(v => v === state.R);
+        setResistance(seq[(idx + 1) % seq.length]);
       }
 
       function getChannelConfig(channel = state.scopeChannel) {
@@ -3472,7 +4286,9 @@
         if (channel !== 'emf' && channel !== 'current' && channel !== 'power') return;
         state.scopeChannel = channel;
         for (const btn of el.scopeChannelButtons.querySelectorAll('button[data-channel]')) {
-          btn.classList.toggle('active', btn.dataset.channel === channel);
+          const isActive = btn.dataset.channel === channel;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
         }
         syncScopeScaleButtons();
       }
@@ -3506,6 +4322,7 @@
         const cfg = getChannelConfig(state.scopeChannel);
         el.btnScopeScale.textContent = isFixed ? 'Fixa' : 'Auto';
         el.btnScopeScale.classList.toggle('active', isFixed);
+        el.btnScopeScale.setAttribute('aria-pressed', String(isFixed));
         el.btnScopeStep.hidden = !isFixed;
         const stepVal = cfg.steps[state.scopeScaleIndexByChannel[cfg.key]] || cfg.defaultFixedStep;
         el.btnScopeStep.textContent = cfg.isUnipolar
@@ -3517,6 +4334,7 @@
       function syncScopeRefButton() {
         const hasRef = state.refTrace !== null;
         el.btnScopeRef.classList.toggle('active', hasRef);
+        el.btnScopeRef.setAttribute('aria-pressed', String(hasRef));
         el.scopeRefLabel.textContent = hasRef ? 'Limpar Ref.' : 'Fixar Ref.';
         el.btnScopeRef.title = hasRef
           ? `Remover referência tracejada (${state.refTrace.label}) (M)`
@@ -3610,7 +4428,9 @@
       function setMode(newMode) {
         state.mode = newMode;
         for (const btn of el.modeButtons.querySelectorAll('button')) {
-          btn.classList.toggle('active', btn.dataset.mode === newMode);
+          const isActive = btn.dataset.mode === newMode;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
         }
 
         if (newMode !== 'pulse') {
@@ -3647,7 +4467,9 @@
       function startDidacticPulse() {
         state.mode = 'pulse';
         for (const btn of el.modeButtons.querySelectorAll('button')) {
-          btn.classList.toggle('active', btn.dataset.mode === 'pulse');
+          const isActive = btn.dataset.mode === 'pulse';
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
         }
         if (state.paused) setPaused(false);
 
@@ -3819,7 +4641,9 @@
 
         state.mode = 'brake';
         for (const btn of el.modeButtons.querySelectorAll('button')) {
-          btn.classList.toggle('active', btn.dataset.mode === 'brake');
+          const isActive = btn.dataset.mode === 'brake';
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
         }
         if (state.paused) setPaused(false);
 
@@ -3899,6 +4723,7 @@
       function setPaused(paused) {
         state.paused = paused;
         el.btnPause.classList.toggle('active', paused);
+        el.btnPause.setAttribute('aria-pressed', String(paused));
         el.btnPause.innerHTML = (paused ? 'Retomar' : 'Pausar') + '<span class="kb-hint"> (Espaço)</span>';
         el.scopeStatus.textContent = paused ? 'Congelado' : 'Ao vivo';
         el.scopeStatus.classList.toggle('paused', paused);
@@ -4239,8 +5064,10 @@
         state.needleVel += accel * safeDt;
         state.needleAngle += state.needleVel * safeDt;
 
-        // Avança a fase das setas de corrente convencional proporcionalmente a I
-        state.currentPhase += state.current * 0.24 * safeDt;
+        // Avança a fase das setas de corrente convencional proporcionalmente a I (respeitando prefers-reduced-motion)
+        if (!prefersReducedMotion()) {
+          state.currentPhase += state.current * 0.24 * safeDt;
+        }
 
         // 5) Registra amostra sincronizada no osciloscópio
         state.simTime += safeDt;
@@ -4373,7 +5200,7 @@
 
         // Eixo guia pontilhado
         ctx.save();
-        ctx.strokeStyle = state.lockAxis ? '#CBD5E1' : '#E2E8F0';
+        ctx.strokeStyle = state.lockAxis ? PALETTE.axisLocked : PALETTE.axisUnlocked;
         ctx.lineWidth = state.lockAxis ? 1.5 : 1.1;
         ctx.setLineDash([6, 6]);
         ctx.beginPath();
@@ -4384,7 +5211,7 @@
 
         // Marca discreta do centro da bobina
         ctx.save();
-        ctx.strokeStyle = '#E2E8F0';
+        ctx.strokeStyle = PALETTE.centerGuide;
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
@@ -4398,7 +5225,7 @@
           const xStartPx = worldToCanvasX(PHYS.brakeStartX);
           const xEndPx = worldToCanvasX(PHYS.brakeEndX);
           ctx.save();
-          ctx.strokeStyle = 'rgba(15, 41, 74, 0.25)';
+          ctx.strokeStyle = PALETTE.brakeGuide;
           ctx.lineWidth = 1.4;
           ctx.setLineDash([3, 3]);
           ctx.beginPath();
@@ -4410,7 +5237,7 @@
           ctx.setLineDash([]);
 
           ctx.fillStyle = PALETTE.slate500;
-          ctx.font = `700 ${layout.stageW < 540 ? 9.5 : 10.5}px ${FONT_SANS}`;
+          ctx.font = `700 ${layout.stageW < 540 ? 11 : 12}px ${FONT_SANS}`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           ctx.fillText('x₀', xStartPx, cy + coil.ry * 0.74 + 2);
@@ -4420,13 +5247,13 @@
           const gY = cy - coil.ry * 0.72;
           const gX1 = xStartPx + 14;
           const gX2 = xStartPx + (layout.stageW < 540 ? 44 : 58);
-          ctx.strokeStyle = 'rgba(15, 41, 74, 0.42)';
+          ctx.strokeStyle = PALETTE.brakeArrow;
           ctx.lineWidth = 1.8;
           ctx.beginPath();
           ctx.moveTo(gX1, gY);
           ctx.lineTo(gX2, gY);
           ctx.stroke();
-          drawArrowHead(ctx, gX2, gY, 0, 5.5, 'rgba(15, 41, 74, 0.5)');
+          drawArrowHead(ctx, gX2, gY, 0, 5.5, PALETTE.brakeArrow);
           ctx.fillStyle = PALETTE.slate500;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'bottom';
@@ -4442,8 +5269,8 @@
           ctx.save();
           ctx.translate(mx, my);
           ctx.rotate(state.theta);
-          ctx.strokeStyle = 'rgba(15, 41, 74, 0.28)';
-          ctx.lineWidth = 1.45;
+          ctx.strokeStyle = PALETTE.fieldLine;
+          ctx.lineWidth = 1.6;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
 
@@ -4466,7 +5293,7 @@
                 const ax = (p0.x + p1.x) * 0.5 * px;
                 const ay = -(p0.y + p1.y) * 0.5 * px;
                 const ang = Math.atan2(-(p1.y - p0.y), p1.x - p0.x);
-                drawArrowHead(ctx, ax, ay, ang, Math.max(5.2, px * 0.22), 'rgba(15, 41, 74, 0.48)');
+                drawArrowHead(ctx, ax, ay, ang, Math.max(5.5, px * 0.23), PALETTE.fieldArrow);
               }
             }
           }
@@ -4479,9 +5306,9 @@
         const cylLeft = coil.turnXs[0];
         const cylRight = coil.turnXs[coil.turnXs.length - 1] + coil.spacing * 0.28;
         const cylGrad = ctx.createLinearGradient(0, cy - coil.ry, 0, cy + coil.ry);
-        cylGrad.addColorStop(0, 'rgba(15, 41, 74, 0.08)');
-        cylGrad.addColorStop(0.5, 'rgba(248, 250, 252, 0.35)');
-        cylGrad.addColorStop(1, 'rgba(15, 41, 74, 0.10)');
+        cylGrad.addColorStop(0, PALETTE.coreEdgeTop);
+        cylGrad.addColorStop(0.5, PALETTE.coreMid);
+        cylGrad.addColorStop(1, PALETTE.coreEdgeBot);
         ctx.fillStyle = cylGrad;
         ctx.beginPath();
         ctx.ellipse(cylLeft, cy, coil.rx, coil.ry, 0, Math.PI * 0.5, Math.PI * 1.5);
@@ -4496,12 +5323,16 @@
         if (lenzActive) {
           const strength = Math.min(1, Math.abs(state.emf) / 140);
           const leftNorth = state.current < 0;
-          const leftCol = leftNorth ? `rgba(200, 62, 55, ${0.22 * strength})` : `rgba(37, 99, 235, ${0.22 * strength})`;
-          const rightCol = leftNorth ? `rgba(37, 99, 235, ${0.22 * strength})` : `rgba(200, 62, 55, ${0.22 * strength})`;
+          const leftCol = leftNorth
+            ? `rgba(${PALETTE.northRedRgb}, ${0.24 * strength})`
+            : `rgba(${PALETTE.southBlueRgb}, ${0.24 * strength})`;
+          const rightCol = leftNorth
+            ? `rgba(${PALETTE.southBlueRgb}, ${0.24 * strength})`
+            : `rgba(${PALETTE.northRedRgb}, ${0.24 * strength})`;
 
           const gL = ctx.createRadialGradient(cylLeft, cy, 4, cylLeft, cy, coil.ry * 1.15);
           gL.addColorStop(0, leftCol);
-          gL.addColorStop(1, 'rgba(255,255,255,0)');
+          gL.addColorStop(1, 'rgba(0, 0, 0, 0)');
           ctx.fillStyle = gL;
           ctx.beginPath();
           ctx.arc(cylLeft, cy, coil.ry * 1.15, 0, Math.PI * 2);
@@ -4509,7 +5340,7 @@
 
           const gR = ctx.createRadialGradient(cylRight, cy, 4, cylRight, cy, coil.ry * 1.15);
           gR.addColorStop(0, rightCol);
-          gR.addColorStop(1, 'rgba(255,255,255,0)');
+          gR.addColorStop(1, 'rgba(0, 0, 0, 0)');
           ctx.fillStyle = gR;
           ctx.beginPath();
           ctx.arc(cylRight, cy, coil.ry * 1.15, 0, Math.PI * 2);
@@ -4522,7 +5353,7 @@
         for (let k = 0; k < state.N; k++) {
           const xStart = coil.turnXs[k];
           const xEnd = xStart + coil.spacing;
-          ctx.strokeStyle = '#5C280B';
+          ctx.strokeStyle = PALETTE.copperBackOutline;
           ctx.lineWidth = coil.wireRadius + 2.2;
           strokeHelixArc(ctx, xStart, xEnd, cy, coil.rx, coil.ry, false);
 
@@ -4548,7 +5379,7 @@
 
         // Fio de cobre dos terminais da bobina até a barra inferior do circuito
         function strokeCopperLead(x1, y1, x2, y2) {
-          ctx.strokeStyle = '#78350F';
+          ctx.strokeStyle = PALETTE.copperOutline;
           ctx.lineWidth = coil.wireRadius * 0.92 + 1.8;
           ctx.beginPath();
           ctx.moveTo(x1, y1);
@@ -4573,7 +5404,7 @@
           const xStart = coil.turnXs[k];
           const xEnd = xStart + coil.spacing;
 
-          ctx.strokeStyle = '#78350F';
+          ctx.strokeStyle = PALETTE.copperOutline;
           ctx.lineWidth = coil.wireRadius + 2.4;
           strokeHelixArc(ctx, xStart, xEnd, cy, coil.rx, coil.ry, true);
 
@@ -4581,7 +5412,7 @@
           ctx.lineWidth = coil.wireRadius;
           strokeHelixArc(ctx, xStart, xEnd, cy, coil.rx, coil.ry, true);
 
-          ctx.strokeStyle = 'rgba(253, 211, 77, 0.55)';
+          ctx.strokeStyle = PALETTE.copperSpec;
           ctx.lineWidth = Math.max(1.2, coil.wireRadius * 0.28);
           strokeHelixArc(ctx, xStart, xEnd, cy, coil.rx, coil.ry, true);
 
@@ -4591,15 +5422,17 @@
             const absI = Math.abs(state.current);
             const alpha = Math.min(1, 0.35 + (absI / 6.0) * 0.65);
             const arrowColor = state.current < 0
-              ? `rgba(200, 62, 55, ${alpha})`
-              : `rgba(37, 99, 235, ${alpha})`;
+              ? `rgba(${PALETTE.northRedRgb}, ${alpha})`
+              : `rgba(${PALETTE.southBlueRgb}, ${alpha})`;
 
             // Quando current < 0, u avança de 0 (baixo) para 1 (topo): sinal negativo em currentPhase => usamos -currentPhase
-            const phaseOffset = (((-state.currentPhase * 0.65) % 1) + 1) % 1;
+            const phaseOffset = prefersReducedMotion()
+              ? 0.5
+              : (((-state.currentPhase * 0.65) % 1) + 1) % 1;
             const u = 0.14 + phaseOffset * 0.72;
             const pt = getHelixPoint(xStart, xEnd, cy, coil.rx, coil.ry, true, u);
             const dirAngle = state.current < 0 ? pt.angle : pt.angle + Math.PI;
-            drawArrowHead(ctx, pt.x, pt.y, dirAngle, Math.max(5.5, coil.wireRadius * 1.15), '#FFFFFF');
+            drawArrowHead(ctx, pt.x, pt.y, dirAngle, Math.max(5.5, coil.wireRadius * 1.15), PALETTE.arrowHalo);
             drawArrowHead(ctx, pt.x, pt.y, dirAngle, Math.max(4.5, coil.wireRadius * 0.95), arrowColor);
           }
         }
@@ -4619,16 +5452,16 @@
           const fgY = my + PHYS.magHeight * px * 0.5 + (compact ? 11 : 15);
           const fgLen = compact ? 28 : 42;
           ctx.save();
-          ctx.strokeStyle = 'rgba(15, 41, 74, 0.65)';
+          ctx.strokeStyle = PALETTE.fgVector;
           ctx.lineWidth = compact ? 2.0 : 2.5;
           ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.moveTo(mx, fgY);
           ctx.lineTo(mx + fgLen, fgY);
           ctx.stroke();
-          drawArrowHead(ctx, mx + fgLen, fgY, 0, compact ? 5.8 : 7.2, 'rgba(15, 41, 74, 0.72)');
-          ctx.fillStyle = PALETTE.navy;
-          ctx.font = `700 ${compact ? 9 : 10.5}px ${FONT_SANS}`;
+          drawArrowHead(ctx, mx + fgLen, fgY, 0, compact ? 5.8 : 7.2, PALETTE.fgVector);
+          ctx.fillStyle = PALETTE.ink;
+          ctx.font = `700 ${compact ? 11 : 12}px ${FONT_SANS}`;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
           ctx.fillText('F_g', mx + fgLen + 6, fgY + 0.5);
@@ -4648,12 +5481,12 @@
 
         // Sombra suave de projeção
         ctx.save();
-        ctx.shadowColor = 'rgba(15, 41, 74, 0.24)';
+        ctx.shadowColor = PALETTE.magnetShadow;
         ctx.shadowBlur = 12;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 4;
         drawRoundedRect(ctx, -halfW, -halfH, w, h, 7);
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = PALETTE.bgCard;
         ctx.fill();
         ctx.restore();
 
@@ -4662,19 +5495,19 @@
         drawRoundedRect(ctx, -halfW, -halfH, w, h, 7);
         ctx.clip();
 
-        // Polo Sul (Azul #2563EB) em x < 0 local
+        // Polo Sul (Azul) em x < 0 local
         const gradS = ctx.createLinearGradient(0, -halfH, 0, halfH);
-        gradS.addColorStop(0, '#3B82F6');
+        gradS.addColorStop(0, PALETTE.southLight);
         gradS.addColorStop(0.45, PALETTE.southBlue);
-        gradS.addColorStop(1, '#1D4ED8');
+        gradS.addColorStop(1, PALETTE.southDark);
         ctx.fillStyle = gradS;
         ctx.fillRect(-halfW, -halfH, halfW, h);
 
-        // Polo Norte (Vermelho #C83E37) em x > 0 local
+        // Polo Norte (Vermelho) em x > 0 local
         const gradN = ctx.createLinearGradient(0, -halfH, 0, halfH);
-        gradN.addColorStop(0, '#DC534C');
+        gradN.addColorStop(0, PALETTE.northLight);
         gradN.addColorStop(0.45, PALETTE.northRed);
-        gradN.addColorStop(1, '#9E2A25');
+        gradN.addColorStop(1, PALETTE.northDark);
         ctx.fillStyle = gradN;
         ctx.fillRect(0, -halfH, halfW, h);
 
@@ -4700,7 +5533,7 @@
         drawRoundedRect(ctx, -halfW, -halfH, w, h, 7);
         ctx.strokeStyle = (state.isDragging || state.isHoveringMagnet)
           ? PALETTE.gold
-          : 'rgba(15, 41, 74, 0.55)';
+          : PALETTE.magnetStroke;
         ctx.lineWidth = (state.isDragging || state.isHoveringMagnet) ? 2.4 : 1.6;
         ctx.stroke();
 
@@ -4808,7 +5641,7 @@
       }
 
       function drawExternalCircuit(ctx, c) {
-        const wireCol = PALETTE.navy;
+        const wireCol = PALETTE.wire;
 
         // 1) Fios estruturais limpos do circuito externo (sem cruzamentos)
         ctx.save();
@@ -4878,10 +5711,12 @@
           const absI = Math.abs(state.current);
           const alpha = Math.min(1, 0.35 + (absI / 6.0) * 0.65);
           const col = state.current < 0
-            ? `rgba(200, 62, 55, ${alpha})`
-            : `rgba(37, 99, 235, ${alpha})`;
+            ? `rgba(${PALETTE.northRedRgb}, ${alpha})`
+            : `rgba(${PALETTE.southBlueRgb}, ${alpha})`;
           const dirRight = state.current > 0;
-          const phase = (((state.currentPhase * 0.9) % 1) + 1) % 1;
+          const phase = prefersReducedMotion()
+            ? 0.5
+            : (((state.currentPhase * 0.9) % 1) + 1) % 1;
           const arrowBgSize = c.compact ? 5.0 : 6.0;
           const arrowFgSize = c.compact ? 4.0 : 4.9;
 
@@ -4895,7 +5730,7 @@
               const px = x1 + (x2 - x1) * t;
               const py = y1 + (y2 - y1) * t;
               const ang = dirRight ? angle : angle + Math.PI;
-              drawArrowHead(ctx, px, py, ang, arrowBgSize, '#FFFFFF');
+              drawArrowHead(ctx, px, py, ang, arrowBgSize, PALETTE.arrowHalo);
               drawArrowHead(ctx, px, py, ang, arrowFgSize, col);
             }
           };
@@ -4921,24 +5756,24 @@
       function drawGalvanometer(ctx, cx, cy, r, compact) {
         ctx.save();
         // Corpo circular do instrumento com sombra sutil
-        ctx.shadowColor = 'rgba(15, 41, 74, 0.12)';
+        ctx.shadowColor = PALETTE.instrumentShadow;
         ctx.shadowBlur = 8;
         ctx.shadowOffsetY = 2;
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = PALETTE.instrumentBg;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
         ctx.save();
-        ctx.strokeStyle = PALETTE.navy;
+        ctx.strokeStyle = PALETTE.wire;
         ctx.lineWidth = compact ? 2.0 : 2.4;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
 
         // Anel interno
-        ctx.strokeStyle = '#E2E8F0';
+        ctx.strokeStyle = PALETTE.border;
         ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.arc(cx, cy, r - (compact ? 3 : 4), 0, Math.PI * 2);
@@ -4953,7 +5788,7 @@
           const frac = i / 4;
           const ang = -Math.PI * 0.5 + frac * maxSweep;
           const isZero = i === 0;
-          ctx.strokeStyle = isZero ? PALETTE.navy : '#64748B';
+          ctx.strokeStyle = isZero ? PALETTE.ink : PALETTE.slate500;
           ctx.lineWidth = isZero ? 1.8 : 1.1;
           ctx.beginPath();
           ctx.moveTo(cx + Math.cos(ang) * (isZero ? tickInner - 1.5 : tickInner), cy + Math.sin(ang) * (isZero ? tickInner - 1.5 : tickInner));
@@ -4962,24 +5797,24 @@
         }
 
         // Sinais −, 0 e + na escala
-        const scaleFont = compact ? Math.max(8, Math.round(r * 0.30)) : Math.max(10, Math.round(r * 0.27));
+        const scaleFont = compact ? Math.max(10, Math.round(r * 0.34)) : Math.max(12, Math.round(r * 0.30));
         ctx.font = `700 ${scaleFont}px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
         ctx.fillStyle = PALETTE.northRed;
-        ctx.fillText('−', cx - r * 0.50, cy - r * 0.34);
+        ctx.fillText('−', cx - r * 0.50, cy - r * 0.33);
 
-        ctx.fillStyle = PALETTE.navy;
+        ctx.fillStyle = PALETTE.ink;
         ctx.fillText('0', cx, cy - r * 0.50);
 
         ctx.fillStyle = PALETTE.southBlue;
-        ctx.fillText('+', cx + r * 0.50, cy - r * 0.34);
+        ctx.fillText('+', cx + r * 0.50, cy - r * 0.33);
 
-        // Rótulo central "mA"
-        ctx.fillStyle = PALETTE.slate500;
-        ctx.font = `700 ${compact ? Math.max(7.5, Math.round(r * 0.27)) : Math.max(9, Math.round(r * 0.23))}px ${FONT_SANS}`;
-        ctx.fillText('mA', cx, cy + r * 0.42);
+        // Rótulo central "mA" ampliado para leitura do fundo da sala
+        ctx.fillStyle = PALETTE.slate700;
+        ctx.font = `700 ${compact ? Math.max(10, Math.round(r * 0.32)) : Math.max(11.5, Math.round(r * 0.28))}px ${FONT_SANS}`;
+        ctx.fillText('mA', cx, cy + r * 0.44);
 
         // Ponteiro amortecido com indicação explícita de saturação acima de ±15 mA
         const galvSat = Math.abs(state.current) > PHYS.galvFullScale;
@@ -4988,8 +5823,8 @@
         const pivotY = cy + r * 0.16;
         const needleLen = r * 0.82;
 
-        ctx.strokeStyle = galvSat ? '#B91C1C' : PALETTE.gold;
-        ctx.lineWidth = compact ? 2.1 : 2.6;
+        ctx.strokeStyle = galvSat ? PALETTE.satStroke : PALETTE.needle;
+        ctx.lineWidth = compact ? 2.2 : 2.8;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(cx - Math.cos(needleAng) * 4, pivotY - Math.sin(needleAng) * 4);
@@ -4997,44 +5832,44 @@
         ctx.stroke();
 
         // Pivô
-        ctx.fillStyle = PALETTE.navy;
+        ctx.fillStyle = PALETTE.ink;
         ctx.beginPath();
         ctx.arc(cx, pivotY, compact ? 3.2 : 4.2, 0, Math.PI * 2);
         ctx.fill();
 
         // Selo discreto SAT quando |I| ultrapassa o fundo de escala (±15 mA)
         if (galvSat) {
-          const satW = compact ? 24 : 30;
-          const satH = compact ? 12 : 14;
-          const satX = cx + r * 0.48;
-          const satY = cy - r * 1.02;
+          const satW = compact ? 28 : 34;
+          const satH = compact ? 14 : 16;
+          const satX = cx + r * 0.44;
+          const satY = cy - r * 1.06;
           drawRoundedRect(ctx, satX, satY, satW, satH, 4);
-          ctx.fillStyle = '#FEF2F2';
+          ctx.fillStyle = PALETTE.satBg;
           ctx.fill();
-          ctx.strokeStyle = '#FCA5A5';
+          ctx.strokeStyle = PALETTE.satBorder;
           ctx.lineWidth = 1.1;
           ctx.stroke();
-          ctx.fillStyle = '#B91C1C';
-          ctx.font = `800 ${compact ? 7.5 : 8.5}px ${FONT_SANS}`;
+          ctx.fillStyle = PALETTE.satText;
+          ctx.font = `800 ${compact ? 9 : 10}px ${FONT_SANS}`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText('SAT', satX + satW * 0.5, satY + satH * 0.5 + 0.3);
         }
 
         // Legenda abaixo do galvanômetro
-        ctx.fillStyle = PALETTE.navy;
-        ctx.font = `700 ${compact ? 10 : Math.max(11, Math.round(r * 0.30))}px ${FONT_SANS}`;
+        ctx.fillStyle = PALETTE.ink;
+        ctx.font = `700 ${compact ? 11 : Math.max(12, Math.round(r * 0.32))}px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('Galvanômetro', cx, cy + r + (compact ? 11 : 14));
+        ctx.fillText('Galvanômetro', cx, cy + r + (compact ? 13 : 16));
         ctx.restore();
       }
 
       function drawResistor(ctx, cx, cy, halfW, compact) {
         ctx.save();
 
-        // Fundo branco atrás do componente para abrir o fio contínuo
-        ctx.fillStyle = '#FFFFFF';
+        // Fundo do card atrás do componente para abrir o fio contínuo
+        ctx.fillStyle = PALETTE.bgCard;
         ctx.fillRect(cx - halfW - 2, cy - 14, halfW * 2 + 4, 28);
 
         if (isOpenCircuit()) {
@@ -5044,7 +5879,7 @@
           const rx = cx + gap;
           const termR = compact ? 3.2 : 4.2;
 
-          ctx.strokeStyle = PALETTE.navy;
+          ctx.strokeStyle = PALETTE.wire;
           ctx.lineWidth = compact ? 2.0 : 2.4;
           ctx.beginPath();
           ctx.moveTo(cx - halfW, cy);
@@ -5056,7 +5891,7 @@
           // Haste aberta inclinada em ~32°
           const armLen = gap * 1.92;
           const armAngle = -0.56;
-          ctx.strokeStyle = PALETTE.copperDark;
+          ctx.strokeStyle = PALETTE.copper;
           ctx.lineWidth = compact ? 2.2 : 2.7;
           ctx.lineCap = 'round';
           ctx.beginPath();
@@ -5065,8 +5900,8 @@
           ctx.stroke();
 
           for (const tx of [lx, rx]) {
-            ctx.fillStyle = '#FFFFFF';
-            ctx.strokeStyle = PALETTE.navy;
+            ctx.fillStyle = PALETTE.instrumentBg;
+            ctx.strokeStyle = PALETTE.wire;
             ctx.lineWidth = compact ? 1.8 : 2.2;
             ctx.beginPath();
             ctx.arc(tx, cy, termR, 0, Math.PI * 2);
@@ -5074,11 +5909,11 @@
             ctx.stroke();
           }
 
-          ctx.fillStyle = PALETTE.copperDark;
-          ctx.font = `700 ${compact ? 10 : 11.5}px ${FONT_SANS}`;
+          ctx.fillStyle = PALETTE.copper;
+          ctx.font = `700 ${compact ? 11 : 12.5}px ${FONT_SANS}`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
-          ctx.fillText('R = ∞ (Aberto)', cx, cy + (compact ? 11 : 14));
+          ctx.fillText('R = ∞ (Aberto)', cx, cy + (compact ? 12 : 15));
           ctx.restore();
           return;
         }
@@ -5104,11 +5939,13 @@
         }
 
         // Zigue-zague clássico do resistor com leve aquecimento visual em cobre/âmbar
-        const rC = Math.round(15 + (194 - 15) * heat);
-        const gC = Math.round(41 + (65 - 41) * heat);
-        const bC = Math.round(74 + (12 - 74) * heat);
+        const cold = PALETTE.resColdRgb;
+        const hot = PALETTE.resHotRgb;
+        const rC = Math.round(cold[0] + (hot[0] - cold[0]) * heat);
+        const gC = Math.round(cold[1] + (hot[1] - cold[1]) * heat);
+        const bC = Math.round(cold[2] + (hot[2] - cold[2]) * heat);
         ctx.strokeStyle = `rgb(${rC}, ${gC}, ${bC})`;
-        ctx.lineWidth = compact ? 2.0 : 2.4;
+        ctx.lineWidth = compact ? 2.0 : 2.5;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
         const peaks = 6;
@@ -5123,11 +5960,11 @@
         ctx.lineTo(cx + halfW, cy);
         ctx.stroke();
 
-        ctx.fillStyle = PALETTE.navy;
-        ctx.font = `700 ${compact ? 10.5 : 12}px ${FONT_SANS}`;
+        ctx.fillStyle = PALETTE.ink;
+        ctx.font = `700 ${compact ? 11 : 12.5}px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillText(`R = ${state.R} Ω`, cx, cy + (compact ? 11 : 14));
+        ctx.fillText(`R = ${state.R} Ω`, cx, cy + (compact ? 12 : 15));
         ctx.restore();
       }
 
@@ -5152,21 +5989,21 @@
         drawSingleLED(ctx, cx, cy + branchH, +1, PALETTE.southBlue, bIntensity, 'LED (+)', 'bottom', compact);
 
         ctx.save();
-        ctx.fillStyle = PALETTE.navy;
-        ctx.font = `700 ${compact ? 9.8 : 11.5}px ${FONT_SANS}`;
+        ctx.fillStyle = PALETTE.ink;
+        ctx.font = `700 ${compact ? 11 : 12.5}px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillText('LEDs em antiparalelo', cx, cy + branchH + (compact ? 23 : 30));
+        ctx.fillText('LEDs em antiparalelo', cx, cy + branchH + (compact ? 25 : 32));
         ctx.restore();
       }
 
       function drawSingleLED(ctx, cx, cy, dir, color, intensity, label, labelPos, compact) {
         const capR = compact ? 9.5 : 12.5;
+        const rgb = color === PALETTE.northRed ? PALETTE.northRedRgb : PALETTE.southBlueRgb;
         ctx.save();
         // Halo luminoso proporcional a |I|
         if (intensity > 0.01) {
           const glowR = (compact ? 12 : 16) + intensity * (compact ? 18 : 26);
-          const rgb = color === PALETTE.northRed ? '200, 62, 55' : '37, 99, 235';
           const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, glowR);
           grad.addColorStop(0, `rgba(${rgb}, ${0.55 + intensity * 0.4})`);
           grad.addColorStop(0.55, `rgba(${rgb}, ${0.22 * intensity})`);
@@ -5178,16 +6015,15 @@
         }
 
         // Encapsulamento translúcido circular do diodo emissor de luz
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = PALETTE.instrumentBg;
         ctx.beginPath();
         ctx.arc(cx, cy, capR, 0, Math.PI * 2);
         ctx.fill();
 
-        const rgb = color === PALETTE.northRed ? '200, 62, 55' : '37, 99, 235';
         ctx.fillStyle = intensity > 0.01
           ? `rgba(${rgb}, ${0.24 + intensity * 0.65})`
-          : 'rgba(226, 232, 240, 0.45)';
-        ctx.strokeStyle = intensity > 0.01 ? color : '#94A3B8';
+          : PALETTE.ledOffFill;
+        ctx.strokeStyle = intensity > 0.01 ? color : PALETTE.ledOffStroke;
         ctx.lineWidth = intensity > 0.01 ? 2.0 : 1.4;
         ctx.beginPath();
         ctx.arc(cx, cy, capR, 0, Math.PI * 2);
@@ -5212,8 +6048,8 @@
         ctx.stroke();
 
         // Rótulo limpo acima (LED superior) ou abaixo (LED inferior) sem cruzar os fios
-        ctx.fillStyle = intensity > 0.05 ? color : PALETTE.slate500;
-        ctx.font = `700 ${compact ? 9 : 10.5}px ${FONT_SANS}`;
+        ctx.fillStyle = intensity > 0.05 ? color : PALETTE.slate700;
+        ctx.font = `700 ${compact ? 11 : 12}px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         const lblGap = compact ? 11.5 : 15.5;
         if (labelPos === 'top') {
@@ -5242,7 +6078,7 @@
         // 1) Polos induzidos nas faces esquerda e direita da bobina
         function drawPoleBadge(x, y, letter, color) {
           ctx.save();
-          ctx.shadowColor = 'rgba(15, 41, 74, 0.22)';
+          ctx.shadowColor = PALETTE.magnetShadow;
           ctx.shadowBlur = 8;
           ctx.fillStyle = color;
           ctx.beginPath();
@@ -5251,14 +6087,14 @@
           ctx.restore();
 
           ctx.save();
-          ctx.strokeStyle = '#FFFFFF';
+          ctx.strokeStyle = PALETTE.badgeRing;
           ctx.lineWidth = compact ? 1.8 : 2.2;
           ctx.beginPath();
           ctx.arc(x, y, badgeR, 0, Math.PI * 2);
           ctx.stroke();
 
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = `800 ${compact ? 11 : 14}px ${FONT_SANS}`;
+          ctx.font = `800 ${compact ? 11.5 : 14}px ${FONT_SANS}`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(letter, x, y + 0.5);
@@ -5269,7 +6105,7 @@
         drawPoleBadge(coilLeft - (compact ? 4 : 6), badgeY, leftPole, leftColor);
         drawPoleBadge(coilRight + (compact ? 4 : 6), badgeY, rightPole, rightColor);
 
-        // 2) Vetor B_ind em dourado (#D49A2A) sobre o centro da bobina
+        // 2) Vetor B_ind em dourado/âmbar sobre o centro da bobina
         // Regra: I < 0 => B_ind aponta para a esquerda (-1); I > 0 => B_ind aponta para a direita (+1)
         const bDir = state.current < 0 ? -1 : 1;
         const bMagFrac = Math.min(1, 0.35 + Math.abs(state.emf) / 140);
@@ -5296,20 +6132,20 @@
           PALETTE.gold
         );
 
-        // Rótulo "B_ind" com subscrito limpo e fundo branco para legibilidade em projetor
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(coilCenter - (compact ? 18 : 22), bY - (compact ? 18 : 23), compact ? 36 : 44, compact ? 13 : 17);
+        // Rótulo "B_ind" com subscrito limpo e fundo do card para legibilidade em ambos os temas
+        ctx.fillStyle = PALETTE.bgCard;
+        ctx.fillRect(coilCenter - (compact ? 20 : 24), bY - (compact ? 19 : 24), compact ? 40 : 48, compact ? 14 : 18);
         ctx.fillStyle = PALETTE.copper;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        ctx.font = `800 ${compact ? 11 : 13.5}px ${FONT_SANS}`;
+        ctx.font = `800 ${compact ? 11.5 : 14}px ${FONT_SANS}`;
         const wB = ctx.measureText('B').width;
-        ctx.font = `800 ${compact ? 8 : 9.5}px ${FONT_SANS}`;
+        ctx.font = `800 ${compact ? 8.5 : 10}px ${FONT_SANS}`;
         const wInd = ctx.measureText('ind').width;
         const startBx = coilCenter - (wB + wInd) * 0.5;
-        ctx.font = `800 ${compact ? 11 : 13.5}px ${FONT_SANS}`;
+        ctx.font = `800 ${compact ? 11.5 : 14}px ${FONT_SANS}`;
         ctx.fillText('B', startBx, bY - (compact ? 6 : 8));
-        ctx.font = `800 ${compact ? 8 : 9.5}px ${FONT_SANS}`;
+        ctx.font = `800 ${compact ? 8.5 : 10}px ${FONT_SANS}`;
         ctx.fillText('ind', startBx + wB + 0.5, bY - (compact ? 4 : 5));
         ctx.restore();
 
@@ -5362,7 +6198,7 @@
 
             // Decomposição tracejada sutil (Fx, Fy) quando ambas as componentes são relevantes
             if (hasBothComp) {
-              ctx.strokeStyle = 'rgba(15, 41, 74, 0.35)';
+              ctx.strokeStyle = PALETTE.forceDecomp;
               ctx.lineWidth = 1.2;
               ctx.setLineDash([3, 3]);
               ctx.beginPath();
@@ -5382,25 +6218,25 @@
 
           const arrowAngle = Math.atan2(fEndY - fStartY, fEndX - fStartX);
           ctx.lineCap = 'round';
-          // Contorno branco sutil para destaque sobre o corpo do ímã no modo 2D
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          // Contorno sutil para destaque sobre o corpo do ímã no modo 2D
+          ctx.strokeStyle = PALETTE.arrowHalo;
           ctx.lineWidth = (compact ? 2.4 : 3.2) + 2.4;
           ctx.beginPath();
           ctx.moveTo(fStartX, fStartY);
           ctx.lineTo(fEndX, fEndY);
           ctx.stroke();
 
-          ctx.strokeStyle = PALETTE.navy;
+          ctx.strokeStyle = PALETTE.ink;
           ctx.lineWidth = compact ? 2.4 : 3.2;
           ctx.beginPath();
           ctx.moveTo(fStartX, fStartY);
           ctx.lineTo(fEndX, fEndY);
           ctx.stroke();
-          drawArrowHead(ctx, fEndX, fEndY, arrowAngle, compact ? 7.5 : 9.5, '#FFFFFF');
-          drawArrowHead(ctx, fEndX, fEndY, arrowAngle, compact ? 6.5 : 8.5, PALETTE.navy);
+          drawArrowHead(ctx, fEndX, fEndY, arrowAngle, compact ? 7.5 : 9.5, PALETTE.arrowHalo);
+          drawArrowHead(ctx, fEndX, fEndY, arrowAngle, compact ? 6.5 : 8.5, PALETTE.ink);
 
-          ctx.font = `800 ${compact ? 10 : 12}px ${FONT_SANS}`;
-          const textW = ctx.measureText(fLabel).width + (compact ? 9 : 12);
+          ctx.font = `800 ${compact ? 11 : 12.5}px ${FONT_SANS}`;
+          const textW = ctx.measureText(fLabel).width + (compact ? 10 : 14);
           // Garante que o rótulo nunca saia dos limites do palco
           const clampedLblX = Math.max(textW * 0.5 + 8, Math.min(layout.stageW - textW * 0.5 - 8, labelX));
           const clampedLblY = Math.max(boxH * 0.5 + 8, Math.min(layout.stageH - boxH * 0.5 - 8, labelY));
@@ -5411,7 +6247,7 @@
           ctx.lineWidth = 1.2;
           ctx.stroke();
 
-          ctx.fillStyle = PALETTE.navy;
+          ctx.fillStyle = PALETTE.ink;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(fLabel, clampedLblX, clampedLblY + 0.3);
@@ -5463,15 +6299,15 @@
         const compact = W < 360 || H < 280;
 
         ctx.clearRect(0, 0, W, H);
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = PALETTE.bgCard;
         ctx.fillRect(0, 0, W, H);
 
         // Dimensões compartilhadas exatamente entre ambos os gráficos (alinhamento vertical 1:1)
-        const padLeft = compact ? 42 : 56;
-        const padRight = compact ? 12 : 20;
-        const padTop = compact ? 17 : 26;
-        const padBottom = compact ? 17 : 26;
-        const gapBetween = compact ? 20 : 34;
+        const padLeft = compact ? 46 : 62;
+        const padRight = compact ? 14 : 22;
+        const padTop = compact ? 20 : 28;
+        const padBottom = compact ? 20 : 28;
+        const gapBetween = compact ? 24 : 36;
 
         const plotW = Math.max(80, W - padLeft - padRight);
         const totalPlotH = Math.max(80, H - padTop - padBottom - gapBetween);
@@ -5569,12 +6405,12 @@
             : (v) => yZero - (Math.max(-maxVal, Math.min(maxVal, v)) / maxVal) * (h * 0.46);
 
           // Fundo sutil do gráfico
-          ctx.fillStyle = '#FCFDFE';
+          ctx.fillStyle = PALETTE.scopePlotBg;
           ctx.fillRect(padLeft, y0, plotW, h);
 
-          // Grade vertical sincronizada (a cada 1,0 s)
+          // Grade vertical sincronizada (a cada 1,0 s) — contraste reforçado para projetor
           ctx.save();
-          ctx.strokeStyle = '#F1F5F9';
+          ctx.strokeStyle = PALETTE.scopeGridV;
           ctx.lineWidth = 1;
           const firstSec = Math.ceil(tStart);
           for (let sec = firstSec; sec <= Math.floor(tEnd); sec++) {
@@ -5585,37 +6421,37 @@
             ctx.stroke();
           }
 
-          // Linhas horizontais
-          ctx.font = `600 ${compact ? 9.5 : 10.5}px ${FONT_SANS}`;
+          // Linhas horizontais e ticks ampliados para leitura do fundo da sala
+          ctx.font = `600 ${compact ? 11 : 12}px ${FONT_SANS}`;
           ctx.textAlign = 'right';
           ctx.textBaseline = 'middle';
 
           for (const tv of ticks) {
             const gy = valToY(tv);
             const isZero = tv === 0;
-            ctx.strokeStyle = isZero ? (zeroStrong ? '#94A3B8' : '#CBD5E1') : '#EEF2F6';
-            ctx.lineWidth = isZero ? (zeroStrong ? 1.6 : 1.2) : 1;
+            ctx.strokeStyle = isZero ? (zeroStrong ? PALETTE.scopeZeroStrong : PALETTE.scopeZeroWeak) : PALETTE.scopeGridH;
+            ctx.lineWidth = isZero ? (zeroStrong ? 1.7 : 1.3) : 1;
             ctx.beginPath();
             ctx.moveTo(padLeft, gy);
             ctx.lineTo(padLeft + plotW, gy);
             ctx.stroke();
 
-            ctx.fillStyle = isZero ? PALETTE.navy : PALETTE.slate500;
+            ctx.fillStyle = isZero ? PALETTE.ink : PALETTE.slate500;
             ctx.fillText(formatTickLabel(tv, isUnipolar), padLeft - (compact ? 5 : 7), gy);
           }
 
           // Borda da área de plotagem (aviso visual sutil se saturado)
-          ctx.strokeStyle = isSaturated ? '#FCA5A5' : PALETTE.borderStrong;
-          ctx.lineWidth = isSaturated ? 1.5 : 1.1;
+          ctx.strokeStyle = isSaturated ? PALETTE.satBorder : PALETTE.borderStrong;
+          ctx.lineWidth = isSaturated ? 1.5 : 1.2;
           ctx.strokeRect(padLeft, y0, plotW, h);
 
           // Título acima do gráfico (suportando subscrito limpo para Φ_B)
-          const titleFontSize = compact ? 10.5 : 12.5;
-          const subFontSize = compact ? 8 : 9;
-          const titleY = y0 - (compact ? 4 : 7);
+          const titleFontSize = compact ? 11.5 : 13.5;
+          const subFontSize = compact ? 8.5 : 9.5;
+          const titleY = y0 - (compact ? 5 : 7);
           ctx.textAlign = 'left';
           ctx.textBaseline = 'alphabetic';
-          ctx.fillStyle = PALETTE.navy;
+          ctx.fillStyle = PALETTE.ink;
           if (titleText.includes('Φ_B')) {
             const prefix = 'Fluxo Magnético Φ';
             ctx.font = `700 ${titleFontSize}px ${FONT_SANS}`;
@@ -5632,24 +6468,24 @@
           }
 
           ctx.textAlign = 'right';
-          ctx.font = `600 ${compact ? 9.5 : 11}px ${FONT_SANS}`;
+          ctx.font = `700 ${compact ? 11 : 12}px ${FONT_SANS}`;
           ctx.fillStyle = PALETTE.slate500;
           ctx.fillText(unitText, padLeft + plotW, titleY);
 
           if (isSaturated) {
             const unitW = ctx.measureText(unitText).width;
-            const badgeW = compact ? 25 : 30;
-            const badgeH = compact ? 12 : 14;
+            const badgeW = compact ? 28 : 34;
+            const badgeH = compact ? 14 : 16;
             const bx = padLeft + plotW - unitW - badgeW - 6;
             const by = titleY - badgeH + 2.5;
             drawRoundedRect(ctx, bx, by, badgeW, badgeH, 3.5);
-            ctx.fillStyle = '#FEF2F2';
+            ctx.fillStyle = PALETTE.satBg;
             ctx.fill();
-            ctx.strokeStyle = '#FCA5A5';
+            ctx.strokeStyle = PALETTE.satBorder;
             ctx.lineWidth = 1;
             ctx.stroke();
-            ctx.fillStyle = '#B91C1C';
-            ctx.font = `800 ${compact ? 8 : 9}px ${FONT_SANS}`;
+            ctx.fillStyle = PALETTE.satText;
+            ctx.font = `800 ${compact ? 9 : 10}px ${FONT_SANS}`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('SAT', bx + badgeW * 0.5, by + badgeH * 0.5 + 0.3);
@@ -5698,7 +6534,7 @@
             if (i === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = 'rgba(15, 41, 74, 0.34)';
+          ctx.strokeStyle = PALETTE.ghostPhi;
           ctx.lineWidth = compact ? 1.6 : 2.0;
           ctx.setLineDash([6, 4]);
           ctx.lineJoin = 'round';
@@ -5717,10 +6553,10 @@
             else ctx.lineTo(x, y);
           }
           const ghostBotColor = chCfg.key === 'power'
-            ? 'rgba(180, 83, 9, 0.42)'
+            ? PALETTE.ghostPow
             : (chCfg.key === 'current'
-              ? 'rgba(30, 58, 95, 0.40)'
-              : 'rgba(180, 120, 20, 0.46)');
+              ? PALETTE.ghostCur
+              : PALETTE.ghostEmf);
           ctx.strokeStyle = ghostBotColor;
           ctx.lineWidth = compact ? 1.6 : 2.0;
           ctx.setLineDash([6, 4]);
@@ -5733,21 +6569,21 @@
         if (state.refTrace) {
           ctx.save();
           const refText = `Ref: ${state.refTrace.label}`;
-          ctx.font = `700 ${compact ? 8.5 : 10}px ${FONT_SANS}`;
+          ctx.font = `700 ${compact ? 10 : 11.5}px ${FONT_SANS}`;
           const tw = ctx.measureText(refText).width;
           const swatchW = 14;
           const pillW = tw + swatchW + 14;
-          const pillH = compact ? 14 : 17;
+          const pillH = compact ? 17 : 20;
           const px = padLeft + plotW - pillW - 5;
           const py = topY0 + 5;
           drawRoundedRect(ctx, px, py, pillW, pillH, 4);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          ctx.fillStyle = PALETTE.refPillBg;
           ctx.fill();
-          ctx.strokeStyle = '#CBD5E1';
+          ctx.strokeStyle = PALETTE.borderStrong;
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          ctx.strokeStyle = 'rgba(15, 41, 74, 0.55)';
+          ctx.strokeStyle = PALETTE.refSwatch;
           ctx.lineWidth = 1.6;
           ctx.setLineDash([4, 2.5]);
           ctx.beginPath();
@@ -5765,7 +6601,7 @@
 
         // Desenha curvas sincronizadas se houver amostras
         if (visible.length >= 2) {
-          // 1) Área e curva de Φ_B(t) em azul-marinho (#0F294A)
+          // 1) Área e curva de Φ_B(t)
           ctx.save();
           ctx.beginPath();
           ctx.rect(padLeft, topY0, plotW, topH);
@@ -5778,7 +6614,7 @@
           }
           ctx.lineTo(timeToX(visible[visible.length - 1].t), topFrame.yMid);
           ctx.closePath();
-          ctx.fillStyle = 'rgba(15, 41, 74, 0.10)';
+          ctx.fillStyle = PALETTE.phiFill;
           ctx.fill();
 
           ctx.beginPath();
@@ -5788,13 +6624,13 @@
             if (i === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = PALETTE.navy;
-          ctx.lineWidth = compact ? 2.0 : 2.5;
+          ctx.strokeStyle = PALETTE.phiCurve;
+          ctx.lineWidth = compact ? 2.1 : 2.6;
           ctx.lineJoin = 'round';
           ctx.stroke();
 
           if (phiSaturated) {
-            ctx.strokeStyle = '#DC2626';
+            ctx.strokeStyle = PALETTE.satStroke;
             ctx.lineWidth = compact ? 2.6 : 3.2;
             for (let i = 1; i < visible.length; i++) {
               if (Math.abs(visible[i].phi) > phiMax || Math.abs(visible[i - 1].phi) > phiMax) {
@@ -5807,9 +6643,9 @@
           }
 
           const lastTop = visible[visible.length - 1];
-          ctx.fillStyle = Math.abs(lastTop.phi) > phiMax ? '#DC2626' : PALETTE.navy;
+          ctx.fillStyle = Math.abs(lastTop.phi) > phiMax ? PALETTE.satStroke : PALETTE.phiCurve;
           ctx.beginPath();
-          ctx.arc(timeToX(lastTop.t), topFrame.valToY(lastTop.phi), compact ? 3.0 : 3.8, 0, Math.PI * 2);
+          ctx.arc(timeToX(lastTop.t), topFrame.valToY(lastTop.phi), compact ? 3.2 : 4.0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
@@ -5828,7 +6664,7 @@
             }
             ctx.lineTo(timeToX(visible[visible.length - 1].t), botFrame.yMid);
             ctx.closePath();
-            ctx.fillStyle = 'rgba(180, 83, 9, 0.16)';
+            ctx.fillStyle = PALETTE.powFill;
             ctx.fill();
           } else {
             // ε(t) ou I(t): preenchimento negativo (LED Vermelho) e positivo (LED Azul)
@@ -5843,7 +6679,7 @@
             }
             ctx.lineTo(timeToX(visible[visible.length - 1].t), botFrame.yMid);
             ctx.closePath();
-            ctx.fillStyle = 'rgba(200, 62, 55, 0.15)';
+            ctx.fillStyle = `rgba(${PALETTE.northRedRgb}, 0.16)`;
             ctx.fill();
             ctx.restore();
 
@@ -5858,12 +6694,12 @@
             }
             ctx.lineTo(timeToX(visible[visible.length - 1].t), botFrame.yMid);
             ctx.closePath();
-            ctx.fillStyle = 'rgba(37, 99, 235, 0.15)';
+            ctx.fillStyle = `rgba(${PALETTE.southBlueRgb}, 0.16)`;
             ctx.fill();
             ctx.restore();
           }
 
-          // Linha principal do canal inferior
+          // Linha principal do canal inferior (contorno sutil em ε(t) para projetor lavado)
           ctx.beginPath();
           for (let i = 0; i < visible.length; i++) {
             const x = timeToX(visible[i].t);
@@ -5871,16 +6707,24 @@
             if (i === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = chCfg.key === 'power'
-            ? PALETTE.copper
-            : (chCfg.key === 'current' ? PALETTE.navy : PALETTE.gold);
-          ctx.lineWidth = compact ? 2.1 : 2.6;
           ctx.lineJoin = 'round';
-          ctx.stroke();
+          ctx.lineCap = 'round';
+          if (chCfg.key === 'emf') {
+            ctx.strokeStyle = PALETTE.emfHalo;
+            ctx.lineWidth = compact ? 4.2 : 5.0;
+            ctx.stroke();
+            ctx.strokeStyle = PALETTE.emfCurve;
+            ctx.lineWidth = compact ? 2.4 : 2.9;
+            ctx.stroke();
+          } else {
+            ctx.strokeStyle = chCfg.key === 'power' ? PALETTE.powCurve : PALETTE.curCurve;
+            ctx.lineWidth = compact ? 2.2 : 2.7;
+            ctx.stroke();
+          }
 
           // Realce em vermelho nos trechos saturados
           if (botSaturated) {
-            ctx.strokeStyle = '#DC2626';
+            ctx.strokeStyle = PALETTE.satStroke;
             ctx.lineWidth = compact ? 2.8 : 3.4;
             for (let i = 1; i < visible.length; i++) {
               if (Math.abs(getBotVal(visible[i])) > botMax || Math.abs(getBotVal(visible[i - 1])) > botMax) {
@@ -5896,26 +6740,26 @@
           const lastBotVal = getBotVal(lastBot);
           let dotColor;
           if (Math.abs(lastBotVal) > botMax) {
-            dotColor = '#DC2626';
+            dotColor = PALETTE.satStroke;
           } else if (chCfg.key === 'power') {
-            dotColor = PALETTE.copper;
+            dotColor = PALETTE.powCurve;
           } else {
             const thr = chCfg.key === 'current' ? PHYS.curThreshold : PHYS.emfThreshold;
-            const neutral = chCfg.key === 'current' ? PALETTE.navy : PALETTE.gold;
+            const neutral = chCfg.key === 'current' ? PALETTE.curCurve : PALETTE.emfCurve;
             dotColor = Math.abs(lastBotVal) < thr
               ? neutral
               : (lastBotVal < 0 ? PALETTE.northRed : PALETTE.southBlue);
           }
           ctx.fillStyle = dotColor;
           ctx.beginPath();
-          ctx.arc(timeToX(lastBot.t), botFrame.valToY(lastBotVal), compact ? 3.2 : 4.0, 0, Math.PI * 2);
+          ctx.arc(timeToX(lastBot.t), botFrame.valToY(lastBotVal), compact ? 3.4 : 4.2, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
 
         // Eixo inferior de tempo relativo (0 s até -8 s)
         ctx.save();
-        ctx.font = `600 ${compact ? 9.5 : 10.5}px ${FONT_SANS}`;
+        ctx.font = `600 ${compact ? 11 : 12}px ${FONT_SANS}`;
         ctx.fillStyle = PALETTE.slate500;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
@@ -5923,11 +6767,11 @@
           const tx = padLeft + ((PHYS.scopeWindow - dtSec) / PHYS.scopeWindow) * plotW;
           ctx.textAlign = dtSec === 0 ? 'right' : 'center';
           const label = dtSec === 0 ? 'Agora' : `−${dtSec} s`;
-          ctx.fillText(label, tx, botY0 + botH + (compact ? 3.5 : 5));
+          ctx.fillText(label, tx, botY0 + botH + (compact ? 4 : 5));
         }
         ctx.restore();
 
-        // Cursor vertical sincronizado ao passar o mouse sobre o osciloscópio
+        // Cursor vertical sincronizado (mouse ou toque via Pointer Events)
         if (
           state.scopeHoverX !== null &&
           state.scopeHoverX >= padLeft &&
@@ -5951,8 +6795,8 @@
             const cyBot = botFrame.valToY(botVal);
 
             ctx.save();
-            ctx.strokeStyle = 'rgba(15, 41, 74, 0.42)';
-            ctx.lineWidth = 1.2;
+            ctx.strokeStyle = PALETTE.crosshair;
+            ctx.lineWidth = 1.25;
             ctx.setLineDash([4, 4]);
             ctx.beginPath();
             ctx.moveTo(cx, topY0);
@@ -5962,28 +6806,30 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            ctx.fillStyle = PALETTE.navy;
+            ctx.fillStyle = PALETTE.phiCurve;
             ctx.beginPath();
             ctx.arc(cx, cyTop, 4.5, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = chCfg.key === 'current' ? PALETTE.navy : PALETTE.copper;
+            ctx.fillStyle = chCfg.key === 'current'
+              ? PALETTE.curCurve
+              : (chCfg.key === 'power' ? PALETTE.powCurve : PALETTE.emfCurve);
             ctx.beginPath();
             ctx.arc(cx, cyBot, 4.5, 0, Math.PI * 2);
             ctx.fill();
 
             // Etiquetas compactas de inspeção
             const drawInspectorTag = (yPos, text) => {
-              ctx.font = `700 11px ${FONT_SANS}`;
-              const tw = ctx.measureText(text).width + 10;
+              ctx.font = `700 12px ${FONT_SANS}`;
+              const tw = ctx.measureText(text).width + 12;
               const bx = cx + tw + 14 > padLeft + plotW ? cx - tw - 8 : cx + 8;
-              drawRoundedRect(ctx, bx, yPos - 10, tw, 19, 4);
-              ctx.fillStyle = 'rgba(15, 41, 74, 0.92)';
+              drawRoundedRect(ctx, bx, yPos - 10.5, tw, 21, 4);
+              ctx.fillStyle = PALETTE.inspectorBg;
               ctx.fill();
-              ctx.fillStyle = '#FFFFFF';
+              ctx.fillStyle = PALETTE.inspectorText;
               ctx.textAlign = 'left';
               ctx.textBaseline = 'middle';
-              ctx.fillText(text, bx + 5, yPos);
+              ctx.fillText(text, bx + 6, yPos);
             };
 
             const botLabel = chCfg.key === 'power'
@@ -6094,21 +6940,74 @@
         updateStageCursor();
       });
 
-      // Garante bloqueio total de rolagem/pull-to-refresh exclusivamente ao tocar/arrastar sobre o palco
+      // Bloqueia rolagem/pull-to-refresh APENAS quando o toque acertar o ímã (deixa rolagem livre fora dele)
+      let activeTouchOnMagnet = false;
       el.stageCanvas.addEventListener('touchstart', (e) => {
-        e.preventDefault();
+        const touch = e.touches && e.touches[0];
+        if (!touch) {
+          activeTouchOnMagnet = false;
+          return;
+        }
+        const rect = el.stageCanvas.getBoundingClientRect();
+        const px = touch.clientX - rect.left;
+        const py = touch.clientY - rect.top;
+        activeTouchOnMagnet = hitTestMagnet(px, py, true);
+        if (activeTouchOnMagnet) {
+          e.preventDefault();
+        }
       }, { passive: false });
       el.stageCanvas.addEventListener('touchmove', (e) => {
-        e.preventDefault();
+        if (state.isDragging || activeTouchOnMagnet) {
+          e.preventDefault();
+        }
       }, { passive: false });
+      el.stageCanvas.addEventListener('touchend', () => {
+        activeTouchOnMagnet = false;
+      });
+      el.stageCanvas.addEventListener('touchcancel', () => {
+        activeTouchOnMagnet = false;
+      });
 
-      // Crosshair sincronizado no osciloscópio
-      el.scopeCanvas.addEventListener('mousemove', (e) => {
+      // Crosshair sincronizado no osciloscópio via Pointer Events (mouse, caneta e toque no celular)
+      el.scopeCanvas.addEventListener('pointerdown', (e) => {
         const rect = el.scopeCanvas.getBoundingClientRect();
         state.scopeHoverX = e.clientX - rect.left;
+        if (e.pointerType !== 'mouse') {
+          state.scopePointerId = e.pointerId;
+          try {
+            el.scopeCanvas.setPointerCapture(e.pointerId);
+          } catch (_) {
+            // Ponteiro sintético sem captura ativa
+          }
+        }
       });
-      el.scopeCanvas.addEventListener('mouseleave', () => {
-        state.scopeHoverX = null;
+      el.scopeCanvas.addEventListener('pointermove', (e) => {
+        const rect = el.scopeCanvas.getBoundingClientRect();
+        if (e.pointerType === 'mouse' || e.pointerId === state.scopePointerId) {
+          state.scopeHoverX = e.clientX - rect.left;
+        }
+      });
+      function endScopePointer(e) {
+        if (e.pointerId === state.scopePointerId) {
+          state.scopePointerId = null;
+          try {
+            el.scopeCanvas.releasePointerCapture(e.pointerId);
+          } catch (_) {
+            // Já liberado
+          }
+        }
+      }
+      el.scopeCanvas.addEventListener('pointerup', endScopePointer);
+      el.scopeCanvas.addEventListener('pointercancel', endScopePointer);
+      el.scopeCanvas.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') {
+          state.scopeHoverX = null;
+        }
+      });
+      document.addEventListener('pointerdown', (e) => {
+        if (state.scopeHoverX !== null && e.target !== el.scopeCanvas) {
+          state.scopeHoverX = null;
+        }
       });
 
       // Botões e controles inferiores (blur() garante que Espaço sempre controle a pausa)
@@ -6178,7 +7077,7 @@
         el.btnPause.blur();
       });
 
-      el.btnClearScope.addEventListener('click', () => {
+      function clearScopeWithBaseline() {
         clearScope();
         const isAtRest =
           state.mode === 'manual' &&
@@ -6192,7 +7091,30 @@
           // Em movimento, inicia do ponto instantâneo real sem injetar 0,4 s artificial com ε = 0
           state.samples.push({ t: 0, phi: state.phiB, emf: state.emf, current: state.current, power: state.powerElUW });
         }
+      }
+
+      el.btnClearScope.addEventListener('click', () => {
+        clearScopeWithBaseline();
         el.btnClearScope.blur();
+      });
+
+      el.btnTheme.addEventListener('click', () => {
+        toggleTheme();
+        el.btnTheme.blur();
+      });
+
+      el.btnHelp.addEventListener('click', () => {
+        setHelpModalOpen(!state.helpOpen);
+        el.btnHelp.blur();
+      });
+
+      el.btnHelpClose.addEventListener('click', () => {
+        setHelpModalOpen(false);
+        el.btnHelpClose.blur();
+      });
+
+      el.helpBackdrop.addEventListener('click', () => {
+        setHelpModalOpen(false);
       });
 
       el.btnReset.addEventListener('click', () => {
@@ -6937,23 +7859,85 @@
         el.btnFullscreen.textContent = document.fullscreenElement ? 'Sair da Tela Cheia' : 'Tela Cheia';
       });
 
-      // Atalhos de teclado do apresentador
+      function isTypingTarget(target) {
+        if (!target) return false;
+        const tag = target.tagName ? target.tagName.toUpperCase() : '';
+        return tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || Boolean(target.isContentEditable);
+      }
+
+      function nudgeMagnetByKey(dx, dy) {
+        if (dy !== 0 && state.lockAxis) return false;
+        if (state.mode !== 'manual') {
+          state.targetX = state.magX;
+          state.targetY = state.magY;
+          setMode('manual');
+        }
+        if (state.paused) {
+          setPaused(false);
+        }
+        const safe = clampMagnetPosition(state.targetX + dx, state.targetY + dy, state.magX, state.magY);
+        state.targetX = safe.x;
+        state.targetY = safe.y;
+        return true;
+      }
+
+      // Atalhos de teclado completos (ignorados em input/select ou com Ctrl/Meta/Alt)
       document.addEventListener('keydown', (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (e.code === 'Escape') {
+          if (state.helpOpen) {
+            setHelpModalOpen(false);
+          } else if (state.poe.drawerOpen) {
+            setPoeDrawerOpen(false);
+          } else if (state.energyOpen) {
+            setEnergyOpen(false);
+          }
+          return;
+        }
+
+        if (isTypingTarget(e.target)) return;
+
+        if (e.key === '?') {
+          e.preventDefault();
+          if (!e.repeat) setHelpModalOpen(!state.helpOpen);
+          return;
+        }
+
         if (e.code === 'Space') {
           e.preventDefault();
           if (!e.repeat) setPaused(!state.paused);
           return;
         }
+
+        // Setas movem o ímã sem mouse (Shift para passo maior; ↑/↓ somente com eixo destravado)
+        const stepCm = e.shiftKey ? 2.4 : 0.8;
+        if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          nudgeMagnetByKey(-stepCm, 0);
+          return;
+        }
+        if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          nudgeMagnetByKey(stepCm, 0);
+          return;
+        }
+        if (e.code === 'ArrowUp') {
+          e.preventDefault();
+          nudgeMagnetByKey(0, stepCm);
+          return;
+        }
+        if (e.code === 'ArrowDown') {
+          e.preventDefault();
+          nudgeMagnetByKey(0, -stepCm);
+          return;
+        }
+
         if (e.repeat) return;
 
         switch (e.code) {
-          case 'Escape':
-            if (state.poe.drawerOpen) {
-              setPoeDrawerOpen(false);
-            } else if (state.energyOpen) {
-              setEnergyOpen(false);
-            }
+          case 'KeyT':
+            toggleTheme();
             break;
           case 'KeyF':
             triggerFlipPoles();
@@ -6966,6 +7950,21 @@
             break;
           case 'KeyM':
             toggleScopeReference();
+            break;
+          case 'KeyC':
+            clearScopeWithBaseline();
+            break;
+          case 'KeyB':
+            toggleLayer('field');
+            break;
+          case 'KeyI':
+            toggleLayer('current');
+            break;
+          case 'KeyX':
+            toggleLayer('lock');
+            break;
+          case 'KeyD':
+            cycleResistance();
             break;
           case 'KeyR':
             resetSimulation();
@@ -7014,6 +8013,7 @@
         setTimeout(resizeCanvases, 180);
       });
       resizeCanvases();
+      loadTheme();
       loadPoeProgress();
       syncPoeProgressUI();
       resetSimulation();
@@ -7021,11 +8021,12 @@
       // Hook não intrusivo para validação automatizada em Node.js (inativo no uso normal)
       if (typeof window !== 'undefined' && window.__FARADAY_TEST_HOOK__) {
         window.__FARADAY_TEST_HOOK__({
-          PHYS, state, computeFluxAndDerivatives, updateDerivedPhysics, stepPhysics,
-          setTurns, setResistance, setMode, startDidacticPulse, startMagneticBrake,
+          PHYS, PALETTE, THEME_PALETTES, state, computeFluxAndDerivatives, updateDerivedPhysics, stepPhysics,
+          setTurns, setResistance, cycleResistance, setMode, startDidacticPulse, startMagneticBrake,
           triggerFlipPoles, toggleLayer, toggleScopeReference, pinScopeReference,
-          clearScopeReference, clearScope, resetSimulation, renderStage, renderScope,
+          clearScopeReference, clearScope, clearScopeWithBaseline, resetSimulation, renderStage, renderScope,
           updateHeaderReadouts, updateLenzBadge, updateEnergyReadouts, updateBrakeReadouts,
+          setTheme, toggleTheme, setHelpModalOpen, nudgeMagnetByKey,
           POE_CHALLENGES, setPoeDrawerOpen, startPoeMission, stopPoeMission,
           demonstratePoeChallenge, resetPoeProgress, evaluatePoeMission
         });
