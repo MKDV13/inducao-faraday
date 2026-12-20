@@ -460,6 +460,251 @@
       border-color: var(--navy);
     }
 
+    .btn-scope-ref {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ref-swatch {
+      width: 10px;
+      height: 0;
+      border-top: 2px dashed currentColor;
+      opacity: 0.78;
+      flex-shrink: 0;
+    }
+
+    .btn-scope-ref.active {
+      background: var(--navy-tint);
+      color: var(--navy);
+      border: 1.5px dashed var(--navy);
+      font-weight: 700;
+    }
+
+    .btn-scope-ref.active .ref-swatch {
+      border-top-color: var(--copper);
+      opacity: 1;
+    }
+
+    /* Sub-barra discreta do osciloscópio: canal inferior + leitura de área/carga */
+    .scope-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px clamp(10px, 0.9vw, 14px);
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .scope-channel-seg {
+      flex-shrink: 0;
+    }
+
+    .scope-channel-seg .btn-ctrl {
+      font-family: var(--font-mono);
+      font-size: clamp(10.5px, 0.7vw, 11.5px);
+      font-weight: 700;
+      padding: 2px 7px;
+      line-height: 1.25;
+    }
+
+    .scope-pulse-metrics {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(9.5px, 0.66vw, 11px);
+      font-weight: 600;
+      color: var(--text-subtle);
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .scope-pulse-metrics.has-data {
+      color: var(--navy);
+      border-color: var(--gold-border);
+      background: #FFFDF5;
+    }
+
+    .scope-metric-val {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .scope-metric-sep {
+      color: var(--border-strong);
+    }
+
+    /* Pill / popover discreto de Balanço Energético no palco */
+    .energy-widget {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .btn-energy-pill {
+      pointer-events: auto;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(248, 250, 252, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(10.5px, 0.72vw, 12px);
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.06);
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-energy-pill:hover {
+      background: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-energy-pill.active {
+      background: #FFFFFF;
+      border-color: var(--gold);
+      box-shadow: 0 2px 10px rgba(212, 154, 42, 0.22);
+    }
+
+    .energy-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--copper);
+      opacity: 0.55;
+      flex-shrink: 0;
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .energy-popover {
+      pointer-events: auto;
+      width: 232px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: 0 8px 22px rgba(15, 41, 74, 0.13);
+      padding: 9px 11px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .energy-popover.open {
+      display: flex;
+    }
+
+    .energy-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+
+    .energy-eq-badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--gold-soft);
+      color: #92400E;
+      border: 1px solid var(--gold-border);
+    }
+
+    .energy-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .energy-row-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .energy-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .energy-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .energy-bar-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .energy-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.06s linear;
+    }
+
+    .energy-bar-fill.mec {
+      background: var(--navy);
+    }
+
+    .energy-bar-fill.el {
+      background: var(--copper);
+    }
+
+    .energy-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 1px 0;
+    }
+
+    .energy-foot {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 9.5px;
+      color: var(--text-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .scope-canvas-wrap {
       flex: 1;
       min-height: 0;
@@ -720,6 +965,8 @@
     @media (max-width: 1480px) {
       .scope-sync-word { display: none; }
       #btnPause .kb-hint { display: none; }
+      #btnScopeRef .kb-hint { display: none; }
+      .energy-pill-prefix { display: none; }
     }
 
     @media (max-width: 1280px) {
@@ -872,8 +1119,33 @@
 
       .scope-card {
         width: 100%;
-        height: 228px;
+        height: 264px;
         flex: 0 0 auto;
+      }
+
+      .scope-subbar {
+        padding: 4px 8px;
+        gap: 4px;
+      }
+
+      .scope-pulse-metrics {
+        font-size: 9.5px;
+        padding: 2px 5px;
+      }
+
+      .energy-widget {
+        top: 6px;
+        right: 8px;
+      }
+
+      .btn-energy-pill {
+        font-size: 10px;
+        padding: 3px 6px;
+      }
+
+      .energy-popover {
+        width: 210px;
+        padding: 8px 9px;
       }
 
       .scope-header {
@@ -1047,11 +1319,36 @@
         flex: 0 0 auto;
       }
 
-      .stage-card,
-      .scope-card {
+      .scope-card,
+      .stage-card {
         width: 100%;
         height: clamp(245px, 75dvh, 340px);
         min-height: 245px;
+      }
+
+      .scope-subbar {
+        padding: 3px 8px;
+        gap: 4px;
+      }
+
+      .scope-pulse-metrics {
+        font-size: 9px;
+        padding: 1px 5px;
+      }
+
+      .energy-widget {
+        top: 6px;
+        right: 8px;
+      }
+
+      .btn-energy-pill {
+        font-size: 9.5px;
+        padding: 2px 6px;
+      }
+
+      .energy-popover {
+        width: 204px;
+        padding: 7px 8px;
       }
 
       .stage-hint {
@@ -1187,6 +1484,47 @@
           <span class="lenz-tag">Lei de Lenz</span>
           <span id="lenzBadgeText">Ímã parado → Fluxo constante → Corrente nula</span>
         </div>
+
+        <div class="energy-widget" id="energyWidget">
+          <button type="button" class="btn-energy-pill" id="btnEnergyToggle" aria-expanded="false" aria-controls="energyPopover" title="Mostrar/ocultar balanço energético (P_mec vs P_el)">
+            <span class="energy-dot" id="energyDot"></span>
+            <span class="energy-pill-prefix">E:</span>
+            <span id="energyPillVal">0,0 μJ</span>
+          </button>
+          <div class="energy-popover" id="energyPopover" role="region" aria-label="Balanço energético em tempo real">
+            <div class="energy-pop-head">
+              <span>Balanço Energético</span>
+              <span class="energy-eq-badge" id="energyCheckBadge">P<sub>mec</sub> = P<sub>el</sub></span>
+            </div>
+            <div class="energy-row">
+              <div class="energy-row-line">
+                <span class="energy-label">P<sub>mec</sub> = |F&middot;v|</span>
+                <span class="energy-val" id="valPmec">0,0 μW</span>
+              </div>
+              <div class="energy-bar-track"><div class="energy-bar-fill mec" id="barPmec"></div></div>
+            </div>
+            <div class="energy-row">
+              <div class="energy-row-line">
+                <span class="energy-label">P<sub>el</sub> = I&sup2;&middot;R</span>
+                <span class="energy-val" id="valPel">0,0 μW</span>
+              </div>
+              <div class="energy-bar-track"><div class="energy-bar-fill el" id="barPel"></div></div>
+            </div>
+            <div class="energy-divider"></div>
+            <div class="energy-row-line">
+              <span class="energy-label">W<sub>ext</sub> = &int;P<sub>mec</sub> dt</span>
+              <span class="energy-val" id="valWext">0,0 μJ</span>
+            </div>
+            <div class="energy-row-line">
+              <span class="energy-label">E<sub>Joule</sub> = &int;P<sub>el</sub> dt</span>
+              <span class="energy-val" id="valEjoule">0,0 μJ</span>
+            </div>
+            <div class="energy-foot">
+              <span>|W<sub>ext</sub> &minus; E<sub>Joule</sub>|</span>
+              <span id="valEnergyDiff">0,0%</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Osciloscópio Sincronizado -->
@@ -1198,12 +1536,28 @@
             <span class="sat-badge" id="scopeSatBadge" title="Saturação de escala no osciloscópio" aria-live="polite">SAT</span>
           </div>
           <div class="scope-actions">
+            <button type="button" class="btn-scope btn-scope-ref" id="btnScopeRef" title="Fixar captura atual como referência tracejada (M)">
+              <span class="ref-swatch" aria-hidden="true"></span>
+              <span id="scopeRefLabel">Fixar Ref.</span><span class="kb-hint"> (M)</span>
+            </button>
             <button type="button" class="btn-scope" id="btnScopeScale" title="Alternar escala vertical do osciloscópio (Auto / Fixa)">Auto</button>
-            <button type="button" class="btn-scope btn-scope-step" id="btnScopeStep" title="Alternar degrau da escala fixa (100 / 250 / 500 / 1000 / 2000 mV)" hidden>&plusmn;500 mV</button>
+            <button type="button" class="btn-scope btn-scope-step" id="btnScopeStep" title="Alternar degrau da escala fixa" hidden>&plusmn;500 mV</button>
             <button type="button" class="btn-scope" id="btnPause" title="Pausar ou congelar gráficos (Espaço)">Pausar<span class="kb-hint"> (Espaço)</span></button>
-            <button type="button" class="btn-scope" id="btnClearScope" title="Limpar histórico dos gráficos">
+            <button type="button" class="btn-scope" id="btnClearScope" title="Limpar histórico dos gráficos e referência">
               Limpar
             </button>
+          </div>
+        </div>
+        <div class="scope-subbar">
+          <div class="seg-group scope-channel-seg" id="scopeChannelButtons" role="group" aria-label="Canal inferior do osciloscópio">
+            <button type="button" class="btn-ctrl active" data-channel="emf">&epsilon;(t)</button>
+            <button type="button" class="btn-ctrl" data-channel="current">I(t)</button>
+            <button type="button" class="btn-ctrl" data-channel="power">P(t)</button>
+          </div>
+          <div class="scope-pulse-metrics" id="pulseMetrics" title="Integrais acumuladas no Pulso Didático: |ΔΦ_B| e carga q = ∫|I| dt = N·|ΔΦ_B|/R">
+            <span>|&Delta;&Phi;<sub>B</sub>|: <span class="scope-metric-val" id="valPulseDPhi">0,00 mWb</span></span>
+            <span class="scope-metric-sep">&middot;</span>
+            <span>q: <span class="scope-metric-val" id="valPulseQ">0,00 mC</span></span>
           </div>
         </div>
         <div class="scope-canvas-wrap" id="scopeWrap">
@@ -1282,6 +1636,7 @@
         <span class="shortcut-item"><kbd>L</kbd> Lei de Lenz</span>
         <span class="shortcut-item"><kbd>1</kbd><kbd>2</kbd><kbd>4</kbd><kbd>8</kbd> Espiras</span>
         <span class="shortcut-item"><kbd>P</kbd> Pulso Didático</span>
+        <span class="shortcut-item"><kbd>M</kbd> Fixar Ref.</span>
         <span class="shortcut-item"><kbd>R</kbd> Resetar</span>
       </div>
     </footer>
@@ -1309,14 +1664,20 @@
         maxDragY: 4.6,        // Limite vertical superior quando eixo está destravado (permite passar acima de R_c)
         wireClearanceCm: 0.24,// Folga geométrica entre o corpo do ímã e os fios de cobre da bobina/terminais (cm)
         forceToMilliNewton: 0.1, // Conversão: (1 mA)·(1 mWb/cm) = 10⁻³ A · 10⁻¹ Wb/m = 10⁻⁴ N = 0,1 mN
+        powerToMicroWatt: 10.0,  // Conversão: 1 mN · cm/s = 10⁻³ N · 10⁻² m/s = 10⁻⁵ W = 10 μW = 0,01 mW
         forceThreshold: 0.25, // Limiar mínimo de força (mN) para exibir vetor na camada Lei de Lenz
         emfThreshold: 4.5,    // Limiar mínimo de fem (mV) para indicar corrente/polos visíveis
         curThreshold: 0.14,   // Limiar mínimo de corrente (mA) para indicadores visuais
         scopeWindow: 8.0,     // Janela deslizante do osciloscópio (segundos)
         scopePhiMax: 12.0,    // Fundo de escala fixo de Φ_B (±12 mWb)
         scopeEmfMax: 500.0,   // Fundo de escala fixo padrão de ε (±500 mV)
-        emfScaleSteps: [100, 250, 500, 1000, 2000], // Degraus didáticos para ε (mV)
-        phiScaleSteps: [2, 5, 12, 20],              // Degraus didáticos compatíveis para Φ_B (mWb)
+        emfScaleSteps: [100, 250, 500, 1000, 2000],              // Degraus didáticos para ε (mV)
+        curScaleSteps: [1, 2, 5, 10, 20, 40],                    // Degraus didáticos para I (mA)
+        powerScaleSteps: [50, 100, 250, 500, 1000, 2500, 5000, 10000, 20000], // Degraus didáticos para P (μW)
+        phiScaleSteps: [2, 5, 12, 20],                           // Degraus didáticos compatíveis para Φ_B (mWb)
+        resHeatMinUW: 12.0,   // Limiar mínimo de dissipação (μW) para brilho térmico do resistor
+        resHeatKneeUW: 120.0, // Joelho logarítmico do brilho térmico (μW)
+        resHeatRefUW: 5500.0, // Potência de referência para brilho térmico pleno (μW)
         galvFullScale: 15.0,  // Fundo de escala do galvanômetro analógico (±15 mA)
         ledLogKnee: 2.0,      // Corrente de joelho (mA) da curva log1p dos LEDs
         ledLogRef: 140.0      // Referência (mA) em que o brilho log1p dos LEDs atinge 100%
@@ -1352,8 +1713,12 @@
         lockAxis: true,
         paused: false,
         scopeScaleMode: 'auto',  // 'auto' | 'fixed'
-        scopeScaleIndex: 2,      // Índice em PHYS.emfScaleSteps (2 => ±500 mV)
+        scopeChannel: 'emf',     // 'emf' | 'current' | 'power'
+        scopeScaleIndex: 2,      // Índice em PHYS.emfScaleSteps (mantido por compatibilidade)
+        scopeScaleIndexByChannel: { emf: 2, current: 3, power: 4 }, // ±500 mV, ±10 mA, 1000 μW
         lastAutoEmfStep: 100,    // Último degrau usado no modo Auto (para transição suave para Fixa)
+        lastAutoStepByChannel: { emf: 100, current: 1, power: 50 },
+        energyOpen: false,       // Popover do balanço energético aberto/recolhido
 
         // Cinemática do ímã (cm, radianos e respectivas velocidades)
         magX: PHYS.startX,
@@ -1386,6 +1751,33 @@
         current: 0,
         forceX: 0,               // Força axial sobre o ímã (mN)
         forceY: 0,               // Força transversal sobre o ímã (mN)
+        powerForceUW: 0,         // Potência translacional |Fx·vx + Fy·vy| convertida para μW
+        powerMechUW: 0,          // Potência mecânica total (inclui torque ω·τ ao girar polos), em μW
+        powerElUW: 0,            // Potência elétrica dissipada P_el = I²·R, em μW (≡ mV·mA)
+
+        // Energias acumuladas (integração trapezoidal em μJ; 1 μW·s = 1 μJ)
+        energyMechUJ: 0,
+        energyJouleUJ: 0,
+        resistorHeat: 0,         // Intensidade térmica suavizada (0..1) do resistor no circuito
+
+        // Integrais didáticas de área/carga no Pulso Didático (mC = mA·s, mWb)
+        pulseActive: false,
+        pulseStartTime: null,
+        pulseHasData: false,
+        pulseQSigned: 0,         // ∫ I dt (mC)
+        pulseQAbs: 0,            // ∫ |I| dt (mC)
+        pulseFluxPath: 0,        // ∫ |dΦ_B| (mWb)
+        pulseDeltaPhiNet: 0,     // Φ_B(t) − Φ_B(0) (mWb)
+        pulseStartPhi: 0,
+        pulseQFirstHalf: 0,      // Carga da ida (−11,5 → 0 cm), em mC
+        pulseDPhiFirstHalf: 0,   // ΔΦ_B da ida, em mWb
+        pulseFirstHalfSaved: false,
+        pulseN: 4,
+        pulseR: 25,
+        lastPulseCapture: [],    // [{ tRel, phi, emf, current, power }]
+
+        // Traço "Fantasma" comparativo (Fixar Ref. / M)
+        refTrace: null,
 
         // Dinâmica visual de agulha do galvanômetro (oscilador amortecido) e fase de corrente
         needleAngle: 0,
@@ -1400,7 +1792,7 @@
         isHoveringMagnet: false,
         scopeHoverX: null,       // Posição horizontal do cursor sobre o osciloscópio (CSS px)
 
-        // Buffer circular / deslizante do osciloscópio: [{ t, phi, emf }]
+        // Buffer circular / deslizante do osciloscópio: [{ t, phi, emf, current, power }]
         samples: []
       };
 
@@ -1494,6 +1886,15 @@
         const forceFactor = state.N * state.current * PHYS.forceToMilliNewton;
         state.forceX = (forceFactor * deriv.dPhiDx) || 0;
         state.forceY = (forceFactor * deriv.dPhiDy) || 0;
+
+        // Balanço de potência instantâneo em μW (1 mV·mA = 1 μW; 1 mN·cm/s = 10 μW = 0,01 mW):
+        //   P_el  = I² · R                       [(mA)² · Ω = μW]
+        //   P_mec = |10 · (Fx·vx + Fy·vy) + τ·ω| [μW], com τ = N·I·(∂Φ/∂θ)
+        state.powerElUW = (state.current * state.current * state.R) || 0;
+        const transPowerSignedUW = PHYS.powerToMicroWatt * (state.forceX * state.magVx + state.forceY * state.magVy);
+        const torquePowerSignedUW = state.N * state.current * deriv.dPhiDTheta * state.magOmega;
+        state.powerForceUW = Math.abs(transPowerSignedUW) || 0;
+        state.powerMechUW = Math.abs(transPowerSignedUW + torquePowerSignedUW) || 0;
       }
 
       /* ===================================================================
@@ -1587,14 +1988,31 @@
         stageHintText: document.getElementById('stageHintText'),
         lenzBadge: document.getElementById('lenzBadge'),
         lenzBadgeText: document.getElementById('lenzBadgeText'),
+        btnEnergyToggle: document.getElementById('btnEnergyToggle'),
+        energyPopover: document.getElementById('energyPopover'),
+        energyDot: document.getElementById('energyDot'),
+        energyPillVal: document.getElementById('energyPillVal'),
+        valPmec: document.getElementById('valPmec'),
+        valPel: document.getElementById('valPel'),
+        barPmec: document.getElementById('barPmec'),
+        barPel: document.getElementById('barPel'),
+        valWext: document.getElementById('valWext'),
+        valEjoule: document.getElementById('valEjoule'),
+        valEnergyDiff: document.getElementById('valEnergyDiff'),
         scopeWrap: document.getElementById('scopeWrap'),
         scopeCanvas: document.getElementById('scopeCanvas'),
         scopeStatus: document.getElementById('scopeStatus'),
         scopeSatBadge: document.getElementById('scopeSatBadge'),
+        btnScopeRef: document.getElementById('btnScopeRef'),
+        scopeRefLabel: document.getElementById('scopeRefLabel'),
         btnScopeScale: document.getElementById('btnScopeScale'),
         btnScopeStep: document.getElementById('btnScopeStep'),
         btnPause: document.getElementById('btnPause'),
         btnClearScope: document.getElementById('btnClearScope'),
+        scopeChannelButtons: document.getElementById('scopeChannelButtons'),
+        pulseMetrics: document.getElementById('pulseMetrics'),
+        valPulseDPhi: document.getElementById('valPulseDPhi'),
+        valPulseQ: document.getElementById('valPulseQ'),
         turnsReadout: document.getElementById('turnsReadout'),
         turnsSlider: document.getElementById('turnsSlider'),
         turnsButtons: document.getElementById('turnsButtons'),
@@ -1752,6 +2170,102 @@
         return `${sign}${formatted} ${unit}`;
       }
 
+      function formatUnsigned(val, decimals, unit) {
+        const nearZero = Math.abs(val) < Math.pow(10, -(decimals + 1)) * 5;
+        const safe = nearZero ? 0 : Math.abs(val);
+        const formatted = safe.toFixed(decimals).replace('.', ',');
+        return `${formatted} ${unit}`;
+      }
+
+      function formatPowerPair(pMecUW, pElUW) {
+        const useMilli = Math.max(pMecUW, pElUW) >= 1000;
+        if (useMilli) {
+          const a = pMecUW / 1000;
+          const b = pElUW / 1000;
+          return {
+            mec: formatUnsigned(a, 2, 'mW'),
+            el: formatUnsigned(b, 2, 'mW')
+          };
+        }
+        const dec = Math.max(pMecUW, pElUW) >= 100 ? 0 : 1;
+        return {
+          mec: formatUnsigned(pMecUW, dec, 'μW'),
+          el: formatUnsigned(pElUW, dec, 'μW')
+        };
+      }
+
+      function formatEnergyValue(valUJ, forceMilli = null) {
+        const useMilli = forceMilli === null ? valUJ >= 1000 : forceMilli;
+        if (useMilli) {
+          return formatUnsigned(valUJ / 1000, 2, 'mJ');
+        }
+        return formatUnsigned(valUJ, valUJ >= 100 ? 0 : 1, 'μJ');
+      }
+
+      function formatSinglePowerUW(valUW) {
+        if (valUW >= 1000) return formatUnsigned(valUW / 1000, 2, 'mW');
+        return formatUnsigned(valUW, valUW >= 100 ? 0 : 1, 'μW');
+      }
+
+      function updateEnergyReadouts() {
+        const maxE = Math.max(state.energyMechUJ, state.energyJouleUJ);
+        el.energyPillVal.textContent = formatEnergyValue(state.energyJouleUJ);
+        el.energyDot.style.opacity = state.powerElUW > PHYS.resHeatMinUW ? '1' : '0.45';
+        el.energyDot.style.transform = state.powerElUW > PHYS.resHeatMinUW
+          ? `scale(${(1 + state.resistorHeat * 0.35).toFixed(2)})`
+          : 'scale(1)';
+
+        if (!state.energyOpen) return;
+
+        const pPair = formatPowerPair(state.powerMechUW, state.powerElUW);
+        el.valPmec.textContent = pPair.mec;
+        el.valPel.textContent = pPair.el;
+
+        const barRef = Math.max(250, PHYS.powerScaleSteps[state.scopeScaleIndexByChannel.power] || 1000, state.powerMechUW, state.powerElUW);
+        const pctMec = Math.min(100, (state.powerMechUW / barRef) * 100);
+        const pctEl = Math.min(100, (state.powerElUW / barRef) * 100);
+        el.barPmec.style.width = `${pctMec.toFixed(1)}%`;
+        el.barPel.style.width = `${pctEl.toFixed(1)}%`;
+
+        const useMilliE = maxE >= 1000;
+        el.valWext.textContent = formatEnergyValue(state.energyMechUJ, useMilliE);
+        el.valEjoule.textContent = formatEnergyValue(state.energyJouleUJ, useMilliE);
+
+        if (maxE > 0.5) {
+          const relDiffPct = (Math.abs(state.energyMechUJ - state.energyJouleUJ) / maxE) * 100;
+          el.valEnergyDiff.textContent = `${relDiffPct.toFixed(1).replace('.', ',')}%`;
+        } else {
+          el.valEnergyDiff.textContent = '0,0%';
+        }
+      }
+
+      function updatePulseMetricsReadout() {
+        el.pulseMetrics.classList.toggle('has-data', state.pulseHasData);
+        el.valPulseDPhi.textContent = formatUnsigned(state.pulseFluxPath, 2, 'mWb');
+        el.valPulseQ.textContent = formatUnsigned(state.pulseQAbs, 2, 'mC');
+
+        if (state.pulseHasData) {
+          const qTheo = (state.pulseN * state.pulseFluxPath) / state.pulseR;
+          const halfStr = state.pulseFirstHalfSaved
+            ? `Ida: ${formatSigned(state.pulseQFirstHalf, 2, 'mC')} (ΔΦ=${formatSigned(state.pulseDPhiFirstHalf, 2, 'mWb')}) · `
+            : '';
+          el.pulseMetrics.title =
+            `[N=${state.pulseN}, R=${state.pulseR} Ω] ${halfStr}Líquida (∫I dt): ${formatSigned(state.pulseQSigned, 2, 'mC')} · ` +
+            `Total (∫|I| dt): ${formatUnsigned(state.pulseQAbs, 2, 'mC')} · ` +
+            `N·|ΔΦ|/R: ${formatUnsigned(qTheo, 2, 'mC')}`;
+        } else {
+          el.pulseMetrics.title = 'Integrais acumuladas no Pulso Didático: |ΔΦ_B| e carga q = ∫|I| dt = N·|ΔΦ_B|/R';
+        }
+      }
+
+      function setEnergyOpen(open) {
+        state.energyOpen = open;
+        el.energyPopover.classList.toggle('open', open);
+        el.btnEnergyToggle.classList.toggle('active', open);
+        el.btnEnergyToggle.setAttribute('aria-expanded', String(open));
+        updateEnergyReadouts();
+      }
+
       function updateHeaderReadouts() {
         el.valPhi.textContent = formatSigned(state.phiB, 2, 'mWb');
         el.valEmf.textContent = formatSigned(state.emf, 1, 'mV');
@@ -1764,6 +2278,9 @@
         } else {
           el.currentDot.style.backgroundColor = PALETTE.southBlue;
         }
+
+        updateEnergyReadouts();
+        updatePulseMetricsReadout();
       }
 
       /**
@@ -1898,27 +2415,150 @@
         }
       }
 
+      function getChannelConfig(channel = state.scopeChannel) {
+        if (channel === 'current') {
+          return {
+            key: 'current',
+            title: 'Corrente Induzida I(t)',
+            unit: 'mA',
+            steps: PHYS.curScaleSteps,
+            isUnipolar: false,
+            defaultFixedStep: 10
+          };
+        }
+        if (channel === 'power') {
+          return {
+            key: 'power',
+            title: 'Potência Dissipada P(t)',
+            unit: 'μW',
+            steps: PHYS.powerScaleSteps,
+            isUnipolar: true,
+            defaultFixedStep: 1000
+          };
+        }
+        return {
+          key: 'emf',
+          title: 'fem Induzida ε(t)',
+          unit: 'mV',
+          steps: PHYS.emfScaleSteps,
+          isUnipolar: false,
+          defaultFixedStep: 500
+        };
+      }
+
+      function setScopeChannel(channel) {
+        if (channel !== 'emf' && channel !== 'current' && channel !== 'power') return;
+        state.scopeChannel = channel;
+        for (const btn of el.scopeChannelButtons.querySelectorAll('button[data-channel]')) {
+          btn.classList.toggle('active', btn.dataset.channel === channel);
+        }
+        syncScopeScaleButtons();
+      }
+
       function setScopeScaleMode(mode) {
+        const ch = state.scopeChannel;
+        const cfg = getChannelConfig(ch);
         if (mode === 'fixed' && state.scopeScaleMode !== 'fixed') {
-          const autoIdx = PHYS.emfScaleSteps.indexOf(state.lastAutoEmfStep);
-          if (autoIdx >= 0) state.scopeScaleIndex = autoIdx;
+          const autoStep = state.lastAutoStepByChannel[ch];
+          const autoIdx = cfg.steps.indexOf(autoStep);
+          if (autoIdx >= 0) {
+            state.scopeScaleIndexByChannel[ch] = autoIdx;
+            if (ch === 'emf') state.scopeScaleIndex = autoIdx;
+          }
         }
         state.scopeScaleMode = mode;
         syncScopeScaleButtons();
       }
 
       function cycleScopeScaleStep() {
-        state.scopeScaleIndex = (state.scopeScaleIndex + 1) % PHYS.emfScaleSteps.length;
+        const ch = state.scopeChannel;
+        const cfg = getChannelConfig(ch);
+        const nextIdx = (state.scopeScaleIndexByChannel[ch] + 1) % cfg.steps.length;
+        state.scopeScaleIndexByChannel[ch] = nextIdx;
+        if (ch === 'emf') state.scopeScaleIndex = nextIdx;
         syncScopeScaleButtons();
       }
 
       function syncScopeScaleButtons() {
         const isFixed = state.scopeScaleMode === 'fixed';
+        const cfg = getChannelConfig(state.scopeChannel);
         el.btnScopeScale.textContent = isFixed ? 'Fixa' : 'Auto';
         el.btnScopeScale.classList.toggle('active', isFixed);
         el.btnScopeStep.hidden = !isFixed;
-        const stepMv = PHYS.emfScaleSteps[state.scopeScaleIndex];
-        el.btnScopeStep.textContent = `±${stepMv} mV`;
+        const stepVal = cfg.steps[state.scopeScaleIndexByChannel[cfg.key]] || cfg.defaultFixedStep;
+        el.btnScopeStep.textContent = cfg.isUnipolar
+          ? `${stepVal} ${cfg.unit}`
+          : `±${stepVal} ${cfg.unit}`;
+        el.btnScopeStep.title = `Alternar degrau da escala fixa (${cfg.steps.join(' / ')} ${cfg.unit})`;
+      }
+
+      function syncScopeRefButton() {
+        const hasRef = state.refTrace !== null;
+        el.btnScopeRef.classList.toggle('active', hasRef);
+        el.scopeRefLabel.textContent = hasRef ? 'Limpar Ref.' : 'Fixar Ref.';
+        el.btnScopeRef.title = hasRef
+          ? `Remover referência tracejada (${state.refTrace.label}) (M)`
+          : 'Fixar captura atual como referência tracejada (M)';
+      }
+
+      function pinScopeReference() {
+        const usePulse =
+          state.lastPulseCapture.length >= 2 &&
+          (state.mode === 'pulse' || state.pulseActive || (state.pulseStartTime !== null && (state.simTime - state.pulseStartTime) <= PHYS.scopeWindow));
+
+        if (usePulse) {
+          state.refTrace = {
+            label: `N=${state.N}, ${state.R} Ω · Pulso`,
+            mode: 'pulse',
+            N: state.N,
+            R: state.R,
+            duration: state.lastPulseCapture[state.lastPulseCapture.length - 1].tRel,
+            samples: state.lastPulseCapture.map(s => ({
+              t: s.tRel,
+              phi: s.phi,
+              emf: s.emf,
+              current: s.current,
+              power: s.power
+            }))
+          };
+          syncScopeRefButton();
+          return true;
+        }
+
+        const tEnd = state.samples.length > 0 ? Math.max(PHYS.scopeWindow, state.simTime) : PHYS.scopeWindow;
+        const tStart = tEnd - PHYS.scopeWindow;
+        const visible = state.samples.filter(s => s.t >= tStart - 0.1);
+        if (visible.length < 2) return false;
+
+        state.refTrace = {
+          label: `N=${state.N}, ${state.R} Ω`,
+          mode: 'time',
+          N: state.N,
+          R: state.R,
+          duration: PHYS.scopeWindow,
+          samples: visible.map(s => ({
+            t: s.t - tStart,
+            phi: s.phi,
+            emf: s.emf,
+            current: s.current,
+            power: s.power
+          }))
+        };
+        syncScopeRefButton();
+        return true;
+      }
+
+      function clearScopeReference() {
+        state.refTrace = null;
+        syncScopeRefButton();
+      }
+
+      function toggleScopeReference() {
+        if (state.refTrace) {
+          clearScopeReference();
+        } else {
+          pinScopeReference();
+        }
       }
 
       function setMode(newMode) {
@@ -1927,7 +2567,13 @@
           btn.classList.toggle('active', btn.dataset.mode === newMode);
         }
 
+        if (newMode !== 'pulse') {
+          state.pulseActive = false;
+        }
+
         if (newMode === 'slow' || newMode === 'fast') {
+          // Limpa captura anterior de pulso para que "Fixar Ref." capture a oscilação atual
+          state.lastPulseCapture = [];
           // Sincroniza fase senoidal com a posição horizontal atual para transição suave sem saltos
           const ratio = Math.max(-1, Math.min(1, (state.magX + 1.0) / 11.5));
           state.oscPhase = Math.asin(ratio);
@@ -1960,6 +2606,31 @@
         state.magVy = 0;
         state.pulsePhase = 0;
         updateDerivedPhysics();
+
+        // Reinicia cronômetro, captura e integrais do pulso (mantendo refTrace intacta!)
+        state.pulseActive = true;
+        state.pulseStartTime = state.simTime;
+        state.pulseHasData = true;
+        state.pulseQSigned = 0;
+        state.pulseQAbs = 0;
+        state.pulseFluxPath = 0;
+        state.pulseDeltaPhiNet = 0;
+        state.pulseStartPhi = state.phiB;
+        state.pulseQFirstHalf = 0;
+        state.pulseDPhiFirstHalf = 0;
+        state.pulseFirstHalfSaved = false;
+        state.pulseN = state.N;
+        state.pulseR = state.R;
+        state.energyMechUJ = 0;
+        state.energyJouleUJ = 0;
+        state.lastPulseCapture = [{
+          tRel: 0,
+          phi: state.phiB,
+          emf: state.emf,
+          current: state.current,
+          power: state.powerElUW
+        }];
+
         updateHeaderReadouts();
         updateLenzBadge();
       }
@@ -2041,6 +2712,27 @@
       function clearScope() {
         state.samples = [];
         state.simTime = 0;
+        state.refTrace = null;
+        state.lastPulseCapture = [];
+        state.pulseActive = false;
+        state.pulseStartTime = null;
+        state.pulseHasData = false;
+        state.pulseQSigned = 0;
+        state.pulseQAbs = 0;
+        state.pulseFluxPath = 0;
+        state.pulseDeltaPhiNet = 0;
+        state.pulseStartPhi = state.phiB;
+        state.pulseQFirstHalf = 0;
+        state.pulseDPhiFirstHalf = 0;
+        state.pulseFirstHalfSaved = false;
+        state.pulseN = state.N;
+        state.pulseR = state.R;
+        state.energyMechUJ = 0;
+        state.energyJouleUJ = 0;
+        state.resistorHeat = 0;
+        syncScopeRefButton();
+        updateEnergyReadouts();
+        updatePulseMetricsReadout();
       }
 
       function resetSimulation() {
@@ -2057,8 +2749,12 @@
         syncLayerButtons();
 
         state.scopeScaleIndex = 2;
+        state.scopeScaleIndexByChannel = { emf: 2, current: 3, power: 4 };
         state.lastAutoEmfStep = 100;
+        state.lastAutoStepByChannel = { emf: 100, current: 1, power: 50 };
+        setScopeChannel('emf');
         setScopeScaleMode('auto');
+        setEnergyOpen(false);
 
         setTurns(4);
         setResistance(25);
@@ -2089,7 +2785,7 @@
         const steps = 20;
         for (let i = 0; i <= steps; i++) {
           const t = (i / steps) * 0.4;
-          state.samples.push({ t, phi: state.phiB, emf: 0 });
+          state.samples.push({ t, phi: state.phiB, emf: 0, current: 0, power: 0 });
         }
         state.simTime = 0.4;
       }
@@ -2115,6 +2811,11 @@
         const safeDt = Math.max(1e-4, Math.min(dt, 0.04));
         const prevX = state.magX;
         const prevY = state.magY;
+        const prevPhi = state.phiB;
+        const prevCurrent = state.current;
+        const prevPmecUW = state.powerMechUW;
+        const prevPelUW = state.powerElUW;
+        let pulseFinishedThisStep = false;
 
         // 1) Atualiza rotação suave de 180° e sua velocidade angular analítica ω = dθ/dt
         if (state.isFlipping) {
@@ -2206,14 +2907,49 @@
             state.targetX = 11.5;
             state.targetY = 0;
             state.magVx = 0;
-            setMode('manual');
+            pulseFinishedThisStep = true;
           }
           state.magY = 0;
           state.magVy = 0;
         }
 
-        // 3) Calcula Φ_B, dΦ/dt analítico, ε, I e força 2D (Fx, Fy) em mN
+        // 3) Calcula Φ_B, dΦ/dt analítico, ε, I, força 2D (Fx, Fy) e potências (P_mec, P_el)
         updateDerivedPhysics();
+
+        // 3b) Integração trapezoidal das energias acumuladas (μW·s = μJ) e inércia térmica do resistor
+        state.energyMechUJ += 0.5 * (prevPmecUW + state.powerMechUW) * safeDt;
+        state.energyJouleUJ += 0.5 * (prevPelUW + state.powerElUW) * safeDt;
+
+        const targetHeat = state.powerElUW < PHYS.resHeatMinUW
+          ? 0
+          : Math.min(1, Math.log1p(state.powerElUW / PHYS.resHeatKneeUW) / Math.log1p(PHYS.resHeatRefUW / PHYS.resHeatKneeUW));
+        const heatTau = targetHeat > state.resistorHeat ? 0.06 : 0.35;
+        state.resistorHeat += (targetHeat - state.resistorHeat) * (1 - Math.exp(-safeDt / heatTau));
+        if (state.resistorHeat < 0.004 && targetHeat === 0) state.resistorHeat = 0;
+
+        // 3c) Integração trapezoidal de área/carga e captura alinhada em t = 0 no Pulso Didático
+        if (state.pulseActive) {
+          state.pulseQSigned += 0.5 * (prevCurrent + state.current) * safeDt;
+          state.pulseQAbs += 0.5 * (Math.abs(prevCurrent) + Math.abs(state.current)) * safeDt;
+          state.pulseFluxPath += Math.abs(state.phiB - prevPhi);
+          state.pulseDeltaPhiNet = state.phiB - state.pulseStartPhi;
+          if (!state.pulseFirstHalfSaved && state.pulsePhase >= 1.40) {
+            state.pulseQFirstHalf = state.pulseQSigned;
+            state.pulseDPhiFirstHalf = state.pulseDeltaPhiNet;
+            state.pulseFirstHalfSaved = true;
+          }
+          state.lastPulseCapture.push({
+            tRel: state.pulsePhase,
+            phi: state.phiB,
+            emf: state.emf,
+            current: state.current,
+            power: state.powerElUW
+          });
+          if (pulseFinishedThisStep) {
+            state.pulseActive = false;
+            setMode('manual');
+          }
+        }
 
         // 4) Dinâmica amortecida de 2ª ordem para o ponteiro do galvanômetro
         const clampedCurrent = Math.max(-16.2, Math.min(16.2, state.current));
@@ -2232,7 +2968,9 @@
         state.samples.push({
           t: state.simTime,
           phi: state.phiB,
-          emf: state.emf
+          emf: state.emf,
+          current: state.current,
+          power: state.powerElUW
         });
         const cutoff = state.simTime - PHYS.scopeWindow - 0.5;
         while (state.samples.length > 2 && state.samples[0].t < cutoff) {
@@ -2949,12 +3687,35 @@
 
       function drawResistor(ctx, cx, cy, halfW, compact) {
         ctx.save();
+        const heat = state.resistorHeat;
+
         // Fundo branco atrás do zigue-zague para apagar o fio contínuo
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(cx - halfW - 2, cy - 12, halfW * 2 + 4, 24);
 
-        // Zigue-zague clássico do resistor
-        ctx.strokeStyle = PALETTE.navy;
+        // Brilho térmico sutil proporcional a I²·R (efeito Joule)
+        if (heat > 0.02) {
+          const glowRx = halfW * (1.1 + heat * 0.45);
+          const glowRy = (compact ? 14 : 18) + heat * 10;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(1, glowRy / glowRx);
+          const g = ctx.createRadialGradient(0, 0, 2, 0, 0, glowRx);
+          g.addColorStop(0, `rgba(234, 88, 12, ${(0.34 * heat).toFixed(3)})`);
+          g.addColorStop(0.55, `rgba(245, 158, 11, ${(0.18 * heat).toFixed(3)})`);
+          g.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, glowRx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Zigue-zague clássico do resistor com leve aquecimento visual em cobre/âmbar
+        const rC = Math.round(15 + (194 - 15) * heat);
+        const gC = Math.round(41 + (65 - 41) * heat);
+        const bC = Math.round(74 + (12 - 74) * heat);
+        ctx.strokeStyle = `rgb(${rC}, ${gC}, ${bC})`;
         ctx.lineWidth = compact ? 2.0 : 2.4;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
@@ -3283,10 +4044,23 @@
         return [maxVal, half, 0, -half, -maxVal];
       }
 
-      function formatTickLabel(val) {
-        if (val === 0) return '0';
+      function buildUnipolarTicks(maxVal, compact) {
+        if (compact) return [maxVal, 0];
+        return [maxVal, maxVal * 0.5, 0];
+      }
+
+      function formatTickLabel(val, isUnipolar = false) {
+        if (Math.abs(val) < 1e-9) return '0';
         const abs = Math.abs(val);
-        const text = Number.isInteger(abs) ? String(abs) : abs.toFixed(1).replace('.', ',');
+        let text;
+        if (Math.abs(abs - Math.round(abs)) < 1e-6) {
+          text = String(Math.round(abs));
+        } else if (Math.abs(abs * 10 - Math.round(abs * 10)) < 1e-6) {
+          text = abs.toFixed(1).replace('.', ',');
+        } else {
+          text = abs.toFixed(2).replace('.', ',');
+        }
+        if (isUnipolar) return text;
         return val > 0 ? `+${text}` : `−${text}`;
       }
 
@@ -3319,35 +4093,84 @@
         const tStart = tEnd - PHYS.scopeWindow;
         const visible = state.samples.filter(s => s.t >= tStart - 0.1);
 
+        // Prepara amostras do traço "fantasma" comparativo (alinhado em t=0 no Pulso Didático)
+        let ghostVisible = [];
+        if (state.refTrace && state.refTrace.samples.length >= 2) {
+          let ghostOriginT = null;
+          if (state.refTrace.mode === 'pulse') {
+            if (state.pulseStartTime !== null && (state.pulseActive || (state.pulseStartTime + state.refTrace.duration) >= tStart)) {
+              ghostOriginT = state.pulseStartTime;
+            }
+          } else {
+            ghostOriginT = tStart;
+          }
+          if (ghostOriginT !== null) {
+            for (const rs of state.refTrace.samples) {
+              const gt = ghostOriginT + rs.t;
+              if (gt >= tStart - 0.1 && gt <= tEnd + 0.1) {
+                ghostVisible.push({
+                  t: gt,
+                  phi: rs.phi,
+                  emf: rs.emf,
+                  current: rs.current,
+                  power: rs.power
+                });
+              }
+            }
+          }
+        }
+
+        const chCfg = getChannelConfig(state.scopeChannel);
+        const getBotVal = (s) => {
+          if (chCfg.key === 'current') return s.current || 0;
+          if (chCfg.key === 'power') return s.power || 0;
+          return s.emf || 0;
+        };
+        const liveBotVal = chCfg.key === 'current'
+          ? state.current
+          : (chCfg.key === 'power' ? state.powerElUW : state.emf);
+
         let maxAbsPhi = Math.abs(state.phiB);
-        let maxAbsEmf = Math.abs(state.emf);
+        let maxAbsBot = Math.abs(liveBotVal);
         for (const s of visible) {
           const ap = Math.abs(s.phi);
-          const ae = Math.abs(s.emf);
+          const ab = Math.abs(getBotVal(s));
           if (ap > maxAbsPhi) maxAbsPhi = ap;
-          if (ae > maxAbsEmf) maxAbsEmf = ae;
+          if (ab > maxAbsBot) maxAbsBot = ab;
+        }
+        // Inclui o traço fantasma no cálculo da autoescala para comparação honesta 1:1
+        if (state.scopeScaleMode === 'auto' && ghostVisible.length >= 2) {
+          for (const gs of ghostVisible) {
+            const ap = Math.abs(gs.phi);
+            const ab = Math.abs(getBotVal(gs));
+            if (ap > maxAbsPhi) maxAbsPhi = ap;
+            if (ab > maxAbsBot) maxAbsBot = ab;
+          }
         }
 
         let phiMax;
-        let emfMax;
+        let botMax;
         if (state.scopeScaleMode === 'auto') {
           phiMax = pickScaleStep(maxAbsPhi, PHYS.phiScaleSteps);
-          emfMax = pickScaleStep(maxAbsEmf, PHYS.emfScaleSteps);
-          state.lastAutoEmfStep = emfMax;
+          botMax = pickScaleStep(maxAbsBot, chCfg.steps);
+          state.lastAutoStepByChannel[chCfg.key] = botMax;
+          if (chCfg.key === 'emf') state.lastAutoEmfStep = botMax;
         } else {
           phiMax = PHYS.scopePhiMax;
-          emfMax = PHYS.emfScaleSteps[state.scopeScaleIndex];
+          botMax = chCfg.steps[state.scopeScaleIndexByChannel[chCfg.key]] || chCfg.defaultFixedStep;
         }
 
         const phiSaturated = maxAbsPhi > phiMax * 1.0005;
-        const emfSaturated = maxAbsEmf > emfMax * 1.0005;
-        el.scopeSatBadge.classList.toggle('visible', phiSaturated || emfSaturated);
+        const botSaturated = maxAbsBot > botMax * 1.0005;
+        el.scopeSatBadge.classList.toggle('visible', phiSaturated || botSaturated);
 
         const timeToX = (t) => padLeft + ((t - tStart) / PHYS.scopeWindow) * plotW;
 
-        function drawPlotFrame(y0, h, maxVal, ticks, titleText, unitText, zeroStrong, isSaturated) {
-          const yMid = y0 + h * 0.5;
-          const valToY = (v) => yMid - (Math.max(-maxVal, Math.min(maxVal, v)) / maxVal) * (h * 0.46);
+        function drawPlotFrame(y0, h, maxVal, ticks, titleText, unitText, zeroStrong, isSaturated, isUnipolar = false) {
+          const yZero = isUnipolar ? y0 + h * 0.92 : y0 + h * 0.5;
+          const valToY = isUnipolar
+            ? (v) => yZero - (Math.max(0, Math.min(maxVal, v)) / maxVal) * (h * 0.84)
+            : (v) => yZero - (Math.max(-maxVal, Math.min(maxVal, v)) / maxVal) * (h * 0.46);
 
           // Fundo sutil do gráfico
           ctx.fillStyle = '#FCFDFE';
@@ -3382,7 +4205,7 @@
             ctx.stroke();
 
             ctx.fillStyle = isZero ? PALETTE.navy : PALETTE.slate500;
-            ctx.fillText(formatTickLabel(tv), padLeft - (compact ? 5 : 7), gy);
+            ctx.fillText(formatTickLabel(tv, isUnipolar), padLeft - (compact ? 5 : 7), gy);
           }
 
           // Borda da área de plotagem (aviso visual sutil se saturado)
@@ -3437,7 +4260,7 @@
           }
           ctx.restore();
 
-          return { yMid, valToY };
+          return { yMid: yZero, valToY };
         }
 
         const topFrame = drawPlotFrame(
@@ -3448,19 +4271,101 @@
           'Fluxo Magnético Φ_B(t)',
           'mWb',
           false,
-          phiSaturated
+          phiSaturated,
+          false
         );
 
         const botFrame = drawPlotFrame(
           botY0,
           botH,
-          emfMax,
-          buildSymmetricTicks(emfMax, compact),
-          'fem Induzida ε(t)',
-          'mV',
+          botMax,
+          chCfg.isUnipolar
+            ? buildUnipolarTicks(botMax, compact)
+            : buildSymmetricTicks(botMax, compact),
+          chCfg.title,
+          chCfg.unit,
           true,
-          emfSaturated
+          botSaturated,
+          chCfg.isUnipolar
         );
+
+        // Desenha traço "Fantasma" tracejado por trás das curvas ao vivo
+        if (ghostVisible.length >= 2) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(padLeft, topY0, plotW, topH);
+          ctx.clip();
+          ctx.beginPath();
+          for (let i = 0; i < ghostVisible.length; i++) {
+            const x = timeToX(ghostVisible[i].t);
+            const y = topFrame.valToY(ghostVisible[i].phi);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = 'rgba(15, 41, 74, 0.34)';
+          ctx.lineWidth = compact ? 1.6 : 2.0;
+          ctx.setLineDash([6, 4]);
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(padLeft, botY0, plotW, botH);
+          ctx.clip();
+          ctx.beginPath();
+          for (let i = 0; i < ghostVisible.length; i++) {
+            const x = timeToX(ghostVisible[i].t);
+            const y = botFrame.valToY(getBotVal(ghostVisible[i]));
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          const ghostBotColor = chCfg.key === 'power'
+            ? 'rgba(180, 83, 9, 0.42)'
+            : (chCfg.key === 'current'
+              ? 'rgba(30, 58, 95, 0.40)'
+              : 'rgba(180, 120, 20, 0.46)');
+          ctx.strokeStyle = ghostBotColor;
+          ctx.lineWidth = compact ? 1.6 : 2.0;
+          ctx.setLineDash([6, 4]);
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Etiqueta discreta da referência fixada no canto superior direito do canal Φ_B
+        if (state.refTrace) {
+          ctx.save();
+          const refText = `Ref: ${state.refTrace.label}`;
+          ctx.font = `700 ${compact ? 8.5 : 10}px ${FONT_SANS}`;
+          const tw = ctx.measureText(refText).width;
+          const swatchW = 14;
+          const pillW = tw + swatchW + 14;
+          const pillH = compact ? 14 : 17;
+          const px = padLeft + plotW - pillW - 5;
+          const py = topY0 + 5;
+          drawRoundedRect(ctx, px, py, pillW, pillH, 4);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          ctx.fill();
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(15, 41, 74, 0.55)';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([4, 2.5]);
+          ctx.beginPath();
+          ctx.moveTo(px + 5, py + pillH * 0.5);
+          ctx.lineTo(px + 5 + swatchW, py + pillH * 0.5);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = PALETTE.slate700;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(refText, px + 9 + swatchW, py + pillH * 0.5 + 0.3);
+          ctx.restore();
+        }
 
         // Desenha curvas sincronizadas se houver amostras
         if (visible.length >= 2) {
@@ -3512,80 +4417,102 @@
           ctx.fill();
           ctx.restore();
 
-          // 2) Área sutil combinando com polaridade dos LEDs + curva de ε(t) em dourado (#D49A2A)
+          // 2) Canal inferior: ε(t) | I(t) | P(t)
           ctx.save();
           ctx.beginPath();
           ctx.rect(padLeft, botY0, plotW, botH);
           ctx.clip();
 
-          // Preenchimento negativo (LED Vermelho)
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(padLeft, botFrame.yMid, plotW, botH * 0.5);
-          ctx.clip();
-          ctx.beginPath();
-          ctx.moveTo(timeToX(visible[0].t), botFrame.yMid);
-          for (const s of visible) {
-            ctx.lineTo(timeToX(s.t), botFrame.valToY(s.emf));
-          }
-          ctx.lineTo(timeToX(visible[visible.length - 1].t), botFrame.yMid);
-          ctx.closePath();
-          ctx.fillStyle = 'rgba(200, 62, 55, 0.15)';
-          ctx.fill();
-          ctx.restore();
+          if (chCfg.isUnipolar) {
+            // P(t) ≥ 0: preenchimento quente em âmbar/cobre proporcional ao efeito Joule
+            ctx.beginPath();
+            ctx.moveTo(timeToX(visible[0].t), botFrame.yMid);
+            for (const s of visible) {
+              ctx.lineTo(timeToX(s.t), botFrame.valToY(getBotVal(s)));
+            }
+            ctx.lineTo(timeToX(visible[visible.length - 1].t), botFrame.yMid);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(180, 83, 9, 0.16)';
+            ctx.fill();
+          } else {
+            // ε(t) ou I(t): preenchimento negativo (LED Vermelho) e positivo (LED Azul)
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(padLeft, botFrame.yMid, plotW, botH * 0.5);
+            ctx.clip();
+            ctx.beginPath();
+            ctx.moveTo(timeToX(visible[0].t), botFrame.yMid);
+            for (const s of visible) {
+              ctx.lineTo(timeToX(s.t), botFrame.valToY(getBotVal(s)));
+            }
+            ctx.lineTo(timeToX(visible[visible.length - 1].t), botFrame.yMid);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(200, 62, 55, 0.15)';
+            ctx.fill();
+            ctx.restore();
 
-          // Preenchimento positivo (LED Azul)
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(padLeft, botY0, plotW, botH * 0.5);
-          ctx.clip();
-          ctx.beginPath();
-          ctx.moveTo(timeToX(visible[0].t), botFrame.yMid);
-          for (const s of visible) {
-            ctx.lineTo(timeToX(s.t), botFrame.valToY(s.emf));
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(padLeft, botY0, plotW, botH * 0.5);
+            ctx.clip();
+            ctx.beginPath();
+            ctx.moveTo(timeToX(visible[0].t), botFrame.yMid);
+            for (const s of visible) {
+              ctx.lineTo(timeToX(s.t), botFrame.valToY(getBotVal(s)));
+            }
+            ctx.lineTo(timeToX(visible[visible.length - 1].t), botFrame.yMid);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(37, 99, 235, 0.15)';
+            ctx.fill();
+            ctx.restore();
           }
-          ctx.lineTo(timeToX(visible[visible.length - 1].t), botFrame.yMid);
-          ctx.closePath();
-          ctx.fillStyle = 'rgba(37, 99, 235, 0.15)';
-          ctx.fill();
-          ctx.restore();
 
-          // Linha principal de ε(t) em Dourado/Âmbar (#D49A2A)
+          // Linha principal do canal inferior
           ctx.beginPath();
           for (let i = 0; i < visible.length; i++) {
             const x = timeToX(visible[i].t);
-            const y = botFrame.valToY(visible[i].emf);
+            const y = botFrame.valToY(getBotVal(visible[i]));
             if (i === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-          ctx.strokeStyle = PALETTE.gold;
+          ctx.strokeStyle = chCfg.key === 'power'
+            ? PALETTE.copper
+            : (chCfg.key === 'current' ? PALETTE.navy : PALETTE.gold);
           ctx.lineWidth = compact ? 2.1 : 2.6;
           ctx.lineJoin = 'round';
           ctx.stroke();
 
-          // Realce em vermelho nos trechos onde ε(t) sofre saturação na escala
-          if (emfSaturated) {
+          // Realce em vermelho nos trechos saturados
+          if (botSaturated) {
             ctx.strokeStyle = '#DC2626';
             ctx.lineWidth = compact ? 2.8 : 3.4;
             for (let i = 1; i < visible.length; i++) {
-              if (Math.abs(visible[i].emf) > emfMax || Math.abs(visible[i - 1].emf) > emfMax) {
+              if (Math.abs(getBotVal(visible[i])) > botMax || Math.abs(getBotVal(visible[i - 1])) > botMax) {
                 ctx.beginPath();
-                ctx.moveTo(timeToX(visible[i - 1].t), botFrame.valToY(visible[i - 1].emf));
-                ctx.lineTo(timeToX(visible[i].t), botFrame.valToY(visible[i].emf));
+                ctx.moveTo(timeToX(visible[i - 1].t), botFrame.valToY(getBotVal(visible[i - 1])));
+                ctx.lineTo(timeToX(visible[i].t), botFrame.valToY(getBotVal(visible[i])));
                 ctx.stroke();
               }
             }
           }
 
           const lastBot = visible[visible.length - 1];
-          const dotColor = Math.abs(lastBot.emf) > emfMax
-            ? '#DC2626'
-            : (Math.abs(lastBot.emf) < PHYS.emfThreshold
-              ? PALETTE.gold
-              : (lastBot.emf < 0 ? PALETTE.northRed : PALETTE.southBlue));
+          const lastBotVal = getBotVal(lastBot);
+          let dotColor;
+          if (Math.abs(lastBotVal) > botMax) {
+            dotColor = '#DC2626';
+          } else if (chCfg.key === 'power') {
+            dotColor = PALETTE.copper;
+          } else {
+            const thr = chCfg.key === 'current' ? PHYS.curThreshold : PHYS.emfThreshold;
+            const neutral = chCfg.key === 'current' ? PALETTE.navy : PALETTE.gold;
+            dotColor = Math.abs(lastBotVal) < thr
+              ? neutral
+              : (lastBotVal < 0 ? PALETTE.northRed : PALETTE.southBlue);
+          }
           ctx.fillStyle = dotColor;
           ctx.beginPath();
-          ctx.arc(timeToX(lastBot.t), botFrame.valToY(lastBot.emf), compact ? 3.2 : 4.0, 0, Math.PI * 2);
+          ctx.arc(timeToX(lastBot.t), botFrame.valToY(lastBotVal), compact ? 3.2 : 4.0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
@@ -3624,7 +4551,8 @@
           if (minDiff < 0.25) {
             const cx = timeToX(nearest.t);
             const cyTop = topFrame.valToY(nearest.phi);
-            const cyBot = botFrame.valToY(nearest.emf);
+            const botVal = getBotVal(nearest);
+            const cyBot = botFrame.valToY(botVal);
 
             ctx.save();
             ctx.strokeStyle = 'rgba(15, 41, 74, 0.42)';
@@ -3643,7 +4571,7 @@
             ctx.arc(cx, cyTop, 4.5, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = PALETTE.copper;
+            ctx.fillStyle = chCfg.key === 'current' ? PALETTE.navy : PALETTE.copper;
             ctx.beginPath();
             ctx.arc(cx, cyBot, 4.5, 0, Math.PI * 2);
             ctx.fill();
@@ -3662,8 +4590,14 @@
               ctx.fillText(text, bx + 5, yPos);
             };
 
+            const botLabel = chCfg.key === 'power'
+              ? formatSinglePowerUW(botVal)
+              : (chCfg.key === 'current'
+                ? formatSigned(botVal, 2, 'mA')
+                : formatSigned(botVal, 1, 'mV'));
+
             drawInspectorTag(Math.max(topY0 + 14, Math.min(topY0 + topH - 14, cyTop)), formatSigned(nearest.phi, 2, 'mWb'));
-            drawInspectorTag(Math.max(botY0 + 14, Math.min(botY0 + botH - 14, cyBot)), formatSigned(nearest.emf, 1, 'mV'));
+            drawInspectorTag(Math.max(botY0 + 14, Math.min(botY0 + botH - 14, cyBot)), botLabel);
             ctx.restore();
           }
         }
@@ -3816,6 +4750,23 @@
       el.togLenz.addEventListener('click', () => { toggleLayer('lenz'); el.togLenz.blur(); });
       el.togLockAxis.addEventListener('click', () => { toggleLayer('lock'); el.togLockAxis.blur(); });
 
+      el.btnEnergyToggle.addEventListener('click', () => {
+        setEnergyOpen(!state.energyOpen);
+        el.btnEnergyToggle.blur();
+      });
+
+      el.scopeChannelButtons.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-channel]');
+        if (!btn) return;
+        setScopeChannel(btn.dataset.channel);
+        btn.blur();
+      });
+
+      el.btnScopeRef.addEventListener('click', () => {
+        toggleScopeReference();
+        el.btnScopeRef.blur();
+      });
+
       el.btnScopeScale.addEventListener('click', () => {
         setScopeScaleMode(state.scopeScaleMode === 'auto' ? 'fixed' : 'auto');
         el.btnScopeScale.blur();
@@ -3843,7 +4794,7 @@
           seedInitialScopeSamples();
         } else {
           // Em movimento, inicia do ponto instantâneo real sem injetar 0,4 s artificial com ε = 0
-          state.samples.push({ t: 0, phi: state.phiB, emf: state.emf });
+          state.samples.push({ t: 0, phi: state.phiB, emf: state.emf, current: state.current, power: state.powerElUW });
         }
         el.btnClearScope.blur();
       });
@@ -3890,6 +4841,9 @@
             break;
           case 'KeyP':
             startDidacticPulse();
+            break;
+          case 'KeyM':
+            toggleScopeReference();
             break;
           case 'KeyR':
             resetSimulation();
