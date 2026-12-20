@@ -69,6 +69,10 @@
       overflow: hidden;
     }
 
+    .app-shell.has-poe-hud {
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+    }
+
     /* ==================== BARRA SUPERIOR ==================== */
     .topbar {
       background-color: var(--navy);
@@ -221,6 +225,238 @@
 
     .btn-header.btn-gold:hover {
       background: #E2AA38;
+    }
+
+    .btn-header.btn-poe {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.30);
+    }
+
+    .btn-header.btn-poe.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .poe-progress-pill {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88em;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(212, 154, 42, 0.25);
+      color: #FDE68A;
+      border: 1px solid rgba(212, 154, 42, 0.55);
+      line-height: 1.25;
+    }
+
+    .btn-header.btn-poe.active .poe-progress-pill {
+      background: var(--navy);
+      color: #FDE68A;
+      border-color: var(--navy);
+    }
+
+    /* ==================== HUD COMPACTO DA MISSÃO POE ==================== */
+    .poe-hud {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      background: #FFFDF5;
+      border-bottom: 1.5px solid var(--gold-border);
+      padding: 5px clamp(10px, 1.1vw, 18px);
+      flex-shrink: 0;
+      min-width: 0;
+      z-index: 8;
+    }
+
+    .poe-hud.visible {
+      display: flex;
+    }
+
+    .poe-hud.completed {
+      background: var(--gold-soft);
+      border-bottom-color: var(--gold);
+    }
+
+    .poe-hud-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .poe-hud-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .poe-hud-badge {
+      background: var(--navy);
+      color: #FDE68A;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .poe-hud-title {
+      font-size: clamp(11px, 0.8vw, 13px);
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .poe-hud-task {
+      font-size: clamp(10.5px, 0.74vw, 12px);
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .poe-hud-status {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(10px, 0.7vw, 11.5px);
+      font-weight: 700;
+      color: var(--copper-dark);
+      background: rgba(254, 243, 199, 0.85);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .poe-hud.completed .poe-hud-status {
+      background: var(--navy);
+      color: #FDE68A;
+      border-color: var(--navy);
+    }
+
+    .poe-hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-poe-hud {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-poe-hud:hover {
+      background: var(--navy-tint);
+      border-color: var(--navy);
+    }
+
+    .btn-poe-hud.primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-poe-hud.primary:hover {
+      background: var(--navy-soft);
+    }
+
+    .poe-hud-hint-box {
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--navy);
+      background: #FFFFFF;
+      border: 1px dashed var(--gold-border);
+      border-radius: 6px;
+      padding: 4px 9px;
+    }
+
+    /* Pill contextual de telemetria e re-disparo do modo Freio */
+    .brake-pill {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      z-index: 6;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      background: rgba(248, 250, 252, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px 6px 4px 9px;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.08);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(10.5px, 0.72vw, 12px);
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .brake-pill.visible {
+      display: inline-flex;
+    }
+
+    .stage-card:has(.brake-pill.visible) .stage-hint {
+      display: none;
+    }
+
+    .stage-card:has(.lenz-badge.visible) .brake-pill {
+      top: 48px;
+    }
+
+    .brake-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .brake-status-dot.done {
+      background: var(--navy);
+    }
+
+    .btn-brake-redrop {
+      appearance: none;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease;
+    }
+
+    .btn-brake-redrop:hover {
+      background: var(--navy-soft);
     }
 
     /* ==================== ÁREA PRINCIPAL (62% / 38%) ==================== */
@@ -695,6 +931,16 @@
       margin: 1px 0;
     }
 
+    .energy-brake-rows {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .energy-popover.is-brake .energy-brake-rows {
+      display: flex;
+    }
+
     .energy-foot {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -830,6 +1076,35 @@
       background: var(--gold);
       border-color: var(--copper);
       color: #0F294A;
+    }
+
+    .btn-ctrl.btn-open-r {
+      font-weight: 700;
+      color: var(--copper-dark);
+    }
+
+    .btn-ctrl.btn-open-r.active {
+      background: var(--copper-dark);
+      color: #FFFFFF;
+      border-color: var(--copper-dark);
+    }
+
+    .btn-ctrl.btn-brake {
+      background: var(--navy-tint);
+      border-color: var(--border-strong);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .btn-ctrl.btn-brake:hover {
+      background: #DCE5F0;
+    }
+
+    .btn-ctrl.btn-brake.active {
+      background: var(--navy);
+      border-color: var(--gold);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(212, 154, 42, 0.4);
     }
 
     .btn-action {
@@ -973,6 +1248,436 @@
       .brand-sub { display: none; }
     }
 
+    /* ==================== GAVETA / MODAL DE DESAFIOS POE ==================== */
+    [hidden] {
+      display: none !important;
+    }
+
+    .poe-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 41, 74, 0.28);
+      z-index: 40;
+    }
+
+    .poe-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(450px, 94vw);
+      background: var(--bg-card);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -8px 0 28px rgba(15, 41, 74, 0.16);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .poe-drawer-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .poe-drawer-head-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .poe-drawer-title-wrap h2 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .poe-drawer-sub {
+      font-size: 11.5px;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    .poe-drawer-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-poe-head {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-poe-head:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .poe-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .poe-progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .poe-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .poe-progress-text {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FDE68A;
+      white-space: nowrap;
+    }
+
+    .poe-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      padding: 8px 12px;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .poe-tab {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .poe-tab:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .poe-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .poe-tab.done {
+      border-color: var(--gold);
+      background: #FFFDF5;
+      color: var(--copper-dark);
+    }
+
+    .poe-tab.done.active {
+      background: var(--navy);
+      border-color: var(--gold);
+      color: #FDE68A;
+    }
+
+    .poe-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .poe-challenge-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .poe-challenge-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .poe-done-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--copper-dark);
+      border: 1px solid var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .poe-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-page);
+    }
+
+    .poe-block-predict {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+    }
+
+    .poe-block-observe {
+      background: #FFFDF5;
+      border-color: var(--gold-border);
+    }
+
+    .poe-stage-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+
+    .poe-stage-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .poe-block-observe .poe-stage-num {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .poe-question {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .poe-pred-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .poe-pred-opt {
+      appearance: none;
+      text-align: left;
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12.2px;
+      line-height: 1.35;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+
+    .poe-pred-opt:hover {
+      border-color: var(--navy);
+      background: var(--navy-tint);
+    }
+
+    .poe-pred-opt.selected {
+      border-color: var(--navy);
+      background: var(--navy-tint);
+      color: var(--navy);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--gold);
+    }
+
+    .poe-pred-note {
+      font-size: 11px;
+      color: var(--text-subtle);
+      font-style: italic;
+    }
+
+    .poe-criteria-list {
+      margin-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+
+    .poe-action-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .btn-poe-mission {
+      appearance: none;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.14s ease;
+    }
+
+    .btn-poe-mission:hover {
+      background: var(--navy-soft);
+    }
+
+    .btn-poe-demo {
+      appearance: none;
+      border: 1px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.14s ease;
+    }
+
+    .btn-poe-demo:hover {
+      background: #FDE68A;
+    }
+
+    .poe-explain {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .poe-explain > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      font-size: 12.2px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-page);
+    }
+
+    .poe-explain > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .poe-explain > summary::after {
+      content: '▾';
+      font-size: 13px;
+      color: var(--text-subtle);
+      transition: transform 0.15s ease;
+    }
+
+    .poe-explain[open] > summary::after {
+      transform: rotate(180deg);
+    }
+
+    .poe-explain-body {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .poe-explain-body strong {
+      color: var(--navy);
+    }
+
+    .poe-eq-box {
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--navy-tint);
+      border-left: 3px solid var(--gold);
+      border-radius: 5px;
+      padding: 6px 9px;
+    }
+
+    @media (max-width: 600px) {
+      .poe-drawer {
+        width: 100vw;
+        border-left: none;
+      }
+
+      .poe-action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ==================== MOBILE RETRATO (< 960px) ==================== */
     @media (max-width: 959px) {
       .only-desktop,
@@ -1036,6 +1741,39 @@
         padding: 5px 10px;
         font-size: 12px;
         min-height: 30px;
+      }
+
+      #btnPoeToggle {
+        padding: 5px 8px;
+        font-size: 11.5px;
+        min-height: 30px;
+        gap: 4px;
+      }
+
+      .poe-hud-main {
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .poe-hud-task {
+        white-space: normal;
+      }
+
+      .brake-pill {
+        top: 6px;
+        left: 8px;
+        font-size: 10px;
+        padding: 3px 5px 3px 7px;
+        gap: 5px;
+      }
+
+      .stage-card:has(.lenz-badge.visible) .brake-pill {
+        top: 42px;
+      }
+
+      .btn-brake-redrop {
+        font-size: 10px;
+        padding: 2px 6px;
       }
 
       .equations-bar {
@@ -1309,6 +2047,35 @@
         min-height: 28px;
       }
 
+      #btnPoeToggle {
+        padding: 4px 7px;
+        font-size: 11px;
+        min-height: 28px;
+        gap: 4px;
+      }
+
+      .poe-hud-main {
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .brake-pill {
+        top: 6px;
+        left: 8px;
+        font-size: 9.5px;
+        padding: 2px 5px 2px 7px;
+        gap: 4px;
+      }
+
+      .stage-card:has(.lenz-badge.visible) .brake-pill {
+        top: 40px;
+      }
+
+      .btn-brake-redrop {
+        font-size: 9.5px;
+        padding: 2px 6px;
+      }
+
       /* Palco e osciloscópio lado a lado (2 colunas) sem esmagar os gráficos */
       .workspace {
         display: grid;
@@ -1460,6 +2227,10 @@
       </div>
 
       <div class="topbar-actions">
+        <button type="button" class="btn-header btn-poe" id="btnPoeToggle" aria-expanded="false" aria-controls="poeDrawer" title="Abrir Desafios POE (Prever → Observar → Explicar)">
+          <span class="only-desktop">Desafios POE</span><span class="only-mobile">POE</span>
+          <span class="poe-progress-pill" id="poeHeaderBadge">0/5</span>
+        </button>
         <button type="button" class="btn-header" id="btnReset" title="Resetar simulação (R)">
           Resetar
         </button>
@@ -1468,6 +2239,25 @@
         </button>
       </div>
     </header>
+
+    <!-- ==================== HUD COMPACTO DO MODO MISSÃO POE ==================== -->
+    <div class="poe-hud" id="poeHud" role="region" aria-label="Missão investigativa ativa" hidden>
+      <div class="poe-hud-main">
+        <div class="poe-hud-info">
+          <span class="poe-hud-badge" id="poeHudBadge">Missão 1/5</span>
+          <span class="poe-hud-title" id="poeHudTitle">Fluxo Alto, Tensão Zero</span>
+          <span class="poe-hud-task" id="poeHudTask"></span>
+        </div>
+        <span class="poe-hud-status" id="poeHudStatus">Em andamento</span>
+        <div class="poe-hud-actions">
+          <button type="button" class="btn-poe-hud" id="btnPoeHudHint" aria-expanded="false" aria-controls="poeHudHintBox">Dica</button>
+          <button type="button" class="btn-poe-hud" id="btnPoeHudExplain">Explicar</button>
+          <button type="button" class="btn-poe-hud primary" id="btnPoeHudNext" hidden>Próxima &rarr;</button>
+          <button type="button" class="btn-poe-hud" id="btnPoeHudClose" title="Sair do modo missão">&times;</button>
+        </div>
+      </div>
+      <div class="poe-hud-hint-box" id="poeHudHintBox" hidden></div>
+    </div>
 
     <!-- ==================== ÁREA PRINCIPAL (62% / 38%) ==================== -->
     <main class="workspace">
@@ -1478,6 +2268,12 @@
         <div class="stage-hint" id="stageHint">
           <span class="stage-hint-dot"></span>
           <span id="stageHintText">Arraste o ímã no eixo horizontal</span>
+        </div>
+
+        <div class="brake-pill" id="brakePill" aria-live="polite">
+          <span class="brake-status-dot" id="brakeStatusDot"></span>
+          <span id="brakeTelemetry">t = 0,00 s · v = 0,0 cm/s</span>
+          <button type="button" class="btn-brake-redrop" id="btnBrakeRedrop" title="Soltar o ímã novamente da extremidade esquerda">↻ Soltar</button>
         </div>
 
         <div class="lenz-badge" id="lenzBadge" aria-live="polite">
@@ -1498,29 +2294,39 @@
             </div>
             <div class="energy-row">
               <div class="energy-row-line">
-                <span class="energy-label">P<sub>mec</sub> = |F&middot;v|</span>
+                <span class="energy-label" id="lblPmec">P<sub>mec</sub> = |F&middot;v|</span>
                 <span class="energy-val" id="valPmec">0,0 μW</span>
               </div>
               <div class="energy-bar-track"><div class="energy-bar-fill mec" id="barPmec"></div></div>
             </div>
             <div class="energy-row">
               <div class="energy-row-line">
-                <span class="energy-label">P<sub>el</sub> = I&sup2;&middot;R</span>
+                <span class="energy-label" id="lblPel">P<sub>el</sub> = I&sup2;&middot;R</span>
                 <span class="energy-val" id="valPel">0,0 μW</span>
               </div>
               <div class="energy-bar-track"><div class="energy-bar-fill el" id="barPel"></div></div>
             </div>
             <div class="energy-divider"></div>
+            <div class="energy-brake-rows" id="energyBrakeRows">
+              <div class="energy-row-line">
+                <span class="energy-label">W<sub>grav</sub> = m&middot;g<sub>eff</sub>&middot;&Delta;x</span>
+                <span class="energy-val" id="valBrakeWgrav">0,0 μJ</span>
+              </div>
+              <div class="energy-row-line">
+                <span class="energy-label">&Delta;K = &frac12;&middot;m&middot;v&sup2;</span>
+                <span class="energy-val" id="valBrakeDK">0,0 μJ</span>
+              </div>
+            </div>
             <div class="energy-row-line">
-              <span class="energy-label">W<sub>ext</sub> = &int;P<sub>mec</sub> dt</span>
+              <span class="energy-label" id="lblWext">W<sub>ext</sub> = &int;P<sub>mec</sub> dt</span>
               <span class="energy-val" id="valWext">0,0 μJ</span>
             </div>
             <div class="energy-row-line">
-              <span class="energy-label">E<sub>Joule</sub> = &int;P<sub>el</sub> dt</span>
+              <span class="energy-label" id="lblEjoule">E<sub>Joule</sub> = &int;P<sub>el</sub> dt</span>
               <span class="energy-val" id="valEjoule">0,0 μJ</span>
             </div>
             <div class="energy-foot">
-              <span>|W<sub>ext</sub> &minus; E<sub>Joule</sub>|</span>
+              <span id="lblEnergyDiff">|W<sub>ext</sub> &minus; E<sub>Joule</sub>|</span>
               <span id="valEnergyDiff">0,0%</span>
             </div>
           </div>
@@ -1586,9 +2392,10 @@
         <div class="ctrl-group">
           <span class="ctrl-label">R:</span>
           <div class="seg-group" id="resButtons" role="group" aria-label="Resistência elétrica do circuito">
-            <button type="button" class="btn-ctrl" data-r="10">Baixa 10 &Omega;</button>
-            <button type="button" class="btn-ctrl active" data-r="25">Média 25 &Omega;</button>
-            <button type="button" class="btn-ctrl" data-r="50">Alta 50 &Omega;</button>
+            <button type="button" class="btn-ctrl" data-r="10" title="Resistência baixa (10 Ω)">10 &Omega;</button>
+            <button type="button" class="btn-ctrl active" data-r="25" title="Resistência média (25 Ω)">25 &Omega;</button>
+            <button type="button" class="btn-ctrl" data-r="50" title="Resistência alta (50 Ω)">50 &Omega;</button>
+            <button type="button" class="btn-ctrl btn-open-r" data-r="Infinity" title="Circuito aberto (R = ∞, sem corrente)">&infin; Aberto</button>
           </div>
         </div>
 
@@ -1609,6 +2416,7 @@
             <button type="button" class="btn-ctrl" data-mode="slow">Lento</button>
             <button type="button" class="btn-ctrl" data-mode="fast">Rápido</button>
             <button type="button" class="btn-ctrl btn-pulse" data-mode="pulse" title="Disparar Pulso Didático (P)">Pulso Didático</button>
+            <button type="button" class="btn-ctrl btn-brake" data-mode="brake" title="Modo Freio Magnético: queda com amortecimento de Lenz (clique novamente para re-soltar)">Freio</button>
           </div>
         </div>
 
@@ -1641,6 +2449,31 @@
       </div>
     </footer>
   </div>
+
+  <!-- ==================== GAVETA RETRÁTIL DE DESAFIOS POE ==================== -->
+  <div class="poe-backdrop" id="poeBackdrop" hidden></div>
+  <aside class="poe-drawer" id="poeDrawer" role="dialog" aria-modal="true" aria-labelledby="poeDrawerTitle" hidden>
+    <div class="poe-drawer-head">
+      <div class="poe-drawer-head-top">
+        <div class="poe-drawer-title-wrap">
+          <h2 id="poeDrawerTitle">Desafios POE</h2>
+          <p class="poe-drawer-sub">Prever &rarr; Observar &rarr; Explicar</p>
+        </div>
+        <div class="poe-drawer-head-actions">
+          <button type="button" class="btn-poe-head" id="btnPoeResetProgress" title="Zerar progresso salvo dos desafios">Zerar</button>
+          <button type="button" class="btn-poe-head" id="btnPoeClose" title="Fechar painel (Esc)">&times;</button>
+        </div>
+      </div>
+      <div class="poe-progress-row">
+        <div class="poe-progress-track">
+          <div class="poe-progress-fill" id="poeDrawerProgressFill"></div>
+        </div>
+        <span class="poe-progress-text" id="poeDrawerProgressText">0/5 concluídos</span>
+      </div>
+    </div>
+    <nav class="poe-tabs" id="poeTabs" aria-label="Lista de desafios POE"></nav>
+    <div class="poe-body" id="poeBody"></div>
+  </aside>
 
   <script>
     (() => {
@@ -1680,7 +2513,12 @@
         resHeatRefUW: 5500.0, // Potência de referência para brilho térmico pleno (μW)
         galvFullScale: 15.0,  // Fundo de escala do galvanômetro analógico (±15 mA)
         ledLogKnee: 2.0,      // Corrente de joelho (mA) da curva log1p dos LEDs
-        ledLogRef: 140.0      // Referência (mA) em que o brilho log1p dos LEDs atinge 100%
+        ledLogRef: 140.0,     // Referência (mA) em que o brilho log1p dos LEDs atinge 100%
+        brakeStartX: -11.5,   // Posição inicial do ímã no modo Freio (cm)
+        brakeEndX: 11.5,      // Posição final da travessia no modo Freio (cm)
+        brakeGravityEff: 6.0, // Aceleração efetiva g_eff (cm/s²) -> queda livre em ~2,77 s (2–5 s)
+        brakeMassEffG: 45.0,  // Massa efetiva m_eff (g) -> N=8, R=10 Ω freia fortemente (~6,58 s)
+        brakeSubSteps: 8      // Sub-passos mínimos de RK4 por frame para estabilidade numérica
       };
 
       const PALETTE = {
@@ -1706,7 +2544,7 @@
       const state = {
         N: 4,
         R: 25,
-        mode: 'manual',          // 'manual' | 'slow' | 'fast' | 'pulse'
+        mode: 'manual',          // 'manual' | 'slow' | 'fast' | 'pulse' | 'brake'
         showFieldLines: true,
         showCurrent: true,
         showLenz: false,
@@ -1775,6 +2613,36 @@
         pulseN: 4,
         pulseR: 25,
         lastPulseCapture: [],    // [{ tRel, phi, emf, current, power }]
+
+        // Modo "Freio Magnético / Queda com Amortecimento de Lenz" (integrador RK4)
+        brakeActive: false,
+        brakeFinished: false,
+        brakeHasData: false,
+        brakeElapsed: 0,
+        brakeStartTime: null,
+        brakeN: 4,
+        brakeR: 25,
+        brakeWorkGravUJ: 0,
+        brakeKineticUJ: 0,
+        brakeEnergyJouleUJ: 0,
+        brakePowerGravUW: 0,
+        brakeFluxPath: 0,
+        brakeQAbs: 0,
+        brakeQSigned: 0,
+        brakePeakVel: 0,
+        brakeMinVelInCoil: Infinity,
+        lastBrakeCapture: [],    // [{ tRel, phi, emf, current, power }]
+
+        // Desafios investigativos POE (Prever → Observar → Explicar)
+        poe: {
+          drawerOpen: false,
+          selectedId: 1,
+          activeMissionId: null,
+          hintOpen: false,
+          completed: {},
+          predictions: {},
+          tracker: {}
+        },
 
         // Traço "Fantasma" comparativo (Fixar Ref. / M)
         refTrace: null,
@@ -1862,6 +2730,18 @@
         return computeFluxAndDerivatives(xm, ym, theta, turns).phi;
       }
 
+      function isOpenCircuit(r = state.R) {
+        return !Number.isFinite(r);
+      }
+
+      function formatResistanceShort(r = state.R) {
+        return isOpenCircuit(r) ? '∞' : `${r} Ω`;
+      }
+
+      function formatResistanceLabel(r = state.R) {
+        return isOpenCircuit(r) ? '∞ (Aberto)' : `${r} Ω`;
+      }
+
       /**
        * Recalcula Φ_B, dΦ/dt (regra da cadeia analítica), ε, I e o vetor de força (Fx, Fy) em mN.
        * Pode ser chamada também com a simulação pausada (ex.: ao trocar N ou R).
@@ -1876,6 +2756,19 @@
 
         // Lei de Faraday: ε = −N · (dΦ_B / dt)  [1 mWb/s = 1 mV]
         state.emf = (-state.N * state.dPhiDt) || 0;
+
+        // Circuito aberto (R = ∞): Φ_B e ε continuam normais, mas I = 0, F_Lenz = 0 e P = 0
+        const openCircuit = isOpenCircuit(state.R);
+        if (openCircuit) {
+          state.current = 0;
+          state.forceX = 0;
+          state.forceY = 0;
+          state.powerElUW = 0;
+          state.powerForceUW = 0;
+          state.powerMechUW = 0;
+          return;
+        }
+
         // Lei de Ohm: I = ε / R  [1 mV / 1 Ω = 1 mA]
         state.current = (state.emf / state.R) || 0;
 
@@ -1977,21 +2870,47 @@
          5. REFERÊNCIAS DE DOM E CONTEXTOS DE CANVAS HiDPI
          =================================================================== */
       const el = {
+        appShell: document.querySelector('.app-shell'),
         valPhi: document.getElementById('valPhi'),
         valEmf: document.getElementById('valEmf'),
         valCur: document.getElementById('valCur'),
         currentDot: document.getElementById('currentDot'),
+        btnPoeToggle: document.getElementById('btnPoeToggle'),
+        poeHeaderBadge: document.getElementById('poeHeaderBadge'),
         btnReset: document.getElementById('btnReset'),
         btnFullscreen: document.getElementById('btnFullscreen'),
+        poeHud: document.getElementById('poeHud'),
+        poeHudBadge: document.getElementById('poeHudBadge'),
+        poeHudTitle: document.getElementById('poeHudTitle'),
+        poeHudTask: document.getElementById('poeHudTask'),
+        poeHudStatus: document.getElementById('poeHudStatus'),
+        btnPoeHudHint: document.getElementById('btnPoeHudHint'),
+        btnPoeHudExplain: document.getElementById('btnPoeHudExplain'),
+        btnPoeHudNext: document.getElementById('btnPoeHudNext'),
+        btnPoeHudClose: document.getElementById('btnPoeHudClose'),
+        poeHudHintBox: document.getElementById('poeHudHintBox'),
         stageCard: document.getElementById('stageCard'),
         stageCanvas: document.getElementById('stageCanvas'),
         stageHintText: document.getElementById('stageHintText'),
+        brakePill: document.getElementById('brakePill'),
+        brakeStatusDot: document.getElementById('brakeStatusDot'),
+        brakeTelemetry: document.getElementById('brakeTelemetry'),
+        btnBrakeRedrop: document.getElementById('btnBrakeRedrop'),
         lenzBadge: document.getElementById('lenzBadge'),
         lenzBadgeText: document.getElementById('lenzBadgeText'),
         btnEnergyToggle: document.getElementById('btnEnergyToggle'),
         energyPopover: document.getElementById('energyPopover'),
+        energyCheckBadge: document.getElementById('energyCheckBadge'),
         energyDot: document.getElementById('energyDot'),
         energyPillVal: document.getElementById('energyPillVal'),
+        lblPmec: document.getElementById('lblPmec'),
+        lblPel: document.getElementById('lblPel'),
+        lblWext: document.getElementById('lblWext'),
+        lblEjoule: document.getElementById('lblEjoule'),
+        lblEnergyDiff: document.getElementById('lblEnergyDiff'),
+        energyBrakeRows: document.getElementById('energyBrakeRows'),
+        valBrakeWgrav: document.getElementById('valBrakeWgrav'),
+        valBrakeDK: document.getElementById('valBrakeDK'),
         valPmec: document.getElementById('valPmec'),
         valPel: document.getElementById('valPel'),
         barPmec: document.getElementById('barPmec'),
@@ -2025,7 +2944,15 @@
         togField: document.getElementById('togField'),
         togCurrent: document.getElementById('togCurrent'),
         togLenz: document.getElementById('togLenz'),
-        togLockAxis: document.getElementById('togLockAxis')
+        togLockAxis: document.getElementById('togLockAxis'),
+        poeBackdrop: document.getElementById('poeBackdrop'),
+        poeDrawer: document.getElementById('poeDrawer'),
+        poeDrawerProgressFill: document.getElementById('poeDrawerProgressFill'),
+        poeDrawerProgressText: document.getElementById('poeDrawerProgressText'),
+        btnPoeResetProgress: document.getElementById('btnPoeResetProgress'),
+        btnPoeClose: document.getElementById('btnPoeClose'),
+        poeTabs: document.getElementById('poeTabs'),
+        poeBody: document.getElementById('poeBody')
       };
 
       const stageCtx = el.stageCanvas.getContext('2d');
@@ -2163,6 +3090,7 @@
          7. FORMATAÇÃO NUMÉRICA ESTÁVEL (PT-BR, SEM TREMOR DE DÍGITOS)
          =================================================================== */
       function formatSigned(val, decimals, unit) {
+        if (!Number.isFinite(val)) val = 0;
         const nearZero = Math.abs(val) < Math.pow(10, -(decimals + 1)) * 5;
         const safe = nearZero ? 0 : val;
         const sign = safe < 0 ? '−' : '+';
@@ -2171,6 +3099,7 @@
       }
 
       function formatUnsigned(val, decimals, unit) {
+        if (!Number.isFinite(val)) val = 0;
         const nearZero = Math.abs(val) < Math.pow(10, -(decimals + 1)) * 5;
         const safe = nearZero ? 0 : Math.abs(val);
         const formatted = safe.toFixed(decimals).replace('.', ',');
@@ -2207,15 +3136,78 @@
         return formatUnsigned(valUW, valUW >= 100 ? 0 : 1, 'μW');
       }
 
+      function updateBrakeReadouts() {
+        const isBrake = state.mode === 'brake';
+        el.brakePill.classList.toggle('visible', isBrake);
+        if (!isBrake) return;
+
+        el.brakeStatusDot.classList.toggle('done', state.brakeFinished);
+        const tStr = state.brakeElapsed.toFixed(2).replace('.', ',');
+        const vDisplay = state.brakeFinished
+          ? Math.sqrt((2 * state.brakeKineticUJ) / (0.1 * PHYS.brakeMassEffG))
+          : state.magVx;
+        const vStr = vDisplay.toFixed(1).replace('.', ',');
+        const label = state.brakeFinished
+          ? (isOpenCircuit(state.brakeR) ? `Livre: ${tStr} s` : `Fim: ${tStr} s`)
+          : `t = ${tStr} s · v = ${vStr} cm/s`;
+        el.brakeTelemetry.textContent = label;
+      }
+
       function updateEnergyReadouts() {
-        const maxE = Math.max(state.energyMechUJ, state.energyJouleUJ);
-        el.energyPillVal.textContent = formatEnergyValue(state.energyJouleUJ);
+        const isBrake = state.mode === 'brake';
+        el.energyPopover.classList.toggle('is-brake', isBrake);
+
+        const maxE = isBrake
+          ? Math.max(state.brakeWorkGravUJ, state.brakeKineticUJ, state.brakeEnergyJouleUJ)
+          : Math.max(state.energyMechUJ, state.energyJouleUJ);
+        const pillE = isBrake ? state.brakeEnergyJouleUJ : state.energyJouleUJ;
+        el.energyPillVal.textContent = formatEnergyValue(pillE);
         el.energyDot.style.opacity = state.powerElUW > PHYS.resHeatMinUW ? '1' : '0.45';
         el.energyDot.style.transform = state.powerElUW > PHYS.resHeatMinUW
           ? `scale(${(1 + state.resistorHeat * 0.35).toFixed(2)})`
           : 'scale(1)';
 
         if (!state.energyOpen) return;
+
+        if (isBrake) {
+          el.energyCheckBadge.innerHTML = 'W<sub>grav</sub> &minus; &Delta;K = E<sub>Joule</sub>';
+          el.lblPmec.innerHTML = 'P<sub>grav</sub> = m&middot;g<sub>eff</sub>&middot;v';
+          el.lblPel.innerHTML = 'P<sub>el</sub> = I&sup2;&middot;R';
+          el.lblWext.innerHTML = 'W<sub>grav</sub> &minus; &Delta;K';
+          el.lblEjoule.innerHTML = 'E<sub>Joule</sub> = &int;P<sub>el</sub> dt';
+          el.lblEnergyDiff.innerHTML = '|(W<sub>grav</sub> &minus; &Delta;K) &minus; E<sub>Joule</sub>|';
+
+          const pGrav = state.brakeActive ? state.brakePowerGravUW : 0;
+          const pPair = formatPowerPair(pGrav, state.powerElUW);
+          el.valPmec.textContent = pPair.mec;
+          el.valPel.textContent = pPair.el;
+
+          const barRef = Math.max(250, PHYS.powerScaleSteps[state.scopeScaleIndexByChannel.power] || 1000, pGrav, state.powerElUW);
+          el.barPmec.style.width = `${Math.min(100, (pGrav / barRef) * 100).toFixed(1)}%`;
+          el.barPel.style.width = `${Math.min(100, (state.powerElUW / barRef) * 100).toFixed(1)}%`;
+
+          const useMilliE = maxE >= 1000;
+          const netLoss = Math.max(0, state.brakeWorkGravUJ - state.brakeKineticUJ);
+          el.valBrakeWgrav.textContent = formatEnergyValue(state.brakeWorkGravUJ, useMilliE);
+          el.valBrakeDK.textContent = formatEnergyValue(state.brakeKineticUJ, useMilliE);
+          el.valWext.textContent = formatEnergyValue(netLoss, useMilliE);
+          el.valEjoule.textContent = formatEnergyValue(state.brakeEnergyJouleUJ, useMilliE);
+
+          if (maxE > 0.5) {
+            const relDiffPct = (Math.abs(netLoss - state.brakeEnergyJouleUJ) / maxE) * 100;
+            el.valEnergyDiff.textContent = `${relDiffPct.toFixed(1).replace('.', ',')}%`;
+          } else {
+            el.valEnergyDiff.textContent = '0,0%';
+          }
+          return;
+        }
+
+        el.energyCheckBadge.innerHTML = 'P<sub>mec</sub> = P<sub>el</sub>';
+        el.lblPmec.innerHTML = 'P<sub>mec</sub> = |F&middot;v|';
+        el.lblPel.innerHTML = 'P<sub>el</sub> = I&sup2;&middot;R';
+        el.lblWext.innerHTML = 'W<sub>ext</sub> = &int;P<sub>mec</sub> dt';
+        el.lblEjoule.innerHTML = 'E<sub>Joule</sub> = &int;P<sub>el</sub> dt';
+        el.lblEnergyDiff.innerHTML = '|W<sub>ext</sub> &minus; E<sub>Joule</sub>|';
 
         const pPair = formatPowerPair(state.powerMechUW, state.powerElUW);
         el.valPmec.textContent = pPair.mec;
@@ -2240,21 +3232,30 @@
       }
 
       function updatePulseMetricsReadout() {
-        el.pulseMetrics.classList.toggle('has-data', state.pulseHasData);
-        el.valPulseDPhi.textContent = formatUnsigned(state.pulseFluxPath, 2, 'mWb');
-        el.valPulseQ.textContent = formatUnsigned(state.pulseQAbs, 2, 'mC');
+        const isBrake = state.mode === 'brake';
+        const hasData = isBrake ? state.brakeHasData : state.pulseHasData;
+        const fluxPath = isBrake ? state.brakeFluxPath : state.pulseFluxPath;
+        const qAbs = isBrake ? state.brakeQAbs : state.pulseQAbs;
+        const qSigned = isBrake ? state.brakeQSigned : state.pulseQSigned;
+        const nRef = isBrake ? state.brakeN : state.pulseN;
+        const rRef = isBrake ? state.brakeR : state.pulseR;
 
-        if (state.pulseHasData) {
-          const qTheo = (state.pulseN * state.pulseFluxPath) / state.pulseR;
-          const halfStr = state.pulseFirstHalfSaved
+        el.pulseMetrics.classList.toggle('has-data', hasData);
+        el.valPulseDPhi.textContent = formatUnsigned(fluxPath, 2, 'mWb');
+        el.valPulseQ.textContent = formatUnsigned(qAbs, 2, 'mC');
+
+        if (hasData) {
+          const qTheo = isOpenCircuit(rRef) ? 0 : (nRef * fluxPath) / rRef;
+          const halfStr = (!isBrake && state.pulseFirstHalfSaved)
             ? `Ida: ${formatSigned(state.pulseQFirstHalf, 2, 'mC')} (ΔΦ=${formatSigned(state.pulseDPhiFirstHalf, 2, 'mWb')}) · `
             : '';
+          const modeLabel = isBrake ? 'Freio' : 'Pulso';
           el.pulseMetrics.title =
-            `[N=${state.pulseN}, R=${state.pulseR} Ω] ${halfStr}Líquida (∫I dt): ${formatSigned(state.pulseQSigned, 2, 'mC')} · ` +
-            `Total (∫|I| dt): ${formatUnsigned(state.pulseQAbs, 2, 'mC')} · ` +
+            `[${modeLabel} · N=${nRef}, R=${formatResistanceLabel(rRef)}] ${halfStr}Líquida (∫I dt): ${formatSigned(qSigned, 2, 'mC')} · ` +
+            `Total (∫|I| dt): ${formatUnsigned(qAbs, 2, 'mC')} · ` +
             `N·|ΔΦ|/R: ${formatUnsigned(qTheo, 2, 'mC')}`;
         } else {
-          el.pulseMetrics.title = 'Integrais acumuladas no Pulso Didático: |ΔΦ_B| e carga q = ∫|I| dt = N·|ΔΦ_B|/R';
+          el.pulseMetrics.title = 'Integrais acumuladas no Pulso Didático / Freio: |ΔΦ_B| e carga q = ∫|I| dt = N·|ΔΦ_B|/R';
         }
       }
 
@@ -2281,6 +3282,7 @@
 
         updateEnergyReadouts();
         updatePulseMetricsReadout();
+        updateBrakeReadouts();
       }
 
       /**
@@ -2298,7 +3300,17 @@
         const absEmf = Math.abs(state.emf);
         const outsideCoil = Math.abs(state.magY) > PHYS.coilRadius;
 
-        if (absEmf < PHYS.emfThreshold) {
+        if (isOpenCircuit()) {
+          if (absEmf < PHYS.emfThreshold) {
+            html = state.mode === 'brake' && state.brakeFinished
+              ? 'Queda livre concluída (R = &infin;) &rarr; <strong>Sem frenagem de Lenz</strong>'
+              : 'Circuito aberto (R = &infin;) &rarr; Fluxo constante &rarr; <strong>&epsilon; = 0 e I = 0</strong>';
+          } else if (state.mode === 'brake') {
+            html = 'Circuito aberto (R = &infin;) &rarr; &epsilon; &ne; 0, mas I = 0 &rarr; <span class="force-word">Queda livre (F<sub>Lenz</sub> = 0)</span>';
+          } else {
+            html = 'Circuito aberto (R = &infin;) &rarr; <strong>&epsilon; &ne; 0</strong>, mas I = 0 &rarr; Sem B<sub>ind</sub> e sem F<sub>Lenz</sub>';
+          }
+        } else if (absEmf < PHYS.emfThreshold) {
           if (Math.abs(state.magX - PHYS.coilCenterX) < 1.1 && Math.abs(state.magY) < 1.2) {
             html = 'Ímã parado no centro &rarr; Fluxo máximo constante &rarr; <strong>&epsilon; = 0 e I = 0</strong>';
           } else if (outsideCoil && Math.abs(state.magX - PHYS.coilCenterX) < 1.4) {
@@ -2358,9 +3370,13 @@
                 ? '<span class="pole-n">Face Norte</span>'
                 : '<span class="pole-s">Face Sul</span>';
 
-              const actionWord = approaching ? 'Aproximando' : 'Afastando';
+              const actionWord = state.mode === 'brake'
+                ? (approaching ? 'Queda (aprox.)' : 'Queda (afast.)')
+                : (approaching ? 'Aproximando' : 'Afastando');
               const fluxWord = approaching ? 'Fluxo aumenta' : 'Fluxo diminui';
-              const forceWord = approaching ? 'Repulsão' : 'Atração';
+              const forceWord = state.mode === 'brake'
+                ? (approaching ? 'Repulsão (Frenagem)' : 'Atração (Frenagem)')
+                : (approaching ? 'Repulsão' : 'Atração');
 
               html = `${actionWord} ${magPoleHTML} &rarr; ${fluxWord} &rarr; ${faceHTML} &rarr; <span class="force-word">${forceWord}</span>`;
             }
@@ -2404,14 +3420,20 @@
       }
 
       function setResistance(newR) {
-        state.R = newR;
+        const parsedR = (newR === Infinity || newR === 'Infinity') ? Infinity : Number(newR);
+        state.R = parsedR;
+        if (isOpenCircuit(parsedR) && state.paused) {
+          state.needleAngle = 0;
+          state.needleVel = 0;
+          state.resistorHeat = 0;
+        }
         // Recalcula imediatamente I e forças (e mantém consistência de Φ_B/ε) mesmo pausado
         updateDerivedPhysics();
         updateHeaderReadouts();
         updateLenzBadge();
 
         for (const btn of el.resButtons.querySelectorAll('button')) {
-          btn.classList.toggle('active', Number(btn.dataset.r) === newR);
+          btn.classList.toggle('active', Number(btn.dataset.r) === parsedR);
         }
       }
 
@@ -2502,16 +3524,40 @@
       }
 
       function pinScopeReference() {
+        const useBrake =
+          state.lastBrakeCapture.length >= 2 &&
+          (state.mode === 'brake' || state.brakeActive || (state.brakeStartTime !== null && (state.simTime - state.brakeStartTime) <= PHYS.scopeWindow));
+
+        if (useBrake) {
+          state.refTrace = {
+            label: `N=${state.brakeN}, ${formatResistanceShort(state.brakeR)} · Freio`,
+            mode: 'brake',
+            N: state.brakeN,
+            R: state.brakeR,
+            duration: state.lastBrakeCapture[state.lastBrakeCapture.length - 1].tRel,
+            samples: state.lastBrakeCapture.map(s => ({
+              t: s.tRel,
+              phi: s.phi,
+              emf: s.emf,
+              current: s.current,
+              power: s.power
+            }))
+          };
+          syncScopeRefButton();
+          return true;
+        }
+
         const usePulse =
           state.lastPulseCapture.length >= 2 &&
           (state.mode === 'pulse' || state.pulseActive || (state.pulseStartTime !== null && (state.simTime - state.pulseStartTime) <= PHYS.scopeWindow));
 
         if (usePulse) {
           state.refTrace = {
-            label: `N=${state.N}, ${state.R} Ω · Pulso`,
+            label: `N=${state.pulseN}, ${formatResistanceShort(state.pulseR)} · Pulso`,
             mode: 'pulse',
-            N: state.N,
-            R: state.R,
+            N: state.pulseN,
+            R: state.pulseR,
+            sourceStartTime: state.pulseStartTime,
             duration: state.lastPulseCapture[state.lastPulseCapture.length - 1].tRel,
             samples: state.lastPulseCapture.map(s => ({
               t: s.tRel,
@@ -2531,7 +3577,7 @@
         if (visible.length < 2) return false;
 
         state.refTrace = {
-          label: `N=${state.N}, ${state.R} Ω`,
+          label: `N=${state.N}, ${formatResistanceShort(state.R)}`,
           mode: 'time',
           N: state.N,
           R: state.R,
@@ -2570,10 +3616,14 @@
         if (newMode !== 'pulse') {
           state.pulseActive = false;
         }
+        if (newMode !== 'brake') {
+          state.brakeActive = false;
+        }
 
         if (newMode === 'slow' || newMode === 'fast') {
-          // Limpa captura anterior de pulso para que "Fixar Ref." capture a oscilação atual
+          // Limpa capturas anteriores para que "Fixar Ref." capture a oscilação atual
           state.lastPulseCapture = [];
+          state.lastBrakeCapture = [];
           // Sincroniza fase senoidal com a posição horizontal atual para transição suave sem saltos
           const ratio = Math.max(-1, Math.min(1, (state.magX + 1.0) / 11.5));
           state.oscPhase = Math.asin(ratio);
@@ -2587,6 +3637,10 @@
           if (state.paused) setPaused(false);
         } else if (newMode === 'pulse') {
           startDidacticPulse();
+        } else if (newMode === 'brake') {
+          startMagneticBrake();
+        } else {
+          updateBrakeReadouts();
         }
       }
 
@@ -2608,6 +3662,8 @@
         updateDerivedPhysics();
 
         // Reinicia cronômetro, captura e integrais do pulso (mantendo refTrace intacta!)
+        state.brakeActive = false;
+        state.lastBrakeCapture = [];
         state.pulseActive = true;
         state.pulseStartTime = state.simTime;
         state.pulseHasData = true;
@@ -2624,6 +3680,184 @@
         state.energyMechUJ = 0;
         state.energyJouleUJ = 0;
         state.lastPulseCapture = [{
+          tRel: 0,
+          phi: state.phiB,
+          emf: state.emf,
+          current: state.current,
+          power: state.powerElUW
+        }];
+
+        updateHeaderReadouts();
+        updateLenzBadge();
+      }
+
+      function brakeDerivatives(x, v, theta, turns, R) {
+        const deriv = computeFluxAndDerivatives(x, 0, theta, turns);
+        const emf = -turns * deriv.dPhiDx * v;
+        if (isOpenCircuit(R)) {
+          return {
+            dx: v,
+            dv: PHYS.brakeGravityEff,
+            powerElUW: 0,
+            current: 0,
+            phi: deriv.phi
+          };
+        }
+        const current = emf / R;
+        // F_Lenz [mN] = −0,1 · (N²/R) · (∂Φ/∂x)² · v
+        // a_Lenz [cm/s²] = (100 / m_eff[g]) · F_Lenz[mN]
+        const gamma = (100 * PHYS.forceToMilliNewton * turns * turns * deriv.dPhiDx * deriv.dPhiDx) / (PHYS.brakeMassEffG * R);
+        return {
+          dx: v,
+          dv: PHYS.brakeGravityEff - gamma * v,
+          powerElUW: current * current * R,
+          current,
+          phi: deriv.phi
+        };
+      }
+
+      function stepMagneticBrakeRK4(safeDt) {
+        const turns = state.N;
+        const R = state.R;
+        const theta = state.theta;
+        const openCircuit = isOpenCircuit(R);
+        let x = state.magX;
+        let v = Math.max(0, state.magVx);
+
+        const g0 = computeFluxAndDerivatives(x, 0, theta, turns).dPhiDx;
+        const gamma0 = openCircuit
+          ? 0
+          : (100 * PHYS.forceToMilliNewton * turns * turns * g0 * g0) / (PHYS.brakeMassEffG * R);
+        const subSteps = Math.max(PHYS.brakeSubSteps, Math.ceil(safeDt * gamma0 * 10));
+        const h = safeDt / subSteps;
+
+        let finished = false;
+        let prevPhi = state.phiB;
+
+        for (let s = 0; s < subSteps; s++) {
+          const k1 = brakeDerivatives(x, v, theta, turns, R);
+          const k2 = brakeDerivatives(x + 0.5 * h * k1.dx, Math.max(0, v + 0.5 * h * k1.dv), theta, turns, R);
+          const k3 = brakeDerivatives(x + 0.5 * h * k2.dx, Math.max(0, v + 0.5 * h * k2.dv), theta, turns, R);
+          const k4 = brakeDerivatives(x + h * k3.dx, Math.max(0, v + h * k3.dv), theta, turns, R);
+
+          const nextX = x + (h / 6) * (k1.dx + 2 * k2.dx + 2 * k3.dx + k4.dx);
+          const nextV = Math.max(0, v + (h / 6) * (k1.dv + 2 * k2.dv + 2 * k3.dv + k4.dv));
+
+          if (!Number.isFinite(nextX) || !Number.isFinite(nextV)) {
+            finished = true;
+            break;
+          }
+
+          if (nextX >= PHYS.brakeEndX) {
+            const frac = Math.max(0, Math.min(1, (PHYS.brakeEndX - x) / Math.max(1e-9, nextX - x)));
+            const hf = h * frac;
+            const f1 = k1;
+            const f2 = brakeDerivatives(x + 0.5 * hf * f1.dx, Math.max(0, v + 0.5 * hf * f1.dv), theta, turns, R);
+            const f3 = brakeDerivatives(x + 0.5 * hf * f2.dx, Math.max(0, v + 0.5 * hf * f2.dv), theta, turns, R);
+            const f4 = brakeDerivatives(x + hf * f3.dx, Math.max(0, v + hf * f3.dv), theta, turns, R);
+
+            const xArr = Math.min(PHYS.brakeEndX, x + (hf / 6) * (f1.dx + 2 * f2.dx + 2 * f3.dx + f4.dx));
+            const vArr = Math.max(0, v + (hf / 6) * (f1.dv + 2 * f2.dv + 2 * f3.dv + f4.dv));
+
+            state.brakeEnergyJouleUJ += (hf / 6) * (f1.powerElUW + 2 * f2.powerElUW + 2 * f3.powerElUW + f4.powerElUW);
+            state.brakeQSigned += (hf / 6) * (f1.current + 2 * f2.current + 2 * f3.current + f4.current);
+            state.brakeQAbs += (hf / 6) * (Math.abs(f1.current) + 2 * Math.abs(f2.current) + 2 * Math.abs(f3.current) + Math.abs(f4.current));
+            state.brakeFluxPath += Math.abs(f4.phi - prevPhi);
+            state.brakeElapsed += hf;
+
+            state.brakeWorkGravUJ = 0.1 * PHYS.brakeMassEffG * PHYS.brakeGravityEff * (xArr - PHYS.brakeStartX);
+            state.brakeKineticUJ = 0.05 * PHYS.brakeMassEffG * vArr * vArr;
+            state.brakePowerGravUW = 0;
+            if (vArr > state.brakePeakVel) state.brakePeakVel = vArr;
+
+            x = PHYS.brakeEndX;
+            v = 0;
+            finished = true;
+            break;
+          }
+
+          state.brakeEnergyJouleUJ += (h / 6) * (k1.powerElUW + 2 * k2.powerElUW + 2 * k3.powerElUW + k4.powerElUW);
+          state.brakeQSigned += (h / 6) * (k1.current + 2 * k2.current + 2 * k3.current + k4.current);
+          state.brakeQAbs += (h / 6) * (Math.abs(k1.current) + 2 * Math.abs(k2.current) + 2 * Math.abs(k3.current) + Math.abs(k4.current));
+          state.brakeFluxPath += Math.abs(k4.phi - prevPhi);
+          prevPhi = k4.phi;
+          state.brakeElapsed += h;
+          x = nextX;
+          v = nextV;
+
+          if (v > state.brakePeakVel) state.brakePeakVel = v;
+          if (Math.abs(x) <= 4.5 && v < state.brakeMinVelInCoil) state.brakeMinVelInCoil = v;
+        }
+
+        state.magX = x;
+        state.magY = 0;
+        state.magVx = finished ? 0 : v;
+        state.magVy = 0;
+        state.targetX = x;
+        state.targetY = 0;
+
+        if (!finished) {
+          state.brakeWorkGravUJ = 0.1 * PHYS.brakeMassEffG * PHYS.brakeGravityEff * (x - PHYS.brakeStartX);
+          state.brakeKineticUJ = 0.05 * PHYS.brakeMassEffG * v * v;
+          state.brakePowerGravUW = 0.1 * PHYS.brakeMassEffG * PHYS.brakeGravityEff * v;
+        } else {
+          state.brakeActive = false;
+          state.brakeFinished = true;
+        }
+      }
+
+      function startMagneticBrake() {
+        // Trava eixo e encerra qualquer giro de 180° ativo
+        state.lockAxis = true;
+        syncLayerButtons();
+        if (state.isFlipping) {
+          state.isFlipping = false;
+          state.theta = state.polaritySign > 0 ? 0 : Math.PI;
+          state.magOmega = 0;
+          updateFlipTags();
+        }
+
+        state.mode = 'brake';
+        for (const btn of el.modeButtons.querySelectorAll('button')) {
+          btn.classList.toggle('active', btn.dataset.mode === 'brake');
+        }
+        if (state.paused) setPaused(false);
+
+        state.pulseActive = false;
+        state.lastPulseCapture = [];
+
+        state.magX = PHYS.brakeStartX;
+        state.magY = 0;
+        state.targetX = PHYS.brakeStartX;
+        state.targetY = 0;
+        state.magVx = 0;
+        state.magVy = 0;
+        state.magOmega = 0;
+        state.needleAngle = 0;
+        state.needleVel = 0;
+        state.resistorHeat = 0;
+        updateDerivedPhysics();
+
+        // Reinicia telemetria do freio preservando refTrace para comparação direta (R = ∞ vs R = 10 Ω)
+        state.brakeActive = true;
+        state.brakeFinished = false;
+        state.brakeHasData = true;
+        state.brakeElapsed = 0;
+        state.brakeStartTime = state.simTime;
+        state.brakeN = state.N;
+        state.brakeR = state.R;
+        state.brakeWorkGravUJ = 0;
+        state.brakeKineticUJ = 0;
+        state.brakeEnergyJouleUJ = 0;
+        state.brakePowerGravUW = 0;
+        state.brakeFluxPath = 0;
+        state.brakeQAbs = 0;
+        state.brakeQSigned = 0;
+        state.brakePeakVel = 0;
+        state.brakeMinVelInCoil = Infinity;
+        state.energyMechUJ = 0;
+        state.energyJouleUJ = 0;
+        state.lastBrakeCapture = [{
           tRel: 0,
           phi: state.phiB,
           emf: state.emf,
@@ -2692,6 +3926,9 @@
         } else if (key === 'lenz') {
           state.showLenz = !state.showLenz;
         } else if (key === 'lock') {
+          if (state.lockAxis && state.mode === 'brake') {
+            setMode('manual');
+          }
           state.lockAxis = !state.lockAxis;
           if (state.lockAxis) {
             const bounds = getCoilWireBoundsCm();
@@ -2727,12 +3964,31 @@
         state.pulseFirstHalfSaved = false;
         state.pulseN = state.N;
         state.pulseR = state.R;
+        state.brakeActive = false;
+        state.brakeFinished = false;
+        state.brakeHasData = false;
+        state.brakeElapsed = 0;
+        state.brakeStartTime = null;
+        state.brakeN = state.N;
+        state.brakeR = state.R;
+        state.brakeWorkGravUJ = 0;
+        state.brakeKineticUJ = 0;
+        state.brakeEnergyJouleUJ = 0;
+        state.brakePowerGravUW = 0;
+        state.brakeFluxPath = 0;
+        state.brakeQAbs = 0;
+        state.brakeQSigned = 0;
+        state.brakePeakVel = 0;
+        state.brakeMinVelInCoil = Infinity;
+        state.lastBrakeCapture = [];
         state.energyMechUJ = 0;
         state.energyJouleUJ = 0;
         state.resistorHeat = 0;
         syncScopeRefButton();
         updateEnergyReadouts();
         updatePulseMetricsReadout();
+        updateBrakeReadouts();
+        updateBrakeReadouts();
       }
 
       function resetSimulation() {
@@ -2816,6 +4072,7 @@
         const prevPmecUW = state.powerMechUW;
         const prevPelUW = state.powerElUW;
         let pulseFinishedThisStep = false;
+        let handledBrakeEnergy = false;
 
         // 1) Atualiza rotação suave de 180° e sua velocidade angular analítica ω = dθ/dt
         if (state.isFlipping) {
@@ -2911,14 +4168,36 @@
           }
           state.magY = 0;
           state.magVy = 0;
+        } else if (state.mode === 'brake') {
+          if (state.brakeActive) {
+            stepMagneticBrakeRK4(safeDt);
+            handledBrakeEnergy = true;
+          } else {
+            state.magX = PHYS.brakeEndX;
+            state.magY = 0;
+            state.magVx = 0;
+            state.magVy = 0;
+          }
         }
 
         // 3) Calcula Φ_B, dΦ/dt analítico, ε, I, força 2D (Fx, Fy) e potências (P_mec, P_el)
         updateDerivedPhysics();
 
-        // 3b) Integração trapezoidal das energias acumuladas (μW·s = μJ) e inércia térmica do resistor
-        state.energyMechUJ += 0.5 * (prevPmecUW + state.powerMechUW) * safeDt;
-        state.energyJouleUJ += 0.5 * (prevPelUW + state.powerElUW) * safeDt;
+        // 3b) Integração das energias acumuladas (μW·s = μJ) e inércia térmica do resistor
+        if (handledBrakeEnergy) {
+          state.energyJouleUJ = state.brakeEnergyJouleUJ;
+          state.energyMechUJ = Math.max(0, state.brakeWorkGravUJ - state.brakeKineticUJ);
+          state.lastBrakeCapture.push({
+            tRel: state.brakeElapsed,
+            phi: state.phiB,
+            emf: state.emf,
+            current: state.current,
+            power: state.powerElUW
+          });
+        } else if (state.mode !== 'brake') {
+          state.energyMechUJ += 0.5 * (prevPmecUW + state.powerMechUW) * safeDt;
+          state.energyJouleUJ += 0.5 * (prevPelUW + state.powerElUW) * safeDt;
+        }
 
         const targetHeat = state.powerElUW < PHYS.resHeatMinUW
           ? 0
@@ -2976,6 +4255,9 @@
         while (state.samples.length > 2 && state.samples[0].t < cutoff) {
           state.samples.shift();
         }
+
+        // 6) Avalia critérios físicos da missão POE ativa em tempo real
+        evaluatePoeMission(safeDt);
       }
 
       /* ===================================================================
@@ -3111,6 +4393,47 @@
         ctx.stroke();
         ctx.restore();
 
+        // Marcas didáticas de partida/chegada e g_eff no modo Freio Magnético
+        if (state.mode === 'brake') {
+          const xStartPx = worldToCanvasX(PHYS.brakeStartX);
+          const xEndPx = worldToCanvasX(PHYS.brakeEndX);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(15, 41, 74, 0.25)';
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(xStartPx, cy - coil.ry * 0.72);
+          ctx.lineTo(xStartPx, cy + coil.ry * 0.72);
+          ctx.moveTo(xEndPx, cy - coil.ry * 0.72);
+          ctx.lineTo(xEndPx, cy + coil.ry * 0.72);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = PALETTE.slate500;
+          ctx.font = `700 ${layout.stageW < 540 ? 9.5 : 10.5}px ${FONT_SANS}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('x₀', xStartPx, cy + coil.ry * 0.74 + 2);
+          ctx.fillText('Fim', xEndPx, cy + coil.ry * 0.74 + 2);
+
+          // Seta discreta de aceleração efetiva g_eff apontando para a direita
+          const gY = cy - coil.ry * 0.72;
+          const gX1 = xStartPx + 14;
+          const gX2 = xStartPx + (layout.stageW < 540 ? 44 : 58);
+          ctx.strokeStyle = 'rgba(15, 41, 74, 0.42)';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(gX1, gY);
+          ctx.lineTo(gX2, gY);
+          ctx.stroke();
+          drawArrowHead(ctx, gX2, gY, 0, 5.5, 'rgba(15, 41, 74, 0.5)');
+          ctx.fillStyle = PALETTE.slate500;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText('g_eff', gX1, gY - 3);
+          ctx.restore();
+        }
+
         const mx = worldToCanvasX(state.magX);
         const my = worldToCanvasY(state.magY);
 
@@ -3168,8 +4491,8 @@
         ctx.fill();
         ctx.restore();
 
-        // Brilho induzido de fundo (Camada Lei de Lenz, atrás do ímã)
-        const lenzActive = state.showLenz && Math.abs(state.emf) >= PHYS.emfThreshold;
+        // Brilho induzido de fundo (Camada Lei de Lenz, atrás do ímã — ausente em circuito aberto)
+        const lenzActive = state.showLenz && !isOpenCircuit() && Math.abs(state.emf) >= PHYS.emfThreshold;
         if (lenzActive) {
           const strength = Math.min(1, Math.abs(state.emf) / 140);
           const leftNorth = state.current < 0;
@@ -3288,6 +4611,28 @@
         // Camada 6: CAMADA PEDAGÓGICA "LEI DE LENZ"
         if (lenzActive) {
           drawLenzOverlay(ctx, coil, mx, my, cy, px);
+        }
+
+        // Vetor motriz F_g sutil no modo Freio com camada Lei de Lenz ativa
+        if (state.mode === 'brake' && state.brakeActive && state.showLenz) {
+          const compact = layout.stageW < 540 || layout.stageH < 380;
+          const fgY = my + PHYS.magHeight * px * 0.5 + (compact ? 11 : 15);
+          const fgLen = compact ? 28 : 42;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(15, 41, 74, 0.65)';
+          ctx.lineWidth = compact ? 2.0 : 2.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(mx, fgY);
+          ctx.lineTo(mx + fgLen, fgY);
+          ctx.stroke();
+          drawArrowHead(ctx, mx + fgLen, fgY, 0, compact ? 5.8 : 7.2, 'rgba(15, 41, 74, 0.72)');
+          ctx.fillStyle = PALETTE.navy;
+          ctx.font = `700 ${compact ? 9 : 10.5}px ${FONT_SANS}`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('F_g', mx + fgLen + 6, fgY + 0.5);
+          ctx.restore();
         }
       }
 
@@ -3687,11 +5032,58 @@
 
       function drawResistor(ctx, cx, cy, halfW, compact) {
         ctx.save();
-        const heat = state.resistorHeat;
 
-        // Fundo branco atrás do zigue-zague para apagar o fio contínuo
+        // Fundo branco atrás do componente para abrir o fio contínuo
         ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(cx - halfW - 2, cy - 12, halfW * 2 + 4, 24);
+        ctx.fillRect(cx - halfW - 2, cy - 14, halfW * 2 + 4, 28);
+
+        if (isOpenCircuit()) {
+          // Chave aberta: dois terminais circulares e haste inclinada (R = ∞)
+          const gap = halfW * 0.58;
+          const lx = cx - gap;
+          const rx = cx + gap;
+          const termR = compact ? 3.2 : 4.2;
+
+          ctx.strokeStyle = PALETTE.navy;
+          ctx.lineWidth = compact ? 2.0 : 2.4;
+          ctx.beginPath();
+          ctx.moveTo(cx - halfW, cy);
+          ctx.lineTo(lx, cy);
+          ctx.moveTo(rx, cy);
+          ctx.lineTo(cx + halfW, cy);
+          ctx.stroke();
+
+          // Haste aberta inclinada em ~32°
+          const armLen = gap * 1.92;
+          const armAngle = -0.56;
+          ctx.strokeStyle = PALETTE.copperDark;
+          ctx.lineWidth = compact ? 2.2 : 2.7;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(lx, cy);
+          ctx.lineTo(lx + Math.cos(armAngle) * armLen, cy + Math.sin(armAngle) * armLen);
+          ctx.stroke();
+
+          for (const tx of [lx, rx]) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = PALETTE.navy;
+            ctx.lineWidth = compact ? 1.8 : 2.2;
+            ctx.beginPath();
+            ctx.arc(tx, cy, termR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = PALETTE.copperDark;
+          ctx.font = `700 ${compact ? 10 : 11.5}px ${FONT_SANS}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('R = ∞ (Aberto)', cx, cy + (compact ? 11 : 14));
+          ctx.restore();
+          return;
+        }
+
+        const heat = state.resistorHeat;
 
         // Brilho térmico sutil proporcional a I²·R (efeito Joule)
         if (heat > 0.02) {
@@ -4093,13 +5485,17 @@
         const tStart = tEnd - PHYS.scopeWindow;
         const visible = state.samples.filter(s => s.t >= tStart - 0.1);
 
-        // Prepara amostras do traço "fantasma" comparativo (alinhado em t=0 no Pulso Didático)
+        // Prepara amostras do traço "fantasma" comparativo (alinhado em t=0 no Pulso Didático e no Freio)
         let ghostVisible = [];
         if (state.refTrace && state.refTrace.samples.length >= 2) {
           let ghostOriginT = null;
           if (state.refTrace.mode === 'pulse') {
             if (state.pulseStartTime !== null && (state.pulseActive || (state.pulseStartTime + state.refTrace.duration) >= tStart)) {
               ghostOriginT = state.pulseStartTime;
+            }
+          } else if (state.refTrace.mode === 'brake') {
+            if (state.brakeStartTime !== null && (state.brakeActive || (state.brakeStartTime + state.refTrace.duration) >= tStart)) {
+              ghostOriginT = state.brakeStartTime;
             }
           } else {
             ghostOriginT = tStart;
@@ -4804,6 +6200,725 @@
         el.btnReset.blur();
       });
 
+      el.btnBrakeRedrop.addEventListener('click', () => {
+        startMagneticBrake();
+        el.btnBrakeRedrop.blur();
+      });
+
+      /* ===================================================================
+         12b. DESAFIOS INVESTIGATIVOS POE (PREVER → OBSERVAR → EXPLICAR)
+         =================================================================== */
+      const POE_STORAGE_KEY = 'faraday_poe_progress_v1';
+
+      function loadPoeProgress() {
+        try {
+          const raw = window.localStorage && window.localStorage.getItem(POE_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.poe.completed = parsed.completed && typeof parsed.completed === 'object' ? parsed.completed : {};
+            state.poe.predictions = parsed.predictions && typeof parsed.predictions === 'object' ? parsed.predictions : {};
+          }
+        } catch (_) {
+          // Ambiente sem localStorage (ex.: file:// restrito) ignora silenciosamente
+        }
+      }
+
+      function savePoeProgress() {
+        try {
+          if (!window.localStorage) return;
+          window.localStorage.setItem(POE_STORAGE_KEY, JSON.stringify({
+            completed: state.poe.completed,
+            predictions: state.poe.predictions
+          }));
+        } catch (_) {
+          // Ignora erro de cota ou bloqueio de storage
+        }
+      }
+
+      function buildReferencePulseCapture(turns, R) {
+        const samples = [];
+        const dt = 0.02;
+        const total = 4.15;
+        const steps = Math.round(total / dt);
+        for (let i = 0; i <= steps; i++) {
+          const tp = Math.min(total, i * dt);
+          let x = -11.5;
+          let vx = 0;
+          if (tp < 0.30) {
+            x = -11.5;
+            vx = 0;
+          } else if (tp < 1.40) {
+            const u = (tp - 0.30) / 1.10;
+            x = -11.5 + 11.5 * quinticEase(u);
+            vx = (11.5 / 1.10) * quinticEasePrime(u);
+          } else if (tp < 2.60) {
+            x = 0.0;
+            vx = 0;
+          } else if (tp < 3.70) {
+            const u = (tp - 2.60) / 1.10;
+            x = 11.5 * quinticEase(u);
+            vx = (11.5 / 1.10) * quinticEasePrime(u);
+          } else {
+            x = 11.5;
+            vx = 0;
+          }
+          const deriv = computeFluxAndDerivatives(x, 0, state.theta, turns);
+          const emf = (-turns * deriv.dPhiDx * vx) || 0;
+          const current = isOpenCircuit(R) ? 0 : ((emf / R) || 0);
+          const power = isOpenCircuit(R) ? 0 : ((current * current * R) || 0);
+          samples.push({ t: tp, phi: deriv.phi, emf, current, power });
+        }
+        return {
+          label: `N=${turns}, ${formatResistanceShort(R)} · Pulso`,
+          mode: 'pulse',
+          N: turns,
+          R,
+          sourceStartTime: null,
+          duration: total,
+          samples
+        };
+      }
+
+      function buildReferenceBrakeCapture(turns, R) {
+        const samples = [];
+        const openCircuit = isOpenCircuit(R);
+        let x = PHYS.brakeStartX;
+        let v = 0;
+        let t = 0;
+        const dt = 0.02;
+        const subSteps = 8;
+        const h = dt / subSteps;
+
+        const pushPoint = () => {
+          const d = computeFluxAndDerivatives(x, 0, state.theta, turns);
+          const emf = (-turns * d.dPhiDx * v) || 0;
+          const current = openCircuit ? 0 : ((emf / R) || 0);
+          const power = openCircuit ? 0 : ((current * current * R) || 0);
+          samples.push({ t, phi: d.phi, emf, current, power });
+        };
+
+        pushPoint();
+        while (x < PHYS.brakeEndX && t < PHYS.scopeWindow) {
+          for (let s = 0; s < subSteps; s++) {
+            const k1 = brakeDerivatives(x, v, state.theta, turns, R);
+            const k2 = brakeDerivatives(x + 0.5 * h * k1.dx, Math.max(0, v + 0.5 * h * k1.dv), state.theta, turns, R);
+            const k3 = brakeDerivatives(x + 0.5 * h * k2.dx, Math.max(0, v + 0.5 * h * k2.dv), state.theta, turns, R);
+            const k4 = brakeDerivatives(x + h * k3.dx, Math.max(0, v + h * k3.dv), state.theta, turns, R);
+            const nextX = x + (h / 6) * (k1.dx + 2 * k2.dx + 2 * k3.dx + k4.dx);
+            const nextV = Math.max(0, v + (h / 6) * (k1.dv + 2 * k2.dv + 2 * k3.dv + k4.dv));
+            if (nextX >= PHYS.brakeEndX) {
+              const frac = Math.max(0, Math.min(1, (PHYS.brakeEndX - x) / Math.max(1e-9, nextX - x)));
+              const hf = h * frac;
+              x = PHYS.brakeEndX;
+              v = Math.max(0, v + (hf / 6) * (k1.dv + 2 * k2.dv + 2 * k3.dv + k4.dv));
+              t += hf;
+              pushPoint();
+              return {
+                label: `N=${turns}, ${formatResistanceShort(R)} · Freio`,
+                mode: 'brake',
+                N: turns,
+                R,
+                duration: t,
+                samples
+              };
+            }
+            x = nextX;
+            v = nextV;
+            t += h;
+          }
+          pushPoint();
+        }
+        return {
+          label: `N=${turns}, ${formatResistanceShort(R)} · Freio`,
+          mode: 'brake',
+          N: turns,
+          R,
+          duration: t,
+          samples
+        };
+      }
+
+      const POE_CHALLENGES = [
+        {
+          id: 1,
+          title: 'Fluxo Alto, Tensão Zero',
+          shortTitle: 'Fluxo Máx.',
+          predictQuestion: 'Se o ímã ficar completamente parado exatamente no centro da bobina (onde o fluxo magnético Φ_B é máximo), o que acontece com a tensão induzida ε?',
+          predictOptions: [
+            'A tensão ε também fica máxima, porque Φ_B é máximo.',
+            'A tensão ε fica nula (0 mV), porque não há variação de Φ_B no tempo.',
+            'A tensão ε oscila lentamente em torno de zero.'
+          ],
+          missionTask: 'Posicione o ímã parado no centro da bobina (|ε| < 1,5 mV).',
+          missionHint: 'Arraste o ímã até a linha vertical tracejada no centro da bobina e solte-o parado por cerca de meio segundo.',
+          criteria: [
+            'Fluxo |Φ_B| ≥ 85% do valor máximo no centro da bobina.',
+            'Ímã parado (|v| < 0,25 cm/s) e tensão |ε| < 1,5 mV por 0,35 s.'
+          ],
+          explainHTML:
+            '<p>A Lei de Faraday depende da <strong>taxa de variação</strong> do fluxo magnético, e não do seu valor absoluto:</p>' +
+            '<div class="poe-eq-box">&epsilon; = &minus;N &middot; (d&Phi;<sub>B</sub> / dt)</div>' +
+            '<p>Com o ímã estacionado no centro, &Phi;<sub>B</sub> atinge seu pico, mas <strong>d&Phi;<sub>B</sub>/dt = 0</strong>. Por isso &epsilon; = 0 e I = 0: os LEDs permanecem apagados.</p>'
+        },
+        {
+          id: 2,
+          title: 'Sinal da Lei de Lenz',
+          shortTitle: 'Lei de Lenz',
+          predictQuestion: 'Ao aproximar o polo Norte da bobina e depois afastá-lo (ou inverter os polos com F), o que muda na corrente induzida e na força magnética?',
+          predictOptions: [
+            'O sentido da corrente não muda, apenas sua intensidade.',
+            'A corrente inverte o sentido (troca o LED) e a força sempre se opõe ao movimento.',
+            'A força é sempre de atração, independentemente do sentido.'
+          ],
+          missionTask: 'Ative Lei de Lenz (L) e observe ambos os sentidos de corrente e inversão.',
+          missionHint: 'Pressione L para ativar a camada Lei de Lenz. Depois aproxime e afaste o ímã (ou use F para inverter polos) em circuito fechado.',
+          criteria: [
+            'Camada Lei de Lenz (L) ativa com circuito fechado (R ≠ ∞).',
+            'Registrar corrente negativa e positiva (I < −0,5 mA e I > +0,5 mA).',
+            'Inverter o sentido do movimento ou a polaridade (F).'
+          ],
+          explainHTML:
+            '<p>O sinal negativo na Lei de Faraday expressa a <strong>Lei de Lenz</strong>: a corrente induzida cria um campo <strong>B<sub>ind</sub></strong> que se opõe à variação do fluxo que a produziu.</p>' +
+            '<div class="poe-eq-box">Aproximação &rarr; Repulsão &nbsp;|&nbsp; Afastamento &rarr; Atração</div>' +
+            '<p>Ao inverter o movimento ou a polaridade (tecla <strong>F</strong>), o sinal de d&Phi;<sub>B</sub>/dt se inverte: o LED alterna entre vermelho (−) e azul (+) e a força continua freando a variação.</p>'
+        },
+        {
+          id: 3,
+          title: 'Fator N e Resistência R',
+          shortTitle: 'N e R (Ref.)',
+          predictQuestion: 'Usando o mesmo Pulso Didático, se dobrarmos o número de espiras N (com R constante), o que acontece com o pico da fem ε(t)?',
+          predictOptions: [
+            'Permanece igual, pois o ímã e a velocidade são os mesmos.',
+            'Aumenta fortemente (cerca de 1,8× a 2×), porque ε é proporcional a N.',
+            'Diminui pela metade devido ao maior comprimento do fio.'
+          ],
+          missionTask: 'Fixe um Pulso Didático (M) e compare com outro N ou R.',
+          missionHint: 'Dispare Pulso Didático (P), pressione M para fixar o traço tracejado, mude N (ex.: 4 → 8) ou R e dispare P novamente.',
+          criteria: [
+            'Referência de Pulso Didático fixada com a tecla M (tracejado).',
+            'Novo Pulso Didático disparado com N ou R diferente da referência.',
+            'Observar ao menos a primeira metade do pulso (≥ 1,35 s).'
+          ],
+          explainHTML:
+            '<p>Pela Lei de Faraday e Lei de Ohm, os parâmetros <strong>N</strong> e <strong>R</strong> separam o efeito na tensão do efeito na corrente:</p>' +
+            '<div class="poe-eq-box">&epsilon; = &minus;N &middot; (d&Phi;<sub>B</sub> / dt) &nbsp;&nbsp;|&nbsp;&nbsp; I = &epsilon; / R</div>' +
+            '<p>Dobrar <strong>N</strong> aumenta &epsilon;(t) e I(t) (com leve suavização geométrica pelo espaçamento axial das espiras). Alterar <strong>R</strong> não muda &epsilon;(t), mas escala inversamente I(t) = &epsilon;/R e a potência P(t) = &epsilon;&sup2;/R.</p>'
+        },
+        {
+          id: 4,
+          title: 'Circuito Aberto (R = ∞) e Carga q',
+          shortTitle: 'R = ∞ / q',
+          predictQuestion: 'Se abrirmos o circuito (R = ∞ Aberto) e movimentarmos o ímã através da bobina, o que acontece com ε, I e a força frenante de Lenz?',
+          predictOptions: [
+            'Tudo zera: ε = 0, I = 0 e F_Lenz = 0.',
+            'A tensão ε continua existindo normalmente, mas I = 0 e F_Lenz = 0.',
+            'A corrente fica infinita porque não há resistência.'
+          ],
+          missionTask: 'Abra o circuito (∞ Aberto) e mova o ímã para gerar |ε| ≥ 25 mV.',
+          missionHint: 'Selecione o botão "∞ Aberto" na barra de resistência R e arraste o ímã (ou dispare P) para ver ε ≠ 0 com I = 0 e LEDs apagados.',
+          criteria: [
+            'Circuito aberto selecionado (R = ∞ Aberto).',
+            'Gerar fem induzida |ε| ≥ 25 mV mantendo I = 0, F_Lenz = 0 e P_el = 0.'
+          ],
+          explainHTML:
+            '<p>A fem induzida <strong>&epsilon;</strong> é uma propriedade do campo elétrico induzido pela variação de &Phi;<sub>B</sub> — ela independe da resistência R:</p>' +
+            '<div class="poe-eq-box">R &rarr; &infin; &rArr; &epsilon; &ne; 0, &nbsp; I = &epsilon;/R = 0, &nbsp; F<sub>Lenz</sub> = 0, &nbsp; q = 0</div>' +
+            '<p>Já em <strong>circuito fechado</strong>, a carga total transferida em uma variação de fluxo &Delta;&Phi;<sub>B</sub> é <strong>q = &int; I dt = N&middot;|&Delta;&Phi;<sub>B</sub>| / R</strong> — ela depende apenas de N, R e da variação líquida de fluxo, <strong>ignorando a velocidade</strong> do movimento!</p>'
+        },
+        {
+          id: 5,
+          title: 'Freio Magnético de Lenz',
+          shortTitle: 'Freio Lenz',
+          predictQuestion: 'No modo Freio, comparando queda livre (R = ∞) com circuito fechado de alta indução (N = 8, R = 10 Ω), o que acontece com a travessia do ímã?',
+          predictOptions: [
+            'O ímã cai no mesmo tempo, pois a gravidade efetiva é igual.',
+            'O ímã freia fortemente dentro da bobina e transforma energia mecânica em calor Joule.',
+            'O ímã é acelerado para dentro da bobina e sai mais rápido.'
+          ],
+          missionTask: 'Rode Freio com R = ∞ (livre) e depois com N = 8, R = 10 Ω.',
+          missionHint: '1) Selecione "∞ Aberto" e clique em Freio (aguarde até o fim). 2) Ajuste N = 8 e R = 10 Ω, clique em Freio (use M entre os dois para sobrepor!).',
+          criteria: [
+            'Completar travessia no modo Freio com R = ∞ (queda livre, E_Joule = 0).',
+            'Completar travessia no modo Freio com N = 8 e R = 10 Ω (frenagem nítida).',
+            'Constatar balanço energético W_grav − ΔK = E_Joule (erro < 2%).'
+          ],
+          explainHTML:
+            '<p>No modo Freio, a corrente induzida dissipa energia no resistor e gera uma força opositora proporcional à velocidade:</p>' +
+            '<div class="poe-eq-box">F<sub>Lenz</sub> = &minus;(N&sup2; / R) &middot; (&part;&Phi;<sub>B</sub>/&part;x)&sup2; &middot; v</div>' +
+            '<p>A energia potencial perdida vira energia cinética mais calor Joule: <strong>W<sub>grav</sub> &minus; &Delta;K = E<sub>Joule</sub></strong>. Em R = &infin;, não há corrente nem frenagem (queda livre em ~2,77 s); em N = 8, R = 10 &Omega;, a travessia é fortemente freada (~6,6 s).</p>'
+        }
+      ];
+
+      function getPoeChallenge(id) {
+        return POE_CHALLENGES.find(c => c.id === id) || POE_CHALLENGES[0];
+      }
+
+      function countPoeCompleted() {
+        let count = 0;
+        for (const ch of POE_CHALLENGES) {
+          if (state.poe.completed[ch.id]) count++;
+        }
+        return count;
+      }
+
+      function syncPoeProgressUI() {
+        const done = countPoeCompleted();
+        const total = POE_CHALLENGES.length;
+        const pct = Math.round((done / total) * 100);
+        el.poeHeaderBadge.textContent = `${done}/${total}`;
+        el.poeDrawerProgressText.textContent = `${done}/${total} concluídos`;
+        el.poeDrawerProgressFill.style.width = `${pct}%`;
+        el.btnPoeToggle.classList.toggle('active', state.poe.drawerOpen);
+        el.btnPoeToggle.setAttribute('aria-expanded', String(state.poe.drawerOpen));
+      }
+
+      function renderPoeTabs() {
+        let html = '';
+        for (const ch of POE_CHALLENGES) {
+          const isActive = ch.id === state.poe.selectedId;
+          const isDone = Boolean(state.poe.completed[ch.id]);
+          const cls = `poe-tab${isActive ? ' active' : ''}${isDone ? ' done' : ''}`;
+          html += `<button type="button" class="${cls}" data-poe-id="${ch.id}" title="${ch.title}">${isDone ? '✓ ' : ''}${ch.id}</button>`;
+        }
+        el.poeTabs.innerHTML = html;
+      }
+
+      function renderPoeDrawerBody() {
+        const ch = getPoeChallenge(state.poe.selectedId);
+        const isDone = Boolean(state.poe.completed[ch.id]);
+        const selectedPred = state.poe.predictions[ch.id];
+
+        let optsHTML = '';
+        ch.predictOptions.forEach((opt, idx) => {
+          const sel = selectedPred === idx ? ' selected' : '';
+          optsHTML += `<button type="button" class="poe-pred-opt${sel}" data-pred-idx="${idx}">${opt}</button>`;
+        });
+
+        let critHTML = '';
+        for (const line of ch.criteria) {
+          critHTML += `<li>${line}</li>`;
+        }
+
+        el.poeBody.innerHTML =
+          `<div class="poe-challenge-head">` +
+            `<h3 class="poe-challenge-title">${ch.id}. ${ch.title}</h3>` +
+            (isDone ? `<span class="poe-done-tag">✓ Concluído</span>` : '') +
+          `</div>` +
+          `<section class="poe-block poe-block-predict">` +
+            `<span class="poe-stage-label"><span class="poe-stage-num">P</span>1. Prever</span>` +
+            `<p class="poe-question">${ch.predictQuestion}</p>` +
+            `<div class="poe-pred-options">${optsHTML}</div>` +
+            `<span class="poe-pred-note">Escolha uma hipótese (livre, sem nota) antes de observar no simulador.</span>` +
+          `</section>` +
+          `<section class="poe-block poe-block-observe">` +
+            `<span class="poe-stage-label"><span class="poe-stage-num">O</span>2. Observar</span>` +
+            `<ul class="poe-criteria-list">${critHTML}</ul>` +
+            `<div class="poe-action-row">` +
+              `<button type="button" class="btn-poe-mission" data-poe-action="mission">Fazer Missão (Aluno)</button>` +
+              `<button type="button" class="btn-poe-demo" data-poe-action="demo">Demonstrar (Professor)</button>` +
+            `</div>` +
+          `</section>` +
+          `<details class="poe-explain" id="poeExplainDetails">` +
+            `<summary>3. Explicar (ver justificativa física)</summary>` +
+            `<div class="poe-explain-body">${ch.explainHTML}</div>` +
+          `</details>`;
+      }
+
+      function setPoeDrawerOpen(open, openExplain = false) {
+        state.poe.drawerOpen = Boolean(open);
+        el.poeBackdrop.hidden = !state.poe.drawerOpen;
+        el.poeDrawer.hidden = !state.poe.drawerOpen;
+        if (state.poe.drawerOpen) {
+          renderPoeTabs();
+          renderPoeDrawerBody();
+          if (openExplain) {
+            const det = document.getElementById('poeExplainDetails');
+            if (det) det.open = true;
+          }
+        }
+        syncPoeProgressUI();
+        resizeCanvases();
+      }
+
+      function syncPoeHud() {
+        const activeId = state.poe.activeMissionId;
+        const visible = activeId !== null;
+        el.poeHud.hidden = !visible;
+        el.poeHud.classList.toggle('visible', visible);
+        el.appShell.classList.toggle('has-poe-hud', visible);
+
+        if (!visible) {
+          resizeCanvases();
+          return;
+        }
+
+        const ch = getPoeChallenge(activeId);
+        const isDone = Boolean(state.poe.completed[activeId]);
+        el.poeHud.classList.toggle('completed', isDone);
+        el.poeHudBadge.textContent = `Missão ${ch.id}/${POE_CHALLENGES.length}`;
+        el.poeHudTitle.textContent = ch.title;
+        el.poeHudTask.textContent = ch.missionTask;
+        el.poeHudHintBox.textContent = ch.missionHint;
+        el.poeHudHintBox.hidden = !state.poe.hintOpen;
+        el.btnPoeHudHint.setAttribute('aria-expanded', String(state.poe.hintOpen));
+        el.btnPoeHudNext.hidden = !isDone || activeId >= POE_CHALLENGES.length;
+
+        const tr = state.poe.tracker;
+        if (isDone) {
+          el.poeHudStatus.textContent = '✓ Concluída';
+        } else if (activeId === 1) {
+          const pct = Math.min(100, Math.round(((tr.holdTime || 0) / 0.35) * 100));
+          el.poeHudStatus.textContent = pct > 0 ? `Estável: ${pct}%` : 'Aguardando';
+        } else if (activeId === 2) {
+          const parts = [
+            state.showLenz ? 'L✓' : 'L',
+            tr.sawNeg ? 'I−✓' : 'I−',
+            tr.sawPos ? 'I+✓' : 'I+',
+            (tr.flipped || (tr.sawMoveRight && tr.sawMoveLeft)) ? 'Inv✓' : 'Inv'
+          ];
+          el.poeHudStatus.textContent = parts.join(' ');
+        } else if (activeId === 3) {
+          const hasRef = state.refTrace && state.refTrace.mode === 'pulse';
+          el.poeHudStatus.textContent = hasRef ? 'Ref ✓ · Rode P' : '1) P + 2) M';
+        } else if (activeId === 4) {
+          el.poeHudStatus.textContent = isOpenCircuit() ? 'R=∞ ✓ · Mova' : 'Abra R = ∞';
+        } else if (activeId === 5) {
+          const freeOk = (tr.freeFallTime || 0) > 0;
+          const brakeOk = (tr.brakedTime || 0) > 0;
+          el.poeHudStatus.textContent = `${freeOk ? 'Livre✓' : 'Livre'} · ${brakeOk ? 'Freio✓' : 'Freio'}`;
+        }
+
+        resizeCanvases();
+      }
+
+      function markPoeCompleted(id) {
+        if (!state.poe.completed[id]) {
+          state.poe.completed[id] = true;
+          savePoeProgress();
+        }
+        syncPoeProgressUI();
+        if (state.poe.drawerOpen) {
+          renderPoeTabs();
+          renderPoeDrawerBody();
+        }
+        syncPoeHud();
+      }
+
+      function startPoeMission(id) {
+        const ch = getPoeChallenge(id);
+        state.poe.selectedId = ch.id;
+        state.poe.activeMissionId = ch.id;
+        state.poe.hintOpen = false;
+        state.poe.tracker = {
+          holdTime: 0,
+          sawNeg: false,
+          sawPos: false,
+          sawMoveRight: false,
+          sawMoveLeft: false,
+          flipped: false,
+          initialPolaritySign: state.polaritySign,
+          refPulseStartTime: null,
+          freeFallTime: 0,
+          brakedTime: 0
+        };
+
+        if (ch.id === 1) {
+          setMode('manual');
+          if (Math.abs(state.magX) < 3) {
+            state.magX = PHYS.startX;
+            state.targetX = PHYS.startX;
+            state.magVx = 0;
+            state.magVy = 0;
+            updateDerivedPhysics();
+          }
+          setScopeChannel('emf');
+        } else if (ch.id === 2) {
+          if (isOpenCircuit()) setResistance(25);
+          state.poe.tracker.initialPolaritySign = state.polaritySign;
+          setScopeChannel('current');
+        } else if (ch.id === 3) {
+          clearScopeReference();
+          setMode('manual');
+          setScopeChannel('emf');
+        } else if (ch.id === 4) {
+          if (isOpenCircuit()) setResistance(25);
+          setMode('manual');
+          setScopeChannel('emf');
+        } else if (ch.id === 5) {
+          state.showLenz = true;
+          syncLayerButtons();
+          setMode('manual');
+          setScopeChannel('emf');
+          state.magX = PHYS.startX;
+          state.magY = 0;
+          state.targetX = PHYS.startX;
+          state.targetY = 0;
+          state.magVx = 0;
+          state.magVy = 0;
+          updateDerivedPhysics();
+        }
+
+        setPoeDrawerOpen(false);
+        syncPoeHud();
+        updateHeaderReadouts();
+        updateLenzBadge();
+      }
+
+      function stopPoeMission() {
+        state.poe.activeMissionId = null;
+        state.poe.hintOpen = false;
+        state.poe.tracker = {};
+        syncPoeHud();
+      }
+
+      function demonstratePoeChallenge(id) {
+        const ch = getPoeChallenge(id);
+        state.poe.selectedId = ch.id;
+        state.poe.activeMissionId = null;
+        state.poe.hintOpen = false;
+        syncPoeHud();
+        setPoeDrawerOpen(false);
+
+        if (ch.id === 1) {
+          setTurns(4);
+          setResistance(25);
+          state.showLenz = true;
+          syncLayerButtons();
+          setScopeChannel('emf');
+          startDidacticPulse();
+        } else if (ch.id === 2) {
+          setTurns(4);
+          setResistance(25);
+          state.showLenz = true;
+          state.lockAxis = true;
+          syncLayerButtons();
+          setScopeChannel('current');
+          setMode('slow');
+        } else if (ch.id === 3) {
+          setScopeChannel('emf');
+          state.refTrace = buildReferencePulseCapture(4, 25);
+          syncScopeRefButton();
+          setTurns(8);
+          setResistance(25);
+          startDidacticPulse();
+        } else if (ch.id === 4) {
+          setTurns(4);
+          setResistance(Infinity);
+          state.showLenz = true;
+          syncLayerButtons();
+          setScopeChannel('emf');
+          startDidacticPulse();
+        } else if (ch.id === 5) {
+          setScopeChannel('emf');
+          state.refTrace = buildReferenceBrakeCapture(8, Infinity);
+          syncScopeRefButton();
+          setTurns(8);
+          setResistance(10);
+          state.showLenz = true;
+          syncLayerButtons();
+          setEnergyOpen(true);
+          startMagneticBrake();
+        }
+      }
+
+      function resetPoeProgress() {
+        state.poe.completed = {};
+        state.poe.predictions = {};
+        state.poe.tracker = {};
+        savePoeProgress();
+        syncPoeProgressUI();
+        if (state.poe.drawerOpen) {
+          renderPoeTabs();
+          renderPoeDrawerBody();
+        }
+        syncPoeHud();
+      }
+
+      function evaluatePoeMission(dt) {
+        const id = state.poe.activeMissionId;
+        if (id === null || state.poe.completed[id]) return;
+
+        const tr = state.poe.tracker;
+        let statusChanged = false;
+
+        if (id === 1) {
+          const maxPhi = Math.abs(computeMagneticFlux(PHYS.coilCenterX, 0, state.theta, state.N));
+          const inCenterMaxFlux = Math.abs(state.phiB) >= 0.85 * maxPhi && maxPhi > 0.1;
+          const isStillZeroEmf = Math.abs(state.emf) < 1.5 && Math.hypot(state.magVx, state.magVy) < 0.25 && !state.isFlipping;
+          if (inCenterMaxFlux && isStillZeroEmf) {
+            tr.holdTime = (tr.holdTime || 0) + dt;
+            statusChanged = true;
+            if (tr.holdTime >= 0.35) {
+              markPoeCompleted(1);
+              return;
+            }
+          } else if (tr.holdTime > 0) {
+            tr.holdTime = 0;
+            statusChanged = true;
+          }
+        } else if (id === 2) {
+          if (state.showLenz && !isOpenCircuit()) {
+            const hasForceOrFlip = Math.hypot(state.forceX, state.forceY) > PHYS.forceThreshold || Math.abs(state.magOmega) > 0.1;
+            if (state.current < -0.5 && hasForceOrFlip && !tr.sawNeg) {
+              tr.sawNeg = true;
+              statusChanged = true;
+            }
+            if (state.current > 0.5 && hasForceOrFlip && !tr.sawPos) {
+              tr.sawPos = true;
+              statusChanged = true;
+            }
+            if (state.magVx > 1.0 && !tr.sawMoveRight) {
+              tr.sawMoveRight = true;
+              statusChanged = true;
+            }
+            if (state.magVx < -1.0 && !tr.sawMoveLeft) {
+              tr.sawMoveLeft = true;
+              statusChanged = true;
+            }
+            if ((state.isFlipping || state.polaritySign !== tr.initialPolaritySign) && !tr.flipped) {
+              tr.flipped = true;
+              statusChanged = true;
+            }
+            if (tr.sawNeg && tr.sawPos && (tr.flipped || (tr.sawMoveRight && tr.sawMoveLeft))) {
+              markPoeCompleted(2);
+              return;
+            }
+          }
+        } else if (id === 3) {
+          const hasPulseRef = state.refTrace && state.refTrace.mode === 'pulse' && state.refTrace.samples.length >= 10;
+          if (hasPulseRef !== Boolean(tr.refCaptured)) {
+            tr.refCaptured = hasPulseRef;
+            statusChanged = true;
+          }
+          if (
+            hasPulseRef &&
+            state.pulseStartTime !== null &&
+            state.pulseStartTime !== state.refTrace.sourceStartTime &&
+            (state.pulseN !== state.refTrace.N || state.pulseR !== state.refTrace.R) &&
+            (state.pulsePhase >= 1.35 || state.pulseFirstHalfSaved)
+          ) {
+            markPoeCompleted(3);
+            return;
+          }
+        } else if (id === 4) {
+          const validOpen =
+            isOpenCircuit() &&
+            Math.abs(state.emf) >= 25 &&
+            state.current === 0 &&
+            state.forceX === 0 &&
+            state.forceY === 0 &&
+            state.powerElUW === 0;
+          if (validOpen) {
+            tr.holdTime = (tr.holdTime || 0) + dt;
+            statusChanged = true;
+            if (tr.holdTime >= 0.15) {
+              markPoeCompleted(4);
+              return;
+            }
+          }
+        } else if (id === 5) {
+          if (state.brakeFinished && state.mode === 'brake') {
+            if (isOpenCircuit(state.brakeR) && isOpenCircuit() && state.brakeEnergyJouleUJ < 1e-6 && state.brakeElapsed >= 1.5) {
+              if (!tr.freeFallTime) {
+                tr.freeFallTime = state.brakeElapsed;
+                statusChanged = true;
+              }
+            } else if (
+              state.brakeN === 8 && state.N === 8 &&
+              state.brakeR === 10 && state.R === 10 &&
+              state.brakeEnergyJouleUJ > 100
+            ) {
+              const netLoss = state.brakeWorkGravUJ - state.brakeKineticUJ;
+              const relErr = Math.abs(netLoss - state.brakeEnergyJouleUJ) / state.brakeEnergyJouleUJ;
+              if (relErr < 0.02 && !tr.brakedTime) {
+                tr.brakedTime = state.brakeElapsed;
+                statusChanged = true;
+              }
+            }
+            if (tr.freeFallTime > 0 && tr.brakedTime > tr.freeFallTime * 1.4) {
+              markPoeCompleted(5);
+              return;
+            }
+          }
+        }
+
+        if (statusChanged) {
+          syncPoeHud();
+        }
+      }
+
+      // Eventos da gaveta e HUD POE
+      el.btnPoeToggle.addEventListener('click', () => {
+        setPoeDrawerOpen(!state.poe.drawerOpen);
+        el.btnPoeToggle.blur();
+      });
+
+      el.btnPoeClose.addEventListener('click', () => {
+        setPoeDrawerOpen(false);
+        el.btnPoeClose.blur();
+      });
+
+      el.poeBackdrop.addEventListener('click', () => {
+        setPoeDrawerOpen(false);
+      });
+
+      el.btnPoeResetProgress.addEventListener('click', () => {
+        resetPoeProgress();
+        el.btnPoeResetProgress.blur();
+      });
+
+      el.poeTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-poe-id]');
+        if (!btn) return;
+        state.poe.selectedId = Number(btn.dataset.poeId);
+        renderPoeTabs();
+        renderPoeDrawerBody();
+        btn.blur();
+      });
+
+      el.poeBody.addEventListener('click', (e) => {
+        const predBtn = e.target.closest('button[data-pred-idx]');
+        if (predBtn) {
+          state.poe.predictions[state.poe.selectedId] = Number(predBtn.dataset.predIdx);
+          savePoeProgress();
+          renderPoeDrawerBody();
+          return;
+        }
+        const actionBtn = e.target.closest('button[data-poe-action]');
+        if (!actionBtn) return;
+        if (actionBtn.dataset.poeAction === 'mission') {
+          startPoeMission(state.poe.selectedId);
+        } else if (actionBtn.dataset.poeAction === 'demo') {
+          demonstratePoeChallenge(state.poe.selectedId);
+        }
+      });
+
+      el.btnPoeHudHint.addEventListener('click', () => {
+        state.poe.hintOpen = !state.poe.hintOpen;
+        syncPoeHud();
+        el.btnPoeHudHint.blur();
+      });
+
+      el.btnPoeHudExplain.addEventListener('click', () => {
+        if (state.poe.activeMissionId !== null) {
+          state.poe.selectedId = state.poe.activeMissionId;
+        }
+        setPoeDrawerOpen(true, true);
+        el.btnPoeHudExplain.blur();
+      });
+
+      el.btnPoeHudNext.addEventListener('click', () => {
+        const nextId = Math.min(POE_CHALLENGES.length, (state.poe.activeMissionId || 1) + 1);
+        startPoeMission(nextId);
+        el.btnPoeHudNext.blur();
+      });
+
+      el.btnPoeHudClose.addEventListener('click', () => {
+        stopPoeMission();
+        el.btnPoeHudClose.blur();
+      });
+
       // Tela cheia (Fullscreen API)
       el.btnFullscreen.addEventListener('click', async () => {
         try {
@@ -4833,6 +6948,13 @@
         if (e.repeat) return;
 
         switch (e.code) {
+          case 'Escape':
+            if (state.poe.drawerOpen) {
+              setPoeDrawerOpen(false);
+            } else if (state.energyOpen) {
+              setEnergyOpen(false);
+            }
+            break;
           case 'KeyF':
             triggerFlipPoles();
             break;
@@ -4892,7 +7014,23 @@
         setTimeout(resizeCanvases, 180);
       });
       resizeCanvases();
+      loadPoeProgress();
+      syncPoeProgressUI();
       resetSimulation();
+
+      // Hook não intrusivo para validação automatizada em Node.js (inativo no uso normal)
+      if (typeof window !== 'undefined' && window.__FARADAY_TEST_HOOK__) {
+        window.__FARADAY_TEST_HOOK__({
+          PHYS, state, computeFluxAndDerivatives, updateDerivedPhysics, stepPhysics,
+          setTurns, setResistance, setMode, startDidacticPulse, startMagneticBrake,
+          triggerFlipPoles, toggleLayer, toggleScopeReference, pinScopeReference,
+          clearScopeReference, clearScope, resetSimulation, renderStage, renderScope,
+          updateHeaderReadouts, updateLenzBadge, updateEnergyReadouts, updateBrakeReadouts,
+          POE_CHALLENGES, setPoeDrawerOpen, startPoeMission, stopPoeMission,
+          demonstratePoeChallenge, resetPoeProgress, evaluatePoeMission
+        });
+      }
+
       requestAnimationFrame((now) => {
         lastTimestamp = now - 16.67;
         frame(now);
